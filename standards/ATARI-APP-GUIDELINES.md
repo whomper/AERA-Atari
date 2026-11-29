@@ -1860,7 +1860,7 @@ these rules where it plays more than a bell (EPlay):
   means silent: no wait, no retry. EPlay holds the lock while it plays and gives it back on pause and stop.
 - **Put back what you change** once the sound has ended, at the next event turn (`bell_poll()`): the DMA's mode, the
   Falcon's matrix and prescale, then `Unlocksnd()`. **Never the user's volume** (the LMC1992, the Falcon's
-  attenuation): the level is in the sample, a bell's peak about -12 dBFS. The one exception is a player's own volume
+  attenuation): the level is in the sample, a bell's peak -6 dBFS in 8-bit DMA (decided 29 Nov 2026: lower keeps too few bits and sounds grainy). The one exception is a player's own volume
 control, which the user turns (EPlay): set only while it plays, and put back after. The STE's LMC1992 can't be
 read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only through `Dosound`, ends
   with its voices silent and leaves register 7's port bits as they were.
