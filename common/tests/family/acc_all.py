@@ -185,10 +185,18 @@ if "EWeb" in want and not again:
     # EWEB.INF there with FOLDER= (the guidelines 6.1), a blank page at its
     # opening, so no network is asked for
     src = os.path.dirname(use["EWEB.ACC"]) if "EWEB.ACC" in use else rel
+    # (fetched from EWeb's release whatever --use names: a --use TLS.OVL
+    # is the program's candidate, for its own folder)
     for f in ("EWEB.FNT", "EWEBJS.OVL", "EWEBTW.OVL", "TLS.OVL"):
-        if os.path.exists(os.path.join(src, f)) or get("EWeb", [f]):
-            shutil.copy(os.path.join(src if os.path.exists(os.path.join(src, f)) else rel, f),
-                        os.path.join(hd, f.lower()))
+        if not os.path.exists(os.path.join(src, f)):
+            src_f = os.path.join(rel, "eweb")
+            os.makedirs(src_f, exist_ok=True)
+            subprocess.run([sys.executable, os.path.join(TOOLS, "getrelease.py"), "EWeb", src_f, f],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            src_f = src
+        if os.path.exists(os.path.join(src_f, f)):
+            shutil.copy(os.path.join(src_f, f), os.path.join(hd, f.lower()))
     with open(os.path.join(hd, "eweb.inf"), "w", newline="") as f:
         f.write("HOME=about:blank\r\nFOLDER=C:\\\r\n")
 if font and not again:
