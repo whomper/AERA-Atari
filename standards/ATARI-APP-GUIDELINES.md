@@ -587,8 +587,10 @@ screen redraws above all.
     (7.4).
   - EWeb's ST edition adds `ST`: `EWEBST.PRG`. (The others' ST editions, `ECALST.ACC`, `ECONTST.ACC`,
     `EFTPST.PRG` and `EMAILST.PRG`, end with TLS.OVL.)
-- **Desk menu entry.** Two spaces plus the product name: `"  ECal"`, `"  EContact"`. Not a
-  description ("Contacts") and not a longer name ("ECalendar").
+- **Desk menu entry.** Two spaces, `E-` and what the accessory is, in plain words (decided 29 Nov 2026):
+  `"  E-Calendar"` (ECal), `"  E-Contacts"` (EContact), `"  E-Hyper View"` (EHypView),
+  `"  E-Mail check"` (EMail check), `"  E-Web"` (EWeb). A new accessory's entry is put to the owner. The
+  product name stays everywhere else (the window's title, the About box, the AES name, the files).
 
 **On GitHub the owner is not named as the one who asked or decided** (22 Nov 2026; `GITHUB-IDENTITY.md`,
 Commits): release notes, commits, comments, docs, code comments and CLAUDE.md say what was decided and
@@ -2495,6 +2497,7 @@ program's window.
 | 1.2 The hub's checks follow the release; a fault is fixed forward by a new release, never rolled back (decided 7 Nov) | ✓ (2.55) | maintenance | ✓ (8dfe31a8) | ✓ (2.16) | maintenance | ✓ (2.12-2.14) | ✓ | next release | ✓ |
 | 1.2 Fewer releases, each carrying more; only a data-loss, security or crash fault alone (decided 26 Nov) | ✓ (8cf2ae380) | ✓ (5ed3459d3) | ✓ (main, after 2.30) | ✓ (45508a8) | ✓ (352d00a) | ✓ (b0e0d11b7) | ~ (11cac5470 on its branch; EUpdate ✓ 9c00aaf2; AERA-Gateway ✓ 576f115) | ✓ (cb354f0) | ~ (113ff70a9 on midi; main with the next candidate) |
 | 1.2 Nothing known left in a queue behind a release; the candidate lists what it left out (26 Nov) | ✓ (40c363898) | ✓ (c0eeb3583) | ✓ (d9b27e54) | ✓ (2675285) | ✓ (d15fda2) | ✓ (55df8fc07) | ? (EUpdate ✓ 2aca8920; AERA-Gateway ✓ 63ec6ed) | ? | ✓ (9e71101) |
+| 2.1 Desk entry `"  E-..."` in plain words: E-Calendar, E-Contacts, E-Mail check, E-Hyper View, E-Web (29 Nov) | ✗ | ✗ | ✗ (EMAILCHK.ACC; 2.34) | n/a (PRG only) | ✗ | n/a (PRG only) | ✗ (EWEB.ACC) | n/a (PRG only) | n/a (PRG only) |
 | 2.1 No accessory on a 1 MB machine: `acc_small_machine()`, no heap, `acc_small_alert` from the Desk entry; ST rigs on ST-2 (26 Nov) | ✓ (2.61, a58b1a3c3) | ✓ (2.18, a10dbdf35) | ✓ (EMAILCHK.ACC, 2.31, 98cd01d4) | n/a (PRG only) | ✗ | n/a (PRG only) | n/a (PRG only) | n/a (PRG only) | n/a (PRG only) |
 | 2.2 An accessory's GEMDOS memory through acc_core/acc_free, its own on plain TOS (26 Nov) | ✓ (2.61, ed706989e) | ✓ (2.18) | ✓ (EMAILCHK.ACC, 2.31, 3a7cb386) | n/a | ~ (on main; not exposed: all its memory taken before the first event call, the desktop current) | n/a | ✓ 1.28 (acc_core) | n/a | n/a |
 | 1.2 At least 60% of an app's Atari boots per candidate run under NVDI, every app the same (decided 7 Nov); the app's session needs the NVDI copy copy | ✓ (2.61 gate: 44 of 69 boots under NVDI) | has NVDI; next release | ✓ (2.22: 35 of 58 boots under NVDI) | ✓ (2.17 gate: 33 of 55 boots under NVDI) | ✓ (2.9) | needs NVDI; next release | needs NVDI; next candidate | needs NVDI; next candidate | needs NVDI; next candidate |

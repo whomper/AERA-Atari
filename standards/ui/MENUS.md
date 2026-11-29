@@ -189,8 +189,9 @@ makes anyway.
   a space go). It carries About, the commands, the Options ticks, Settings, Font, help and
   keys, and Close (ECal, EHypView) or Quit (the program).
 - **About is the first entry** (1.3). EHypView does it; ECal and EContact have it near the end (MD16).
-- The accessory's name in the Desk menu is `"  NAME"`, two spaces (`menu_register`, 1.1). EMail's accessory
-  has no window menu: its Desk entry `"  EMail check"` runs an alert with the state.
+- The accessory's name in the Desk menu is two spaces, `E-` and what it is, in plain words (`menu_register`, 1.1;
+  decided 29 Nov 2026): `"  E-Calendar"`, `"  E-Contacts"`, `"  E-Hyper View"`, `"  E-Mail check"`, `"  E-Web"`.
+  EMail's accessory has no window menu: its Desk entry `"  E-Mail check"` runs an alert with the state.
 - ECal's ≡ menu, in order (23 entries; 2.45 dropped two Hebrew ones): Add account or calendar... · Import .ics... · New event N · — · Go to
   date... ^G · Find... ^F · Today T · Contacts... · — · Download everything again... · — · Calendar list ⇧^S
   (tick) · — · Work offline · Direct connection (TLS) · Write a log (ticks) · — · Settings... ^, · Font... ·
