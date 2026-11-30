@@ -5,7 +5,45 @@ once per candidate; one boot per test, not several of the same (guideline 1.2). 
 on the hub's machine from its queue logs (a Falcon boot is about 2.4 min, a speed run 2-7 min per
 machine, the whole EPlay set about 30 min); an app's own column is that session's figure.
 
-## The regression gate (decided 17 Nov 2026): every configuration, no speed lost, before the release
+## The regression gate's six (decided 30 Nov 2026): a core of six configurations, the rest when the change touches them
+
+The 17 Nov gate ran every row below for every candidate: 16 to 18 configurations an app (EPDF's 18). From
+30 Nov 2026 every code candidate runs its rigs on **the core six** it runs on, on real TOS images and NVDI,
+each named in the report with `describe()`; the other rows run **only when the change touches what they test**,
+and the report says which ran and why the rest didn't. The paired speed run is unchanged: rows 1, 2 and 3 below
+(no row slower beyond a tick on any). Then the hub's family check, then the release.
+
+**The core six** (every candidate):
+
+| # | Configuration | Machine (`machines.py`) | TOS | VDI | AES | Which apps |
+|---|---|---|---|---|---|---|
+| 1 | the reference configuration (speed pair) | `Falcon-4:256` | 4.04 | NVDI | TOS | all GEM apps |
+| 2 | stock Falcon, 16 colours, no NVDI (speed pair) | `Falcon-4:16` | 4.04 | TOS's | TOS | all GEM apps |
+| 3 | 8 MHz ST, mono (speed pair) | `ST:mono` | 1.04 | TOS's | TOS | apps with 68000 code |
+| 4 | TT, medium | `TT:ttmed` | 3.06 | TOS's | TOS | all GEM apps |
+| 5 | MiNT + XaAES, one variant | `common/tests/xaaes --machine tt` | 3.06 | NVDI | XaAES | all GEM apps |
+| 6 | accessories, first and second boot | the app's own acc rigs (`ST-2:mono` or `Falcon:16`) | 1.04 / 4.04 | NVDI | TOS | apps with an accessory |
+
+One boot with NatFeats off (`NATFEATS=` absent from the INF: starts, runs, quits, no CRASH.LOG) is folded into
+one of the six, not a boot of its own.
+
+**When the change touches them** (the report names the trigger):
+
+| Configuration | Runs when the candidate changes |
+|---|---|
+| FireBee stand-in (`FireBee:16`), `common/tests/coldfire` | the ColdFire build: `mkfirebee.py`, assembly, `__mcoldfire__` code, the CPU alerts |
+| network paths (plain STinG, the Gateway, Direct with TLS.OVL / tlsfb.ovl, MiNTnet) | network code, the app's gateway service or `gateway/`, TLS.OVL |
+| ST colour (`ST:med`, `ST:low`), STE, `ST-1` | drawing on a 68000, memory use or the start (`ST-1`: anything that moves the program's size or heap) |
+| `Falcon:65536`, `TT:ttlow`, TT with NVDI | drawing, colours or the palette |
+| a 68060 (`xaaes --machine ct60`), XaAES's `--ext2` | 68030-specific code, the overlays, file names or file access |
+
+A shared fix from the hub names the rows it touches. Where in doubt, the row runs.
+
+## The regression gate (decided 17 Nov 2026): the full list of rows, now the source of the core six and the triggers above
+
+The table below stays as the list of every row and its rigs. Since 30 Nov 2026 it is no longer run whole for
+every candidate: the six above are, and the rest by their triggers.
+
 
 Extra care over regressions, as the software has users: testing across all configurations and no loss of
 performance. Every code candidate runs its rigs on each row below that the app runs on, on real TOS images and NVDI; then the

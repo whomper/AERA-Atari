@@ -656,8 +656,8 @@ touched.
   It replaces 7 Nov's "the hub's checks follow the release". Every candidate that changes code, in every app
   (maintenance or not), goes through, in this order:
   1. the repo's own checks (`make`, `make test`, `make itest` and the rest its CLAUDE.md names);
-  2. **its rigs on every configuration of `standards/TEST-MATRIX.md`'s gate table that the app runs on**, on
-     real TOS images and NVDI (every session has them since 15 Nov: EmuTOS is for development and CI
+  2. **its rigs on the core six of `standards/TEST-MATRIX.md`'s gate (decided 30 Nov 2026), and the other
+     configurations only where the change touches them**, on real TOS images and NVDI (every session has them since 15 Nov: EmuTOS is for development and CI
      only, never the gate's evidence), each one named in the report with `describe()`; a configuration the
      app can't run on is named with why;
   3. **the paired speed run against the last release on the reference configuration and on the stock machines the
