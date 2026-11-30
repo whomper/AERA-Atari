@@ -57,6 +57,10 @@ The configurations are the six and their triggers; inside them, each rig runs **
 - **one boot a rig a configuration**; a second only to confirm a failure;
 - **the speed pairs: one interleaved pair** on each of the three speed rows (A B, the minimum of each); a second
   and third pair only for a row the first flags;
+- **what "slower" means** (decided 30 Nov 2026, the hub; the method ClaudeST's and EHypView's speedcmp already
+  use): a row is slower only when the candidate's fastest run is beyond the last release's slowest run by more
+  than a tick (5 ms), over all the pairs run for it. Runs that overlap are the 200 Hz clock's phase, not work
+  added, and go to nobody; a row slower by this rule is fixed first, and only the owner accepts one;
 - **long rigs once, and only when their code changes**: a print run (one boot of its own cases), a whole-corpus
   run (`big.py` and its like: once, on the machine the change concerns: `ST-1` for memory, the reference
   configuration for drawing), zoom, translation and the like run when the change touches printing, the reader's
