@@ -51,6 +51,20 @@ is no trigger: common's code always goes into the ColdFire build too, and string
 | a6dacbb | a letter typed at a long field's end drawn by the AES | none |
 | 9723174 | the Desk entry `"  E-..."` | the FireBee stand-in where `cpu_acc_name` changed |
 
+### How deep each rig runs (decided 30 Nov 2026, at once for every gate running)
+
+The configurations are the six and their triggers; inside them, each rig runs **once**:
+- **one boot a rig a configuration**; a second only to confirm a failure;
+- **the speed pairs: one interleaved pair** on each of the three speed rows (A B, the minimum of each); a second
+  and third pair only for a row the first flags;
+- **long rigs once, and only when their code changes**: a print run (one boot of its own cases), a whole-corpus
+  run (`big.py` and its like: once, on the machine the change concerns: `ST-1` for memory, the reference
+  configuration for drawing), zoom, translation and the like run when the change touches printing, the reader's
+  memory, zoom or translation; otherwise the six's short rigs cover them;
+- a rig already passed on this candidate's code is not run again for a commit that changes only docs or rigs.
+
+A gate running now drops what this takes out from its remaining rows; its report says what was dropped.
+
 ## The regression gate (decided 17 Nov 2026): the full list of rows, now the source of the core six and the triggers above
 
 The table below stays as the list of every row and its rigs. Since 30 Nov 2026 it is no longer run whole for
