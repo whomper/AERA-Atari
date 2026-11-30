@@ -37,7 +37,19 @@ one of the six, not a boot of its own.
 | `Falcon:65536`, `TT:ttlow`, TT with NVDI | drawing, colours or the palette |
 | a 68060 (`xaaes --machine ct60`), XaAES's `--ext2` | 68030-specific code, the overlays, file names or file access |
 
-A shared fix from the hub names the rows it touches. Where in doubt, the row runs.
+A shared fix from the hub names the rows it touches. Where in doubt, the row runs. A sync of `common/` by itself
+is no trigger: common's code always goes into the ColdFire build too, and strings and code moving in memory is no
+"memory change" (that is the heap, a buffer, what the program takes). The shared fixes since 26 Nov 2026:
+
+| Common commit | What it is | Rows beyond the six |
+|---|---|---|
+| 9fd1335, 2058fe5, 83e8bab | an accessory's memory its own (`acc_core`) | `ST-1`'s small-machine check, for apps with an accessory |
+| 688f567, 0ca061e | the About box's text height put back | none |
+| 998cc2c | redraws behind a family dialog (`app_redraw`) | none |
+| abd43e5 | the progress bar's fill state put back | `Falcon:65536` |
+| c743817, 4f51a6a | the bell's sample (EMail alone) | none |
+| a6dacbb | a letter typed at a long field's end drawn by the AES | none |
+| 9723174 | the Desk entry `"  E-..."` | the FireBee stand-in where `cpu_acc_name` changed |
 
 ## The regression gate (decided 17 Nov 2026): the full list of rows, now the source of the core six and the triggers above
 
