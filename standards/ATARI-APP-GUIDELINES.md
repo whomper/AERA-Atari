@@ -2408,7 +2408,7 @@ program's window.
 
 | Rule | ECal | EContact | EMail | EFTP | EHypView | ClaudeST | EWeb | EPDF | EPlay |
 |---|---|---|---|---|---|---|---|---|---|
-| Mode (decided 1 Nov 2026) | maintenance (2.62) | maintenance (2.19) | maintenance (2.35) | maintenance (2.19) | maintenance (2.13) | maintenance (2.19) | focus (1.32; 1.0 on 10 Nov) | focus (2.50) | focus (1.65) |
+| Mode (decided 1 Nov 2026) | maintenance (2.62) | maintenance (2.19) | maintenance (2.35) | maintenance (2.19) | maintenance (2.13) | maintenance (2.20) | focus (1.32; 1.0 on 10 Nov) | focus (2.50) | focus (1.65) |
 | 1.1 Desk name = product name | ✓ | ✓ | n/a | n/a | ✓ | n/a | n/a (program only) | n/a (program only) | — |
 | 1.2 Build doesn't change VERSION; releases | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (VERSION in st/claudest.c) | ✓ | ✓ (0.1) | — |
 | 1.3 About: layout and GPL line | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (common's, 0.1) | — |
