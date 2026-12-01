@@ -1867,8 +1867,12 @@ these rules where it plays more than a bell (EPlay):
 - **Never take sound from someone else.** With the Falcon's XBIOS sound calls (`_SND` bit 2) only once `Locksnd()`
   has succeeded; on an STE or TT not while the DMA's play bit is set; on the YM not while `Dosound` still plays. Busy
   means silent: no wait, no retry. EPlay holds the lock while it plays and gives it back on pause and stop.
-- **Put back what you change** once the sound has ended, at the next event turn (`bell_poll()`): the DMA's mode, the
-  Falcon's matrix and prescale, then `Unlocksnd()`. **Never the user's volume** (the LMC1992, the Falcon's
+- **On the Falcon, never route sound behind a driver's back** (decided 1 Dec 2026): with the matrix as TOS sets it,
+  DMA playback feeds every destination, the DSP port's output too, so a digital audio interface there gets a sample
+  played to the DAC as noise. A bell or other short sound of the family's on the Falcon is the YM chime; its DMA is
+  never started and its matrix never written. A player (EPlay) routes the matrix itself and keeps its own rules.
+- **Put back what you change** once the sound has ended, at the next event turn (`bell_poll()`): the DMA's mode,
+  then, where locked, `Unlocksnd()`. **Never the user's volume** (the LMC1992, the Falcon's
   attenuation): the level is in the sample, a bell's peak -6 dBFS in 8-bit DMA (decided 29 Nov 2026: lower keeps too few bits and sounds grainy). The one exception is a player's own volume
 control, which the user turns (EPlay): set only while it plays, and put back after. The STE's LMC1992 can't be
 read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only through `Dosound`, ends
