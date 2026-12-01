@@ -999,7 +999,7 @@ The exact rules, every app's bar and the wording are in [ui/MENUS.md](ui/MENUS.m
 - **Settings is in the Options menu** (decided 9 Nov 2026: the family's Settings is reached from Options),
   never in File, and its shortcut is `^,`. **Options, in this order, each item only if the app has it:** the
   account or site item (`Accounts...`, `Add account or calendar...`, `Add account...`, `Sites... ^K`: in Options,
-  before Settings, in every app that has one); `Settings...  ^,`; `Font...`, with no key (EWeb and EPlay have none);
+  before Settings, in every app that has one); `Settings...  ^,`; `Font...`, with no key (EWeb has none; EPlay's, decided 1 Dec 2026, sets the play list's, the library's and the bar's title lines);
   a line; then the ticks of settings that change at once, with the tick in front: `Work offline`, `Direct
   connection` (no "(TLS)"), the app's own (`Show hidden files`, `Run this site's scripts`), and `Write a log`
   last, in the menu and in Settings. EMail's Translate stays in Options, in a section of its own with a line

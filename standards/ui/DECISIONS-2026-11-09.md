@@ -31,7 +31,7 @@ the context menu, where the evaluation kept it ticking). D13 was confirmed for E
   is clearly there. EMail (M). EWeb and EPDF keep theirs in View.
 - **D6.** `Font...` is in Options, with no key; EHypView and EPDF move it from View and drop ⇧^F. EHypView (M, S),
   EPDF (F).
-- **D7.** EWeb and EPlay have no `Font...` and get none. No work.
+- **D7.** EWeb and EPlay have no `Font...` and get none. No work. *Changed 1 Dec 2026 for EPlay:* EPlay gets Options > `Font...` after Settings, no key, through common's fontsel.c with EPLAY.FNT, fixed-width fonts only, FONT= in EPLAY.INF; the font sets the play list's rows, the library's rows and gallery titles, and the bar's title and artist lines; the bar's times, status and badges stay in the system font, as menus, dialogs and alerts (5.3). EWeb stays without one.
 - **D8.** `Write a log` in the menu and in Settings, in every app that has the item. EMail, EFTP, EUpdate (M). S.
 - **D9 (reversed).** `Direct connection` without `(TLS)` in every app; EMail, EFTP, ECal and EContact drop it
   (M); EWeb stays plain; EPlay keeps its two ticks, `Direct connection` and `Through the Gateway`, as a pair.
