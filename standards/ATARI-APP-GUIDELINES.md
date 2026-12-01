@@ -1064,6 +1064,13 @@ Ctrl+Shift+arrows, Shift+Delete, Tab, Return. A program with a long start calls 
 alone: Shift+letter, the cursor keys, Home, Insert, F1 to F10. Still never give a Shift variant a more dangerous
 meaning than the plain key (D1). Checked in Hatari on TOS 1.04 and 4.04 (`common/tests/busykeys`).
 
+**A program with several windows keeps them in common's `ui/winset.c`** (decided 1 Dec 2026): the front window
+(WF_TOP, else the program's last), ^W to the one longest behind and round them all (nothing with one), ^U the front
+one (a PRG ends with its last), and a Window menu's entries where the program has one (its windows by name, the
+oldest first, the front one ticked). When the AES gives no more windows, `winset_no_window(NAME)`:
+`[1][NAME can't open another|window: the AES has no|more. Close one first.][ OK ]`. EPDF first; EWeb, EHypView
+and EMail move onto it with a release each makes anyway.
+
 ### 3.3 Context menus (must)
 Contents per app, geometry and keys: [ui/MENUS.md](ui/MENUS.md) section 3.
 - **Right-click on a row, a link, an event, a file, a sidebar entry or the page opens a context menu at the
