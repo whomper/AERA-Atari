@@ -108,6 +108,9 @@ int  ftp_settime(FTP *f, const char *name, CTIME utc);	/* MFMT; 0 if it can't */
 int  ftp_noop(FTP *f);
 /* any command; the reply's code, its text in f->reply */
 int  ftp_quote(FTP *f, const char *cmd);
+/* the next reply with no command sent, after a 1yz one: read on while
+   code / 100 == 1 (the Library's progress); 0 when the line is gone */
+int  ftp_reply_next(FTP *f);
 
 /* a file: from offset on (resume), into/from a local file. ascii: TYPE
    A (texts); the Atari's CR LF is what the line carries, so no

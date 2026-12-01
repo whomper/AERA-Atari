@@ -1210,3 +1210,17 @@ int ftp_put(FTP *f, const char *local, const char *name, long offset, long size,
 	}
 	return 1;
 }
+
+/* the next reply with no command sent: after a 1yz preliminary reply (the
+   Library's "112 work 12 of 126" during SITE PREPARE and SITE EDIT) the
+   caller reads on while code / 100 == 1. Each line waits ftp_timeout on its
+   own, so a preliminary line keeps a long job's wait alive. Its code, its
+   text in f->reply; 0 when the line is gone */
+int ftp_reply_next(FTP *f)
+{
+	if (!ftp_alive(f)) {
+		fail(f, "not connected");
+		return 0;
+	}
+	return reply(f);
+}

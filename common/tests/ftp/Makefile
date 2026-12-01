@@ -6,7 +6,7 @@ CFLAGS := -O1 -Wall -Wextra -Wno-unused-parameter -Istub -I../../src
 B      := build
 SRC    := ../../src/ftp.c ../../src/conn.c ../../src/tls_none.c ../../src/util.c ../../src/charset.c ../../src/ctime.c
 
-$(B)/test_ftp: test_ftp.c stubs.c $(SRC) ../../src/ftp.h stub/plat.h
+$(B)/test_ftp: test_ftp.c stubs.c script.h $(SRC) ../../src/ftp.h stub/plat.h
 	@mkdir -p $(B)
 	cc $(CFLAGS) -fsanitize=address,undefined -o $@ test_ftp.c $(SRC) stubs.c
 test: $(B)/test_ftp

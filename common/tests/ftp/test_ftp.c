@@ -5,12 +5,14 @@
  * EPDF's Library), on the build machine: the listings of the servers out
  * there (Unix, DOS, MLSD), the passive replies, and the list's own blocks.
  * EFTP's tests/unit.c cases, word for word; the transfers themselves are
- * EFTP's itest, byte for byte. make test
+ * EFTP's itest, byte for byte. Then ftp_reply_next on stubs.c's scripted
+ * server: the Library's 1yz progress replies before the final one. make test
  */
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include "ftp.h"
+#include "script.h"
 
 static int fails, checks;
 
@@ -139,6 +141,87 @@ static void test_blocks(void)
 	CHECK(l.n == 0);
 }
 
+/* the login ftp_open goes through, every line at once: 220, USER, PASS,
+   FEAT (none), SYST, TYPE I, PWD */
+#define LOGIN "220 eftpgate", "331 the password", "230 the Library: 3 documents", "502 no FEAT", \
+	"215 UNIX Type: L8", "200 TYPE I", "257 \"/\" is the current folder"
+#define LOGIN_AT 0, 0, 0, 0, 0, 0, 0
+
+/* a command whose reply may come as 1yz lines first: the final code, the
+   1yz lines seen in *n, the final text in f->reply */
+static int run(const char *const *line, const unsigned long *at, int count, int *n, FTP **out)
+{
+	char err[100];
+	FTP *f;
+	int code;
+	script_set(line, at, count);
+	f = ftp_open("PI_IP", 2121, "library", "", FTP_PLAIN, err, sizeof(err));
+	*out = f;
+	*n = 0;
+	if (!f) {
+		printf("login: %s\n", err);
+		return -1;
+	}
+	code = ftp_quote(f, "SITE PREPARE /Manuals/a.pdf");
+	while (code / 100 == 1) {
+		++*n;
+		code = ftp_reply_next(f);
+	}
+	return code;
+}
+
+static void test_reply_next(void)
+{
+	FTP *f;
+	int n, code;
+	{	/* a 112 run, then 200 */
+		static const char *const l[] = { LOGIN, "112 work 12 of 126", "112 work 40 of 126",
+						  "112 work 126 of 126", "200 ready 318 4 2381337" };
+		static const unsigned long a[] = { LOGIN_AT, 0, 500, 1000, 1500 };
+		code = run(l, a, 11, &n, &f);
+		CHECK(code == 200);
+		CHECK(n == 3);
+		CHECKS(f ? f->reply : "", "ready 318 4 2381337");
+		CHECK(ftp_alive(f));
+		ftp_close(f);
+	}
+	{	/* a 112 run, then a 4xx in aerapdf's words */
+		static const char *const l[] = { LOGIN, "112 work 3 of 9", "451 aerapdf: the file is damaged" };
+		static const unsigned long a[] = { LOGIN_AT, 0, 500 };
+		code = run(l, a, 9, &n, &f);
+		CHECK(code == 451);
+		CHECK(n == 1);
+		CHECKS(f ? f->reply : "", "aerapdf: the file is damaged");
+		CHECK(ftp_alive(f));
+		ftp_close(f);
+	}
+	{	/* a 1yz line after 59 s keeps the wait alive: 118 s in all */
+		static const char *const l[] = { LOGIN, "112 work 1 of 2", "112 work 2 of 2", "200 ready 7 1 1000" };
+		static const unsigned long a[] = { LOGIN_AT, 0, 59000, 118000 };
+		code = run(l, a, 10, &n, &f);
+		CHECK(code == 200);
+		CHECK(n == 2);
+		ftp_close(f);
+	}
+	{	/* 61 s with no line is the timeout (ftp_timeout, 60 s) */
+		static const char *const l[] = { LOGIN, "112 work 1 of 2", "200 ready 7 1 1000" };
+		static const unsigned long a[] = { LOGIN_AT, 0, 61000 };
+		code = run(l, a, 9, &n, &f);
+		CHECK(code == 0);
+		CHECK(n == 1);
+		CHECK(!ftp_alive(f));
+		ftp_close(f);
+	}
+	{	/* a reply with no 1yz line: read once, ftp_reply_next never called */
+		static const char *const l[] = { LOGIN, "200 ready 318 4 2381337" };
+		static const unsigned long a[] = { LOGIN_AT, 0 };
+		code = run(l, a, 8, &n, &f);
+		CHECK(code == 200);
+		CHECK(n == 0);
+		ftp_close(f);
+	}
+}
+
 int main(void)
 {
 	test_unix();
@@ -146,6 +229,7 @@ int main(void)
 	test_mlsd();
 	test_pasv();
 	test_blocks();
+	test_reply_next();
 	printf("%d checks, %d failed\n", checks, fails);
 	return fails != 0;
 }
