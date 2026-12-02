@@ -1967,16 +1967,28 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
     along the top; a dialog narrower than the list plus a page; the title in the middle; OK on the left (the Font and Languages dialogs and EPlay's Settings still have it: C1).
 - **Which pages, and in what order.** The pages belong to the app, in one word of at most 11 characters,
   in this order, each only if the app has it: **General** (what the app does, and its start), the app's own
-  pages, **Look** (colours, anything seen; a font is chosen in Options > Font..., not here), **Secure**,
-  **Advanced** (logs, tuning, last). **Secure is the same in every app that talks to a server or the
-  Gateway:** "Direct connection: TLS on this Atari (68020 or better)" as a tick (the same tick as the
-  Options item "Direct connection", the two kept in step), and, under it, "Through the Gateway:"
-  with its Address and Port fields (the words of 7.3). Where the apps stand, from the code (9 Nov 2026):
-  EMail: Mail, Writing, Signature, Look, Contacts, Connection (its Secure content is on Connection);
-  EFTP: Transfers, Names, Look, Connection, Secure; EUpdate: Checks, Files, GitHub, Look, Advanced;
-  EWeb: General, Secure, Scripts; EHypView: General, Library. An app with one or two pages still has the
-  list. ECal and EContact's FIELD dialogs are older and are to be brought to this one (a change for their next
-  release; they are in maintenance).
+  pages, **Look** (colours, anything seen; a font is chosen in Options > Font..., not here), **Gateway**,
+  **Advanced** (logs, tuning, last). **Gateway is the same in every app that talks to a server or the
+  Gateway** (decided 2 Dec 2026: the page was "Secure", but the Gateway does far more than a secure
+  connection): "Direct connection: TLS on this Atari (68020 or better)" as a tick (the same tick as the
+  Options item "Direct connection", the two kept in step, the choice between the Gateway and a direct
+  connection), and, under it, "Through the Gateway:" with its Address and Port fields (the words of 7.3).
+  An app whose Gateway settings sit inside another page moves them to a Gateway page of its own (EMail's
+  Connection, EPlay's Stations). Settings that are what the Gateway does for one app go on a page named for
+  them, not "Gateway" (EPDF's document settings: **Optimisation**). The pages after the change (2 Dec 2026):
+  EPDF: General, Optimisation, Gateway; EConvert: General, Gateway; EWeb: General, Gateway, Scripts,
+  Translate; ECal: General, Events, Time zones, Refresh, Contacts, Gateway, Advanced; EContact: General,
+  Refresh, Gateway, Advanced; ClaudeST: Gateway, Advanced; EUpdate: Checks, Files, GitHub, Look, Gateway,
+  Advanced; EFTP: Transfers, Names, Look, Connection, Gateway; EMail: Mail, Writing, Signature, Look,
+  Contacts, Connection, Gateway; EPlay: Playing, Stations, Library, Files, Gateway; EHypView: General,
+  Library. Each app makes the change with its next release. An app with one or two pages still has the list.
+- **Air above the buttons, nothing left behind** (decided 2 Dec 2026): a page's last setting ends at least a
+  full row above Cancel and OK (common's settings.c keeps the pages' area a row short of the buttons; an
+  app gives the dialog the rows its fullest page needs plus that row, and `settings_crowded` is 0 after a
+  build: its tests check it). Every object of a page lies inside the pages' area, so a page switch, which
+  fills that area with the ground, leaves nothing of the page before. An app with its own dialog (ECal's and
+  EContact's FIELD dialogs, until they move to the engine) keeps the same two rules, checked in its rigs by
+  switching from its fullest page to each other page and comparing with that page opened fresh.
 - **One engine** (decided 9 Nov 2026; the hub, 9 Nov): the dialog is `common/ui/settings.c` (`settings_run`), built with
   the object builder `common/ui/dlgbuild.c` (`db_begin`, `db_add`, `db_text`, `db_field`, `db_long`, `db_tick`,
   `db_button`, `db_band`, `db_end`), both lifted out of EMail 2.14's `settings_sidebar()`, `show_page()` and `d_*`
@@ -2274,7 +2286,7 @@ for every app (the ones in maintenance too: section 8).
     that release; a port or a package on the Gateway is the owner's decision first.
   - In maintenance mode this is unchanged: what a focus app asks for goes on, through the same path.
 - **The name is Gateway** (decided 7 Nov 2026): the user sees **Gateway**, never "Pi" or "Pi gateway",
-  in every app: the status line ("Gateway"), Settings' Secure page ("Through the Gateway: address,
+  in every app: the status line ("Gateway"), Settings' Gateway page ("Through the Gateway: address,
   port"), menus, alerts ("The Gateway doesn't answer: is it on?"), the About box, the help guide, the
   README and the release notes. "Raspberry Pi" stays only where the hardware itself is meant (the
   install steps: "on a Raspberry Pi"). The INF keys (`GATE=`, `GATEPORT=`) and the code's names stay.
@@ -2359,7 +2371,7 @@ for every app (the ones in maintenance too: section 8).
   connection is ticked in Settings, so the user hears at once, not at the first connection. The log
   says "TLS.OVL 1.0 loaded, 139 KB, 50 ms"; the About box names `tls_ovl_version()` beside the
   connection.
-- **The name.** The user sees **Direct connection** (decided 24 Oct 2026) in the menu, Settings' Secure
+- **The name.** The user sees **Direct connection** (decided 24 Oct 2026) in the menu, Settings' Gateway
   page, alerts, the help file and the README, never "Falcon mode", which a TT owner doesn't relate to.
   The INF keeps `FALCON=` (its note says Direct connection), so settings carry over.
 - **EUpdate uses TLS.OVL too** (decided 27 Oct 2026; 1.20): it loads the family's TLS.OVL at its
@@ -2503,7 +2515,7 @@ program's window.
 | 5.9 The progress bar: blue in 256, pens 1–15 in 16, black otherwise (`progbar`; 3 Nov) | — | ✓ (2.0, field.c on progbar) | n/a (progress in the info line, as text; decided 22 Nov 2026: the progress stays in the info line) | ✓ (2.5, UI 14) | n/a (none) | n/a | ✓ (0.63) | ✓ (0.6) | — |
 | Speed: common's fast paths used (text_plain, text_fx, scr_rows, scr_fill, pb_vdi, DLG_CPU, offdraw), none slower under NVDI with a GDOS font (1 Nov) | ✓ (2.40: text_fx; scr_fill under scr_cpu_wins(); scr_xor under text_plain_state() > 0) | ✓ (1.76: its own audit; offdraw for the window) | — | ✓ (text_plain, text_fx, scr_rows, offdraw, scr_fill, pb_vdi, DLG_CPU) | ✓ | — | — | — | — |
 | Speed: a redraw of 300 ms or less is drawn in one piece, a longer one in pieces of at most 100 ms (decided 4 Nov) | ✓ (2.56; the whole window in one piece, decided 20 Nov: whole, as 2.55) | ✓ (2.11: every redraw 300 or less in one piece; the whole window after ^S or sizing up to 390 on a real Falcon, whole: accepted 20 Nov; the ST whole, 28d08fc) | ✓ (2.25: a message, Find and a resize drawn in one piece; the main window whole on an ST, 380-480 ms, decided 19 Nov) | ✓ (2.15: nothing over 300 in one stretch on the Falcons and TT, whole redraw 225-275, resize 235; pieces cost 16-39 %, so whole; the ST whole, decided 19 Nov) | ✓ (the ST's whole draws accepted 19 Nov) | — | ✓ (EWEBST.PRG in pieces of 85 ms past 300; EWEB.PRG whole, decided 7 Nov: pieces only for the ST) | ✓ (dcf4ffd3a: bands of about 60 ms) | to check |
-| 7.3 The name is Gateway, never "Pi" or "Pi gateway", in the status line, Settings' Secure page, menus, alerts, About box, guide, README and notes (decided 7 Nov) | ✓ | ✓ | ✓ (dc310f2b) | ✓ (2.17, ac02729) | n/a (no network) | ~ (one "Waiting for bridge..." left) | ✓ | next release | ✓ |
+| 7.3 The name is Gateway, never "Pi" or "Pi gateway", in the status line, Settings' Gateway page, menus, alerts, About box, guide, README and notes (decided 7 Nov) | ✓ | ✓ | ✓ (dc310f2b) | ✓ (2.17, ac02729) | n/a (no network) | ~ (one "Waiting for bridge..." left) | ✓ | next release | ✓ |
 | 7.3 Work handed to the Gateway shows three phases in the status line: Sending, Working, Receiving (`conn_phase`; decided 7 Nov) | — | n/a (dav passes CardDAV through) | ✓ (db649250) | — | n/a | — | ✓ (Sending / The Gateway is loading / Receiving) | with the Gateway mode | — |
 | 1.2 The hub's checks follow the release; a fault is fixed forward by a new release, never rolled back (decided 7 Nov) | ✓ (2.55) | maintenance | ✓ (8dfe31a8) | ✓ (2.16) | maintenance | ✓ (2.12-2.14) | ✓ | next release | ✓ |
 | 1.2 Fewer releases, each carrying more; only a data-loss, security or crash fault alone (decided 26 Nov) | ✓ (8cf2ae380) | ✓ (5ed3459d3) | ✓ (main, after 2.30) | ✓ (45508a8) | ✓ (352d00a) | ✓ (b0e0d11b7) | ~ (11cac5470 on its branch; EUpdate ✓ 9c00aaf2; AERA-Gateway ✓ 576f115) | ✓ (cb354f0) | ~ (113ff70a9 on midi; main with the next candidate) |
