@@ -1251,7 +1251,11 @@ int ftp_quote_secret(FTP *f, const char *cmdline, int words)
 	watch(">", shown);
 	f->used = pf_ms();
 	ok = conn_cmd(f->c, words > 1 ? 2 : 1, "%s", line);
-	memset(line, 0, sizeof(line));
+	{
+		volatile char *v = line;	/* (a memset here the compiler may leave out) */
+		for (i = 0; i < (int)sizeof(line); i++)
+			v[i] = 0;
+	}
 	if (!ok) {
 		if (!conn_stop)
 			f->c->dead = 1;
