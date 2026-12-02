@@ -1978,13 +1978,14 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
   login, or the provider's, in the account dialog), the Gateway page has the tick and no Address or Port: a
   line under it says where the address is ("The Gateway's address is each account's server (Account >
   Edit)"), and the servers stay with the accounts. A service the Gateway runs for an app's own work stays on
-  that app's page (EMail's Translate on Connection, EPDF's on General, EWeb's Translate page). Settings that are what the Gateway does for one app go on a page named for
+  that app's page (EMail's Translate on Connection, EPDF's on General, EWeb's Translate page). An edition
+  with no TLS (EPlay's STE edition) names the tick "Direct connection" alone. Settings that are what the Gateway does for one app go on a page named for
   them, not "Gateway" (EPDF's document settings: **Optimisation**). The pages after the change (2 Dec 2026):
   EPDF: General, Optimisation, Gateway; EConvert: General, Gateway; EWeb: General, Gateway, Scripts,
   Translate; ECal: General, Events, Time zones, Refresh, Contacts, Gateway, Advanced; EContact: General,
   Refresh, Gateway, Advanced; ClaudeST: Gateway, Advanced; EUpdate: Checks, Files, GitHub, Look, Gateway,
   Advanced; EFTP: Transfers, Names, Look, Connection, Gateway; EMail: Mail, Writing, Signature, Look,
-  Contacts, Connection, Gateway; EPlay: Playing, Stations, Library, Files, Gateway; EHypView: General,
+  Contacts, Connection, Gateway; EPlay: Playing, Library, Files, Gateway (Stations held only the Gateway's address, so it goes); EHypView: General,
   Library. Each app makes the change with its next release. An app with one or two pages still has the list.
 - **Air above the buttons, nothing left behind** (decided 2 Dec 2026): a page's last setting ends at least a
   full row above Cancel and OK (common's settings.c keeps the pages' area a row short of the buttons; an
