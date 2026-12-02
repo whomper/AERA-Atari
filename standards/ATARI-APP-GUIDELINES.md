@@ -1974,7 +1974,11 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
   Options item "Direct connection", the two kept in step, the choice between the Gateway and a direct
   connection), and, under it, "Through the Gateway:" with its Address and Port fields (the words of 7.3).
   An app whose Gateway settings sit inside another page moves them to a Gateway page of its own (EMail's
-  Connection, EPlay's Stations). Settings that are what the Gateway does for one app go on a page named for
+  Connection, EPlay's Stations). Where each account names its own server (EMail: the Gateway's servers and
+  login, or the provider's, in the account dialog), the Gateway page has the tick and no Address or Port: a
+  line under it says where the address is ("The Gateway's address is each account's server (Account >
+  Edit)"), and the servers stay with the accounts. A service the Gateway runs for an app's own work stays on
+  that app's page (EMail's Translate on Connection, EPDF's on General, EWeb's Translate page). Settings that are what the Gateway does for one app go on a page named for
   them, not "Gateway" (EPDF's document settings: **Optimisation**). The pages after the change (2 Dec 2026):
   EPDF: General, Optimisation, Gateway; EConvert: General, Gateway; EWeb: General, Gateway, Scripts,
   Translate; ECal: General, Events, Time zones, Refresh, Contacts, Gateway, Advanced; EContact: General,
@@ -1987,7 +1991,7 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
   app gives the dialog the rows its fullest page needs plus that row, and `settings_crowded` is 0 after a
   build: its tests check it). Every object of a page lies inside the pages' area, so a page switch, which
   fills that area with the ground, leaves nothing of the page before. An app with its own dialog (ECal's and
-  EContact's FIELD dialogs, until they move to the engine) keeps the same two rules, checked in its rigs by
+  EContact's FIELD dialogs, until they move to the engine; EMail's own) keeps the same two rules, checked in its rigs by
   switching from its fullest page to each other page and comparing with that page opened fresh.
 - **One engine** (decided 9 Nov 2026; the hub, 9 Nov): the dialog is `common/ui/settings.c` (`settings_run`), built with
   the object builder `common/ui/dlgbuild.c` (`db_begin`, `db_add`, `db_text`, `db_field`, `db_long`, `db_tick`,
