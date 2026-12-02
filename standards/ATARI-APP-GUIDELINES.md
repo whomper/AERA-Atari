@@ -1965,7 +1965,8 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
     pages are reached from the keyboard (D25).
   - **Not allowed:** one long page with no list (EPDF 2.1 had one); the list as a row of tabs or buttons
     along the top; a dialog narrower than the list plus a page; the title in the middle; OK on the left (the Font and Languages dialogs and EPlay's Settings still have it: C1).
-- **Which pages, and in what order.** The pages belong to the app, in one word of at most 11 characters,
+- **Which pages, and in what order.** The pages belong to the app, in one word of at most 11 characters (12 where the app gives the list 14 columns: EPDF's
+  Optimisation),
   in this order, each only if the app has it: **General** (what the app does, and its start), the app's own
   pages, **Look** (colours, anything seen; a font is chosen in Options > Font..., not here), **Gateway**,
   **Advanced** (logs, tuning, last). **Gateway is the same in every app that talks to a server or the
