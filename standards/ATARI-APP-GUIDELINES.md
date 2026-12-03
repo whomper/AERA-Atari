@@ -841,6 +841,8 @@ gets a reader started, and sends the rest elsewhere.
   - on AC_OPEN shows `acc_small_alert(NAME, FILE)`: "[1][NAME needs|an Atari with 2 MB or more.|Remove
     FILE|from the boot drive.][ OK ]", and nothing else;
   - its README's Getting started says accessories need 2 MB, and the program edition runs on 1 MB.
+  EUpdate installs the accessories on every machine, a 1 MB one too (decided 3 Dec 2026): the user
+  decides what stays in the boot drive; the alert above and the README tell them.
   The accessories' ST rigs run on `ST-2` (2 MB, TOS 1.04, common's machines.py); on `ST-1` an accessory's
   rig checks only the above (the alert from the Desk entry, nothing taken: Malloc(-1) the same before and
   after the accessory's start), and `acc_all.py` refuses it.
