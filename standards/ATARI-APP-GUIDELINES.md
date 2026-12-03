@@ -1004,7 +1004,7 @@ The exact rules, every app's bar and the wording are in [ui/MENUS.md](ui/MENUS.m
   before Settings, in every app that has one); `Settings...  ^,`; `Font...`, with no key (EWeb has none; EPlay's, decided 1 Dec 2026, sets the play list's, the library's and the bar's title lines);
   a line; then the ticks of settings that change at once, with the tick in front: `Work offline`, `Direct
   connection` (no "(TLS)"), the app's own (`Show hidden files`, `Run this site's scripts`), and `Write a log`
-  last, in the menu and in Settings. EMail's Translate stays in Options, in a section of its own with a line
+  last (in the menu only, not in Settings: decided 3 Dec 2026). EMail's Translate stays in Options, in a section of its own with a line
   above and below. **There is no Hebrew keyboard item** (5.3: F10 alone). A setting that has a tick in Options
   and a tick in Settings is one setting, kept in step.
   File holds only what concerns files and the program (Open, Save, Close window, Next window, Quit and the
@@ -1939,8 +1939,8 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
   own pages). Its parts, in characters of the system font (a character is `gl_wchar` x `gl_hchar`), as
   built there:
   - **The box.** Width `SX + PW`, where `SW = 13` is the list's width, `SX = SW + 2 = 15` where a page
-    starts, and `PW` = 42 (EMail, EFTP, EUpdate), 44 (EWeb). Height 16 or 17 rows (EFTP, EUpdate 16, EMail 17,
-    EWeb 20): the tallest page, plus the heading, plus the button row, plus one empty row. An `OUTLINED`
+    starts, and `PW` = 42 (EMail, EFTP, EUpdate), 44 (EWeb). Height: the tallest page from row 2, plus the
+    row of air, plus the button row, plus one empty row (2 rows fewer than with the headings before 3 Dec 2026). An `OUTLINED`
     `G_BOX`, as every dialog (5.6).
   - **The title band.** The first row, " Settings" (a space, then the word), in the dialog's title look
     (`d_band`, `G_BOXTEXT` 0x1071 in EHypView). In an AES window (`dlg_band`, 3.5) the window's title says it
@@ -1950,15 +1950,18 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
     per `G_BOXTEXT` with `TOUCHEXIT`, rows 2, 4, 6 ... (every second row, each step a half character
     lower than the last: `gap = gl_hchar / 2`). **The chosen page is a black bar** (its `te_color` is 0x1071,
     the others' 0x1180; never `SELECTED`, 5.6), never a button, never a tab, never a frame.
-  - **A page** at column `SX`: its name as a heading on row 2 (`G_STRING`), under it on row 3 a one-pixel
-    line across the page (`G_BOX` 40 wide, 0 rows high plus 1 pixel, 2 pixels down), and its settings from
-    row 4. One page's objects are shown at a time (`page_of[]`, `show_page()`); a click on a name changes the
+  - **A page** at column `SX`: its settings from row 2, with **no heading and no line over them**
+    (decided 3 Dec 2026: the list's black bar names the page already; a heading repeating it took space for
+    nothing; common's settings.c, 3 Dec 2026). One page's objects are shown at a time (`page_of[]`, `show_page()`); a click on a name changes the
     page and the dialog stays open.
   - **The settings.** Labels are `G_STRING`s at column `SX`; the values' column is `SX + 30` (EMail's `FX`);
     a tick is `d_tick` (the family's tick box, then its words), a field is `d_field` (framed, 5.4), a
     choice of up to four is radio buttons (the engine greys one that does not apply; D24), of more a pop-up button
-    (5.7), from many a button ending in "..." (5.7). Words that explain
-    a setting go in `G_STRING`s under it, 3 columns in from the tick, 38 characters at most.
+    (5.7), from many a button ending in "..." (5.7). **No explanations in Settings** (decided 3 Dec 2026:
+    explanations are for the help file): a page holds labels, ticks, fields, choices and their units (KB, %,
+    min, hours) only; no line under a setting saying what it does, what it needs, where else it is set, its
+    limits, or what to install on the Gateway. Each such text moves to the help file's Settings chapter (4.3),
+    under the page's name. A number out of its limits says so in its alert (D30).
   - **The buttons.** On row `H - 2`, **Cancel then OK**, 10 wide each, OK at the right: Cancel at
     `W - 24`, OK at `W - 12` (EMail: `SX + 18` and `SX + 30`; EWeb is off by 2 and 1: ui/DEVIATIONS.md C3). OK is `DEFAULT`. Both `EXIT`. Return is OK, Esc
     and Undo are Cancel (3.5). No Apply, no Help button, no other buttons in the dialog's own row.
@@ -1970,8 +1973,10 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
 - **Which pages, and in what order.** The pages belong to the app, in one word of at most 11 characters (12 where the app gives the list 14 columns: EPDF's
   Optimisation),
   in this order, each only if the app has it: **General** (what the app does, and its start), the app's own
-  pages, **Look** (colours, anything seen; a font is chosen in Options > Font..., not here), **Gateway**,
-  **Advanced** (logs, tuning, last). **Gateway is the same in every app that talks to a server or the
+  pages, **Look** (colours, pictures, text size, anything seen; a font is chosen in Options > Font..., not
+  here), **Gateway**. **No Advanced page** (decided 3 Dec 2026): `Write a log` is in the Options menu only
+  (6.4), and a setting that sat on Advanced goes to the page it belongs to (EUpdate's "Check certificates on
+  the DSP" to Gateway, under Direct connection, as ECal's, EContact's and EMail's). **Gateway is the same in every app that talks to a server or the
   Gateway** (decided 2 Dec 2026: the page was "Secure", but the Gateway does far more than a secure
   connection): "Direct connection: TLS on this Atari (68020 or better)" as a tick (the same tick as the
   Options item "Direct connection", the two kept in step, the choice between the Gateway and a direct
@@ -1983,11 +1988,12 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
   Accounts... > Edit)"), and the servers stay with the accounts. A service the Gateway runs for an app's own work stays on
   that app's page (EMail's Translate on Connection, EPDF's on General, EWeb's Translate page). An edition
   with no TLS (EPlay's STE edition) names the tick "Direct connection" alone. Settings that are what the Gateway does for one app go on a page named for
-  them, not "Gateway" (EPDF's document settings: **Optimisation**). The pages after the change (2 Dec 2026):
-  EPDF: General, Optimisation, Gateway; EConvert: General, Gateway; EWeb: General, Gateway, Scripts,
-  Translate; ECal: General, Events, Time zones, Refresh, Contacts, Gateway, Advanced; EContact: General,
-  Refresh, Gateway, Advanced; ClaudeST: Gateway, Advanced; EUpdate: Checks, Files, GitHub, Look, Gateway,
-  Advanced; EFTP: Transfers, Names, Look, Connection, Gateway; EMail: Mail, Writing, Signature, Look,
+  them, not "Gateway" (EPDF's document settings: **Optimisation**). The pages (2 Dec 2026; 3 Dec 2026):
+  EPDF: General, Optimisation, Gateway; EConvert: General, Gateway; EWeb: General, Look, Gateway, Scripts,
+  Translate (Look takes what is seen: pages' pictures, text size, EWeb's own colours in 256 colours, narrow
+  letters for Arial's pages; the cookie jar moves from Gateway to General); ECal: General, Events, Time zones,
+  Refresh, Contacts, Gateway; EContact: General, Refresh, Gateway; ClaudeST: General (the system file
+  selector), Gateway; EUpdate: Checks, Files, GitHub, Look, Gateway; EFTP: Transfers, Names, Look, Connection, Gateway; EMail: Mail, Writing, Signature, Look,
   Contacts, Connection, Gateway; EPlay: Playing, Library, Files, Gateway (Stations held only the Gateway's address, so it goes); EHypView: General,
   Library. Each app makes the change with its next release. An app with one or two pages still has the list.
 - **Air above the buttons, nothing left behind** (decided 2 Dec 2026): a page's last setting ends at least a
@@ -2154,8 +2160,8 @@ opened its 491 KB index 123 times, 4 KB at a time. Decided 18 Oct 2026:
   own logger outside `conn.c` does the same.
 - **No log without its switch** (decided 14 Nov 2026: a menu item to turn the log on and off, kept as a
   setting). A program that writes a log of its own (`NAME.LOG`: connections, measurements, a quit's
-  steps, anything else) has `Write a log` as a tick in Options (last, 3.1) and in Settings, one setting kept
-  in step, stored in its INF as `LOG=` and off until the user ticks it. With it off, nothing is written: no
+  steps, anything else) has `Write a log` as a tick in Options (last, 3.1), not in Settings (decided 3 Dec 2026: the menu has
+  it; it was in both from 14 Nov), stored in its INF as `LOG=` and off until the user ticks it. With it off, nothing is written: no
   file, not one line. `CRASH.LOG` is the one exception, written by the crash handler (6.4) only after a
   crash. Found without it on 14 Nov: EHypView (`ehypview.log`, its quit's steps), ClaudeST (`CLAUDEST.LOG`,
   the same) and EPlay (`EPLAY.LOG`, every run).
@@ -2534,6 +2540,7 @@ program's window.
 | 1.2 At least 60% of an app's Atari boots per candidate run under NVDI, every app the same (decided 7 Nov); the app's session needs the NVDI copy copy | ✓ (2.61 gate: 44 of 69 boots under NVDI) | has NVDI; next release | ✓ (2.22: 35 of 58 boots under NVDI) | ✓ (2.17 gate: 33 of 55 boots under NVDI) | ✓ (2.9) | needs NVDI; next release | needs NVDI; next candidate | needs NVDI; next candidate | needs NVDI; next candidate |
 | 3.1/6.1 Settings in the family's layout (sidebar list, page heading and line, Cancel and OK on row H-2) and in Options, not File (decided 9 Nov) | ✓ (common's Settings engine; 2.54) | ✓ (dc9ec257, 2.9: its own FIELD dialog in the engine's layout, for the 1 MB ST) | ✓ (the reference: settings_sidebar) | ✓ | ✓ (src/gem/settings.c) | ✓ (b736182e, 3e5e3a66; 2.11) | ✓ | ✓ (d9663a9cd, 762f5e0fe) | to check |
 | 3.1 Settings: the Gateway page (was Secure), a row of air above Cancel and OK, nothing left after a page switch (decided 2 Dec) | ~ on main (d047c4973; settings_test.py), next release | ~ on main (bb218db65; settings_keys.py), next release | ~ on main (0a1e92a2; keys_test.py), next release | ✓ 2.20 (settings_air_test.py: ST:med's Gateway row fixed) | next release (the air rule) | ~ on main (d788ce211; was crowded 4, now 0), next release | 1.34 | ~ on main (c4f3cec64: General, Optimisation, Gateway), next release | ✓ 1.66 (Stations gone; settings_test.py) |
+| 3.1 Settings without page headings or explanations, no Advanced page, `Write a log` in the menu only; EWeb's Look page (decided 3 Dec 2026) | next release | next release | next release | next release | next release | next release | next release | next release | next release |
 | 3.1 to 6.3 and 5.10, 5.11: the UI standards in `ui/` (menus, controls, windows); each app answers the rows of `ui/DEVIATIONS.md` that name it (9 Nov) | maintenance | maintenance | maintenance | ✓ (UI backlog done but item 7, still to be decided) | maintenance | ✓ (DEVIATIONS rows done; UI-BACKLOG 10 of 10) | to check | to check | to check |
 | 3.1 Options: the account or site item, Settings, Font (no key), a line, the ticks (D6, D7, D13) | ✓ (Add account or calendar... before Settings, 4ce7333; 2.47) | ✓ (eea9b0e0, 2.0) | ✓ (the Options menu) | ✓ (0930976) | ✓ (8d67995, acf737d) | ✓ (b736182e, 2.11) | ✓ | ✓ (762f5e0fe, b39b6cb6b) | ✓ (6ba89f273, 1.14) |
 | 3.1 `Write a log` and `Direct connection`, in the menu and in Settings (D8, D9) | ✓ (4ce7333; 2.47) | ✓ (eea9b0e0; Settings dc9ec257, 2.9) | ✓ (6dd8edac, 2.15) | ✓ (0930976) | — | ✓ (2.10; Direct n/a, no TLS) | ✓ (menu and Settings) | — | ✓ (f51accc7f 1.37; f73f23477 1.1) |
