@@ -36,7 +36,9 @@ makes anyway.
   A title's text is `" File "`: a space each side.
 - **A program with several windows has a Window title** (decided 13 and 14 Nov 2026: EWeb 1.11, then EHypView), the last
   of its own titles, before Options: its windows, oldest first, by what each shows (a page's title); the one in front
-  ticked; choosing another tops it (`WF_TOP`, as Next window does). Close window and Next window stay in File (3.1).
+  ticked; choosing another tops it (`WF_TOP`, as Next window does). **The windows' commands are in it, not in File**
+  (decided 3 Dec 2026): New window (where the app has one), Close window ^U, Next window ^W, a line, then the windows;
+  File keeps Quit ^Q.
 - **The Desk title is the product name, `" EMail "`, never the word "Desk"** (1.1). Its menu is
   `About NAME...` and nothing else of the app's. The builder adds a line and six slots that the AES fills
   with the accessories' names, and makes this menu at least 22 characters wide (`common/ui/mbar.c`:
@@ -109,7 +111,7 @@ makes anyway.
 
 ### 1.5 The titles' contents
 - **File** holds what concerns the program and its files: Open, Save, Close window ^U, Next window ^W (only an
-  app with more than one window), Quit ^Q last. Order: Close window, Next window, Quit, with **one line above
+  app with more than one window and no Window title: with one, they are in Window, decided 3 Dec 2026), Quit ^Q last. Order: Close window, Next window, Quit, with **one line above
   the Close/Next/Quit group and none inside it** (MD8, MD9): EMail, EWeb and ClaudeST have it above the group
   already; EHypView has one inside it (corrected 9 Nov). A command on the app's own things is in that
   thing's menu, New among them (EMail's New message under Message, ECal's New event under Event, EContact's
