@@ -5,6 +5,7 @@
  * From Claude ST (whomper/ClaudeST), extended for EMail's dialogs, ECal's
  * accessory and iconify, EContact's clipboard and EFTP's VDI cache.
  */
+#define GEM_NO_EMU	/* (evnt_multi_ is this file's own: gem_emu.c wraps it for the apps) */
 #include "tos.h"
 #include "gem.h"
 
