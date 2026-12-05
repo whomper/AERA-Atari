@@ -2407,6 +2407,14 @@ for every app (the ones in maintenance too: section 8).
 
 ## 8. Where each app stands (October 2026; checked with every app 22 Nov 2026)
 
+**1.0 reached (decided 5 Dec 2026).** EWeb, EPDF and EPlay are at 1.0; they stay the active apps and go
+on with new work in phases the owner approves. The apps in maintenance below stay in it (decided 5 Dec
+2026), each until the owner says otherwise. A new program joins the active apps: **EVideo**, a video viewer
+(decided 5 Dec 2026): through the Gateway's video service on every machine (port 8780; `aera-gateway
+install video` adds yt-dlp and ffmpeg on the Pi), and a Direct connection without the Pi on the fast
+machines (CT63, FireBee, V4SA: 144p, 240p where they keep up), the user setting the picture's size,
+colours, frame rate and sound. The measurements behind it: `common/tests/vidbench`.
+
 **Focus and maintenance (decided 1 Nov 2026).** EWeb, EPDF and EPlay have the family's effort until
 they reach 1.0. Every other app (ECal, EContact, EMail, EFTP, EHypView, ClaudeST, EUpdate, EDOS and
 EFTP_XL) is in maintenance mode. **AERA-Gateway is not** (decided 28 Nov 2026: the Gateway mirrors the
@@ -2448,7 +2456,7 @@ program's window.
 
 | Rule | ECal | EContact | EMail | EFTP | EHypView | ClaudeST | EWeb | EPDF | EPlay |
 |---|---|---|---|---|---|---|---|---|---|
-| Mode (decided 1 Nov 2026) | maintenance (2.62) | maintenance (2.19) | maintenance (2.37) | maintenance (2.19) | maintenance (2.13) | maintenance (2.21) | focus (1.32; 1.0 on 10 Nov) | focus (2.51) | focus (1.66) |
+| Mode (decided 1 Nov 2026) | maintenance (2.62) | maintenance (2.19) | maintenance (2.37) | maintenance (2.19) | maintenance (2.13) | maintenance (2.21) | active (1.0 reached, 5 Dec 2026) | active (1.0 reached, 5 Dec 2026) | active (1.0 reached, 5 Dec 2026) |
 | 1.1 Desk name = product name | ✓ | ✓ | n/a | n/a | ✓ | n/a | n/a (program only) | n/a (program only) | — |
 | 1.2 Build doesn't change VERSION; releases | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (VERSION in st/claudest.c) | ✓ | ✓ (0.1) | — |
 | 1.3 About: layout and GPL line | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (common's, 0.1) | — |

@@ -8,6 +8,10 @@ This repo is the reference for the AERA Atari family. It holds:
   `standards/ATARI-XL-GUIDELINES.md`; test with `python3 xl/tests/test_tools.py`,
   `test_ax.py` and `test_sim.py` before pushing)
 
+- **1.0 reached (decided 5 Dec 2026).** EWeb, EPDF and EPlay are at 1.0 and stay the active apps;
+  every other app stays in maintenance until the owner says otherwise. EVideo, the video viewer, is a
+  new active program (the Gateway's video service on port 8780 with yt-dlp and ffmpeg; Direct on the
+  fast machines). Section 8 of the guidelines has it.
 - **Focus and maintenance (decided 1 Nov 2026).** EWeb, EPDF and EPlay are the focus until 1.0; every
   other app is in maintenance mode (ATARI-APP-GUIDELINES.md, section 8): no new features or speed
   rounds. Shared work serves the three first. Only the owner ends it, explicitly.
