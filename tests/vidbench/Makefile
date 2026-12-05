@@ -25,7 +25,7 @@ $(B)/vidbench.elf: $(RT) $(B)/vidbench.o $(B)/vidcopy.o
 	$(CC) $(LDFLAGS) -o $@ $^ -lgcc
 $(B)/vidbench.o: vidbench.c | $(B)
 	$(CC) $(CFLAGS) -c -o $@ $<
-$(B)/vidcopy.o: vidcopy.S | $(B)
+$(B)/vidcopy.o: $(A)/vidcopy.S | $(B)
 	$(CC) -m68000 -c -o $@ $<
 $(B)/%.o: $(A)/%.c | $(B)
 	$(CC) $(CFLAGS) -c -o $@ $<
