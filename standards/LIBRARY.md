@@ -32,8 +32,9 @@ Decided 6 Dec 2026. How the family's programs browse a library of music and vide
 - **Playing a video:** EVideo hands the Jellyfin stream address and the token to the Pi's video service
   (videogate). videogate fetches the stream from Jellyfin and makes it into the Atari's format, the same way it
   does for YouTube. Jellyfin's own transcoding is not used for the Atari's format.
-  - If Jellyfin is on another machine on the home network, videogate reaches it under guideline 7.3: `--allow-local`,
-    and only the checked address. If Jellyfin is on the Pi itself, the connection stays on the Pi.
+  - Jellyfin runs on the Pi itself (decided 6 Dec 2026). It is installed by the owner, outside AERA-Gateway, so the
+    installer never installs, updates or removes it. videogate reaches it on the Pi's loopback (127.0.0.1, Jellyfin's
+    port 8096 by default, and a setting can change it), so no connection goes back into the home network.
   - EVideo decides videogate's protocol. The Gateway session integrates it and releases it.
 - **Songs** stay as they are in EPlay: MP3 from Jellyfin's universal audio at the bit rate EPlay asks for.
 
