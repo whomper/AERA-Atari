@@ -614,8 +614,38 @@ podcasts and what has been heard of them, and `src/rss.c/.h`, a feed read as it 
 that names no source links none of it. `tests/libwin`: EPlay's window cases with its tabs, the
 podcasts, a video viewer's tabs (resume, films, a series' seasons and episodes, a season played,
 places reported), an app that plays one item at a time, a stand-in adapter that lists songs alone, and 20000 clicks, keys, scrolls and
-sizes at random, under AddressSanitizer; `test_pod.c` and `test_rss.c` as EPlay's. The GEM side
-(`ui/libgem.c`) follows.
+sizes at random, under AddressSanitizer; `test_pod.c` and `test_rss.c` as EPlay's.
+
+**The window on GEM** (`ui/libgem.c/.h`, 6 Dec 2026, EPlay's `libhost.c`): the `ML_HOST` an app
+gives, made once from its `ML_GEMDEF` (its name and version, tabs, title, its settings and the INF's
+place for the window, its list, its log, its drawing's `forget` and font hooks, and where the
+window's logic is: `&ml_winops`, or its overlay's). The window and its messages, the redraws asked in
+one turn drawn once, a press and its double click timed as `click.c` does, the slider; keys only
+when it is on top, Control's left to the app. The rows' pictures are fetched one a turn after the
+rows, unpacked by `pic.c` at their size, and made once into the screen's own form: in true colour
+each pixel as the VDI describes it (`src/scrfmt.c/.h`, EPlay's, with `tests/scrfmt`), else dithered
+to the pens as the VDI has them at that moment and blitted a pen at a time; on 256 colours the pens a
+picture holds (`picpens.h`, 192 on) are left out. An app that sets pens calls
+`mlg_palette_changed()`, and the pictures are made again from the pens as they are then. Requests and
+documents go through `src/http.c`; the app's `feed` hook (its sound) is called every 30 ms while one
+waits, as `pf_idle`, which is given back after. `mlg_signin` names the Atari to the server once
+(`atari-` and eight hex digits). `tests/libgem`: the host test against a stand-in AES and VDI, a
+scripted network and a stand-in window logic; `run.py` runs MLTEST.PRG (`make prg`: the window, its
+logic and `libjf.c` linked as EVideo links them) against a stand-in Jellyfin of its own through
+FAKESTNG: the sign-in's POST, the rows asked with its key, the row's picture in the screen's
+colours, an artist, album and song opened and played, a series, season and episode, the sound fed
+while the requests waited, a wrong password refused, on a Falcon with 256 colours and an STE in mono.
+
+**The HTTP client** (`src/http.c/.h`, 6 Dec 2026): EUpdate's, the better base (kept connections and
+a second try on a new one, chunks and their trailer, gzip, redirects to addresses of thousands of
+characters, every length bounded, the rate limit, a download to a sink 16 KB at a time, the
+Gateway's proxy form), with EPlay's needs folded in: a POST with its body, `Content-Type` and
+`Content-Length` (a redirect after it is a GET, but for 307 and 308; the body is not logged), an
+`Authorization` sent to its own host only and never past a redirect, `Accept: */*` for any
+document, a sink that says it has enough (`HTTP_SINK_ENOUGH`: done, the connection closed), and a
+wait's most per request. The request is zeroed in memory once sent. EUpdate and EWeb move onto it
+later. `tests/http`: EUpdate's cases and EPlay's against a scripted network, under
+AddressSanitizer.
 
 ## Coming next
 
