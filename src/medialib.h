@@ -40,13 +40,15 @@ typedef struct {
 	char album[ML_SUB];		/* a song's album; an episode's season */
 	long len_ms;			/* its length, or an album's or a playlist's in all; 0 unknown */
 	long resume_ms;			/* where it was stopped last, to go on from; 0 from the start */
+	long day;			/* a podcast's episode's date, days since 1 Jan 1970; 0 unknown */
 	int kind;			/* MK_* */
-	int count;			/* the songs, episodes or seasons in it; 0 unknown */
+	int count;			/* the songs, episodes or seasons in it; 0 unknown (a podcast:
+					   its new episodes; a podcast's episode: 1 new) */
 	int year;			/* 0 unknown */
 	int track;			/* a song's number on its album, an episode's in its season, a season's; 0 unknown */
 	int season;			/* an episode's season number; 0 unknown */
 	char media;			/* MM_* */
-	char played;			/* 1 watched or heard to the end */
+	char played;			/* 1 watched or heard to the end (resume_ms > 0: part of it) */
 	char pic[ML_ID];		/* the item whose picture shows it (a song: its album's); "" none */
 } ML_ITEM;
 
