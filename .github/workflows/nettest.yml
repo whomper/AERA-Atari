@@ -29,7 +29,7 @@ jobs:
       - name: Build and test
         run: |
           make -C common/tests/netbench
-          make -C common/tests/netbench test
+          sudo make -C common/tests/netbench test
           mkdir -p dist
           cp common/tests/netbench/build/NETTEST.TOS dist/nettest.tos
           cp common/tests/netbench/netbench.py common/tests/netbench/readme.txt dist/
