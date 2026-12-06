@@ -1,0 +1,45 @@
+name: AERANEC
+
+# AERANEC.STX (common/net/enec): the STinG driver for an EtherNEC or a
+# NetUSBee, in place of ENEC.STX. Only formal releases leave the build
+# machine: run this workflow on main with a tag (aeranec-1, aeranec-2, ...
+# never reused) and the notes. Its tests under STinG need real TOS and
+# STinG's own files, so they run on the build machine (make test there),
+# not here.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. aeranec-1 (never reuse a number)"
+        required: true
+      notes:
+        description: "Release notes (what changed, what to send back)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: The cross compiler
+        run: |
+          echo https://mirrors.edge.kernel.org/ubuntu | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y gcc-m68k-linux-gnu
+      - name: Build
+        run: |
+          make -C common/net/enec
+          mkdir -p dist
+          cp common/net/enec/build/AERANEC.STX dist/aeranec.stx
+          cp common/net/enec/readme.txt dist/
+          cd dist && zip -9 aeranec.zip aeranec.stx readme.txt
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG exists: never reuse a number"; exit 1; fi
+          gh release create "$TAG" dist/aeranec.zip --title "AERANEC $TAG" --notes "$NOTES" --target "$GITHUB_SHA"
