@@ -11,6 +11,9 @@ Decided 6 Dec 2026. How the family's programs browse a library of music and vide
 - **The browser talks to a library through an adapter.** Jellyfin is the first adapter. More can be added
   later without changing the browser. One planned adapter is the Gateway's own storage, the Document Repository
   that EPDF's Library uses today (eftpgate `--library`).
+- **Every adapter is shared.** An adapter is written once, in `common/`, never inside one app. Every app that has
+  the browser gets every adapter with its next sync. Which kinds of item it shows is the app's choice: EPlay shows
+  songs, EVideo shows videos.
 - **Documents stay in the Library.** EPDF's Library (docs/LIBRARY.md in EPDF, `common/src/repo.c`) stays the place
   for documents. It gets no "video" kind, so the proposal to add one is withdrawn.
 
