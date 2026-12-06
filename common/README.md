@@ -591,8 +591,31 @@ MP3 at the account's kbit/s; a video has none: it plays through the Gateway's vi
 id and the account's token (`jf=`), so the key never goes into an address. Jellyfin's paths are
 10.9's and later's. `tests/medialib`: the table with a stand-in adapter beside Jellyfin, every
 request, answers in Jellyfin's shape read, then every answer cut short at every length and changed
-at random, under AddressSanitizer and as 68000 code under qemu-m68k. The window (`ui/libwin.c`)
-follows.
+at random, under AddressSanitizer and as 68000 code under qemu-m68k.
+
+**The window's logic** (`ui/libwin.c/.h`, 6 Dec 2026, EPlay's): the tabs and Find, the path with
+<< Back, the rows (a picture and two lines, or the gallery's tiles), the paging, the buttons Open,
+Play, Add, Close (Played on a tab whose source has it), what a click or a key does. No C library:
+everything outside it goes through the `ML_HOST` the app gives (drawing, the window's title and
+slider, requests, files, alerts, and `play(lines, items, n, ML_REPLACE or ML_ADD)` for the app's
+list), so EPlay keeps it in LIBRARY.OVL and EVideo links it; the app's GEM side calls it through
+`ML_WINOPS` (`ml_winops`, or the overlay's copy). The tabs are the app's table, `ML_TAB { name,
+what, media, src }`: EPlay's Artists, Albums, Playlists, Songs and Podcasts; a video viewer's
+Continue watching (`MQ_RESUME`, `MM_VIDEO`), Movies, Shows, each one row. What holds others opens
+(artist, album, playlist, series, season, podcast); what has media plays, the item handed over with
+its place (`resume_ms`); an album, a playlist or a season also plays whole where the app keeps a
+list (`ML_HOST`'s `list` 1, EPlay's). An app that plays one item at a time (`list` 0, EVideo's) has
+no Add button, Play only on what has media, and `play()` given one item with `ML_REPLACE`. A video's
+row says how much of it was seen in words of its own (`V_DONE`, `V_PART`; EPlay's for now, the
+owner's to choose). `report(line, at_ms,
+ended)` tells the line's server where it stopped. A tab's rows can come from a source of the app's
+side (`ML_SOURCE`): the podcasts (`ui/libpod.c/.h`, `ml_podcasts`, with `src/pod.c/.h`, the
+podcasts and what has been heard of them, and `src/rss.c/.h`, a feed read as it comes); an app
+that names no source links none of it. `tests/libwin`: EPlay's window cases with its tabs, the
+podcasts, a video viewer's tabs (resume, films, a series' seasons and episodes, a season played,
+places reported), an app that plays one item at a time, a stand-in adapter that lists songs alone, and 20000 clicks, keys, scrolls and
+sizes at random, under AddressSanitizer; `test_pod.c` and `test_rss.c` as EPlay's. The GEM side
+(`ui/libgem.c`) follows.
 
 ## Coming next
 
