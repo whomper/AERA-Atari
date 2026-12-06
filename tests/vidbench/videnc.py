@@ -141,7 +141,9 @@ def to_groups(px, fmt):
     planes = FORMATS[fmt]
     bits = 1 << np.arange(15, -1, -1, dtype=np.uint32)
     words = [((g.astype(np.uint32) >> p & 1) * bits).sum(-1).astype(">u2") for p in range(planes)]
-    return np.stack(words, -1).view(np.uint8).reshape(h, w // 16, planes * 2)
+    # (np.stack gives the native byte order, little-endian on a PC, whatever its inputs'
+    # was: back to big-endian, as the 68000 reads a word)
+    return np.stack(words, -1).astype(">u2").view(np.uint8).reshape(h, w // 16, planes * 2)
 
 
 def encode(clip, fmt, pal, lut, dither, thresh, key, merge=4):
