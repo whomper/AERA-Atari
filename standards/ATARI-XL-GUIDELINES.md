@@ -71,6 +71,8 @@ touched.
   - nothing known left in a queue behind a release (26 Nov 2026, the app guidelines 1.2): a candidate takes
     every known fault and pending item its session can finish within a few days; its message to the hub
     lists what was left out and why, and the hub checks that list first.
+  - a feature ships whole (decided 6 Dec 2026, the app guidelines 1.2): never split across releases to get
+    part of it out sooner; it goes out complete, with the fixes made meanwhile, in one release.
 - **The Release workflow** (`xl/workflows/release.yml`, the same in every program, section 9):
   - runs on `main` with the notes as its input (or, left empty, `release-notes/vX.Y.md`), or from a
     pushed `git tag -a vX.Y` with the tag's message;
@@ -414,6 +416,7 @@ always does. Only the owner ends maintenance, explicitly.
 | 1.2 releases go out without asking the owner (23 Oct 2026) | ✓ (3f7617c) | ✓ (42fb621) |
 | 1.2 fewer releases, each carrying more (26 Nov 2026) | ✓ (e376c0e) | ✓ (00153e6) |
 | 1.2 nothing known left in a queue behind a release (26 Nov 2026) | ✓ (d4a234b) | ✓ (7b3b4ea) |
+| 1.2 a feature ships whole, never split across releases (6 Dec 2026) | ~ | ~ |
 | Who decides what: the owner's part in CLAUDE.md (31 Oct 2026) | ✓ (7a15f98) | ✓ (f5a909c, 3dd4573) |
 | 1.3 release files, AERA.FNT | ✓ 3.3 | ✓ 1.2 |
 | 1.4 About lines, title "(C) AERA 2026" | ✓ 3.3 (on `?`) | ✓ 1.2 |

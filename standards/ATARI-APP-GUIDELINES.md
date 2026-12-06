@@ -643,6 +643,10 @@ touched.
     the session folds in every known fault and pending item of its own that can be done within a few days.
     Its message to the hub lists what it left out and why, and the hub checks that list before its go. A
     reported fault that is waiting goes into the release then being prepared, not the one after.
+  - **A feature ships whole** (decided 6 Dec 2026: fewer releases, the code combined, complete single
+    releases first): a body of work is never split across releases to get part of it out sooner, and no
+    session proposes such a split. A feature goes out complete, with the fixes made meanwhile, in one
+    release; only the exception above goes out on its own.
   The session then gives the owner the release's link in one line, with anything the owner has to do (the Gateway's
   `./update-pi.sh`, say), and sends the hub the link. A bad release is fixed forward, without
   asking. The owner's decisions still go to the owner before the work ("Who decides what",
@@ -2544,6 +2548,7 @@ program's window.
 | 7.3 Work handed to the Gateway shows three phases in the status line: Sending, Working, Receiving (`conn_phase`; decided 7 Nov) | — | n/a (dav passes CardDAV through) | ✓ (db649250) | — | n/a | — | ✓ (Sending / The Gateway is loading / Receiving) | with the Gateway mode | — |
 | 1.2 The hub's checks follow the release; a fault is fixed forward by a new release, never rolled back (decided 7 Nov) | ✓ (2.55) | maintenance | ✓ (8dfe31a8) | ✓ (2.16) | maintenance | ✓ (2.12-2.14) | ✓ | next release | ✓ |
 | 1.2 Fewer releases, each carrying more; only a data-loss, security or crash fault alone (decided 26 Nov) | ✓ (8cf2ae380) | ✓ (5ed3459d3) | ✓ (main, after 2.30) | ✓ (45508a8) | ✓ (352d00a) | ✓ (b0e0d11b7) | ~ (11cac5470 on its branch; EUpdate ✓ 9c00aaf2; AERA-Gateway ✓ 576f115) | ✓ (cb354f0) | ~ (113ff70a9 on midi; main with the next candidate) |
+| 1.2 A feature ships whole, never split across releases (decided 6 Dec) | ~ | ~ | ~ | ~ | ~ | ~ | ~ | ~ | ~ |
 | 1.2 Nothing known left in a queue behind a release; the candidate lists what it left out (26 Nov) | ✓ (40c363898) | ✓ (c0eeb3583) | ✓ (d9b27e54) | ✓ (2675285) | ✓ (d15fda2) | ✓ (55df8fc07) | ? (EUpdate ✓ 2aca8920; AERA-Gateway ✓ 63ec6ed) | ? | ✓ (9e71101) |
 | 2.1 Desk entry `"  E-..."` in plain words: E-Calendar, E-Contacts, E-Mail check, E-Hyper View, E-Web (29 Nov) | ✓ (2.62) | ✓ (2.19) | ✓ (EMAILCHK.ACC, 2.34) | n/a (PRG only) | ✓ (2.13) | n/a (PRG only) | ✓ (EWEB.ACC, 1.31) | n/a (PRG only) | n/a (PRG only) |
 | 2.1 No accessory on a 1 MB machine: `acc_small_machine()`, no heap, `acc_small_alert` from the Desk entry; ST rigs on ST-2 (26 Nov) | ✓ (2.61, a58b1a3c3) | ✓ (2.18, a10dbdf35) | ✓ (EMAILCHK.ACC, 2.31, 98cd01d4) | n/a (PRG only) | ✗ | n/a (PRG only) | n/a (PRG only) | n/a (PRG only) | n/a (PRG only) |
