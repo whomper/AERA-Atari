@@ -571,6 +571,29 @@ a pause and after the resume; the count still and the sound free while paused; `
 silence played, one underrun (5 Dec 2026: all passed). EPlay's rigs play through the rest on the
 Falcon, the STE, the TT and the FireBee stand-in.
 
+## The media library (6 Dec 2026, from EPlay)
+
+EPlay's library, for every program that browses a media server (EVideo first): `src/medialib.c/.h`
+(the table of adapters, list lines, the text of requests), `src/libjf.c/.h` (Jellyfin) and
+`src/json.c/.h` (the JSON reader that walks an answer in place). An adapter makes requests
+(`ML_REQ`: path, Authorization, body) and reads the answers; the app sends them, as its network is
+its own. `medialib.h` names no adapter: an app registers those it links at its start
+(`ml_register(&ml_jellyfin)`, at most `ML_MAX`) and gives its name and version (`ml_app("EVideo",
+"0.4")`), which the server is told. Kinds: music (artist, album, playlist, song), the Podcasts
+tab's, and video (series, season, episode as `MK_SHOW`, film, other video), each with what it plays
+as (`MM_AUDIO`, `MM_VIDEO`, `MM_NONE` for a folder of others). Lists: music's, `MQ_SERIES`,
+`MQ_MOVIES`, a series' seasons and a season's episodes (`MQ_IN`), and `MQ_RESUME` (those stopped
+part way, audio or video). An item carries where it was stopped (`resume_ms`) and `played`;
+`details` reads one with its words (a film's story); `report(id, at_ms, ended)` tells the server
+where play stopped (Jellyfin: `POST /Sessions/Playing/Stopped` with `PositionTicks`; one that ended,
+`POST /UserPlayedItems/{id}`), 0 for a server that keeps no place. `stream` gives audio's address,
+MP3 at the account's kbit/s; a video has none: it plays through the Gateway's video service by its
+id and the account's token (`jf=`), so the key never goes into an address. Jellyfin's paths are
+10.9's and later's. `tests/medialib`: the table with a stand-in adapter beside Jellyfin, every
+request, answers in Jellyfin's shape read, then every answer cut short at every length and changed
+at random, under AddressSanitizer and as 68000 code under qemu-m68k. The window (`ui/libwin.c`)
+follows.
+
 ## Coming next
 
 | Area | Files | Plan |
