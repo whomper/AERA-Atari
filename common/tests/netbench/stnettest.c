@@ -576,7 +576,24 @@ static void port_counts(const char *when)
 }
 
 /* what the driver counted in one part: a snapshot before and after (NETTEST 4) */
-typedef struct { int gs, es, at, aq, ac; long dropped; u16 rx, tx, rxdrop, ovr; u32 fin, fout, lost, aqf, aqfull, acv[7]; } SNAP;
+typedef struct { int gs, es, at, aq, ac, ap; long dropped; u16 rx, tx, rxdrop, ovr; u32 fin, fout, lost, aqf, aqfull, acv[7], apv[4]; } SNAP;
+
+/* 'AP' (AERANEC 01.05 on): what the port's start found on the card's page 3
+   and in its EEPROM, and the carrier (RSR's DFR) at each send */
+typedef struct {
+	u8 ver, cr0, cr3, e_before, e_c0, cfg[5], cfg2_t, cfg2_r, cfg3_w, e_00, id0, id1;
+	u16 ee[5];
+	u8 ee_dummy, e_80;
+	u32 sends, dfr, reserved[2];
+	u8 want_full, spare[3];
+	u8 p0[4];	/* page 0's registers 1, 3, 5, 6 */
+} AP_BLOCK;
+
+static int ap_get(AP_BLOCK *b)
+{
+	memset(b, 0, sizeof(*b));
+	return cntrl(PORT_NAME, (u32)b, ('A' << 8) | 'P') == 0 && b->ver == 1;
+}
 
 static void snap(SNAP *n)
 {
@@ -604,6 +621,13 @@ static void snap(SNAP *n)
 		n->aqfull = aq[1];
 	}
 	n->ac = cntrl(PORT_NAME, (u32)n->acv, ('A' << 8) | 'C') == 0;	/* AERANEC 01.03 on */
+	{
+		AP_BLOCK b;
+		if ((n->ap = ap_get(&b)) != 0) {	/* AERANEC 01.05 on */
+			n->apv[0] = b.sends;
+			n->apv[1] = b.dfr;
+		}
+	}
 }
 
 static void delta(const char *what, const SNAP *a)
@@ -631,6 +655,71 @@ static void delta(const char *what, const SNAP *a)
 			 (unsigned long)(b.acv[3] - a->acv[3]), (unsigned long)(b.acv[4] - a->acv[4]), (unsigned long)(b.acv[5] - a->acv[5]));
 		say(line);
 	}
+	if (b.ap) {
+		int k2 = snprintf(line, sizeof(line), "   (the carrier: heard at %lu of %lu sends",
+				  (unsigned long)(b.apv[1] - a->apv[1]), (unsigned long)(b.apv[0] - a->apv[0]));
+		snprintf(line + k2, sizeof(line) - k2, ")\r\n");
+		say(line);
+	}
+}
+
+/* AERANEC 01.05: the card's page 3 and EEPROM, as the port's start found
+   them ('AP'). FUDUP (CONFIG3 bit 6) is read only on an RTL8019AS: it comes
+   from the EEPROM's CONFIG3 byte */
+static void ap_report(void)
+{
+	AP_BLOCK b;
+	u8 mac[6];
+	int i, order = 0;	/* the EEPROM's byte order: 1 high byte first, 2 low */
+	if (!ap_get(&b))
+		return;
+	snprintf(line, sizeof(line), "   AERANEC: page 3: CR $%02x (in page 0 $%02x), 9346CR $%02x, after $C0 $%02x, after $00 $%02x\r\n",
+		 b.cr3, b.cr0, b.e_before, b.e_c0, b.e_00);
+	say(line);
+	snprintf(line, sizeof(line), "   AERANEC: page 3: CONFIG0 $%02x, CONFIG1 $%02x, CONFIG2 $%02x, CONFIG3 $%02x, CONFIG4 $%02x\r\n",
+		 b.cfg[0], b.cfg[1], b.cfg[2], b.cfg[3], b.cfg[4]);
+	say(line);
+	snprintf(line, sizeof(line), "   AERANEC: page 0 at the same offsets: 1 $%02x, 3 $%02x, 5 $%02x, 6 $%02x; ID at $0A-$0B $%02x $%02x\r\n",
+		 b.p0[0], b.p0[1], b.p0[2], b.p0[3], b.id0, b.id1);
+	say(line);
+	{	/* the page select over the cartridge port: what page 3 must read */
+		int ok_cr = b.cr3 == 0xe1, ok_e = (b.e_c0 & 0xc0) == 0xc0 && (b.e_00 & 0xc0) == 0,
+		    ok_c0 = (b.cfg[0] & 0x03) == 0, ok_c2 = (u8)(b.cfg2_t ^ b.cfg[2]) == 0x20 && b.cfg2_r == b.cfg[2];
+		snprintf(line, sizeof(line), "   AERANEC: page 3 reached: CR %s, 9346CR %s, CONFIG0 %s, CONFIG2's write %s: %s\r\n",
+			 ok_cr ? "ok" : "NO", ok_e ? "ok" : "NO", ok_c0 ? "ok" : "NO", ok_c2 ? "ok" : "NO",
+			 ok_cr && ok_e && ok_c0 && ok_c2 ? "CONFIG3 is CONFIG3" : "page 3 NOT shown to be reached");
+		say(line);
+	}
+	snprintf(line, sizeof(line), "   AERANEC: page 3: at EEM 11: CONFIG2 $%02x -> $%02x -> $%02x (BSELB written over and back), CONFIG3 $%02x\r\n",
+		 b.cfg[2], b.cfg2_t, b.cfg2_r, b.cfg3_w);
+	say(line);
+	snprintf(line, sizeof(line), "   AERANEC: page 3: %s, %s mode, ID '%c%c' ($%02x $%02x)\r\n",
+		 (b.cfg[0] & 0xc0) == 0xc0 ? "an RTL8019" : "an RTL8019A or AS",
+		 (b.cfg[0] & 0x08) ? "jumper" : (b.cfg[3] & 0x80) ? "Plug and Play" : "jumperless",
+		 b.id0 >= 0x20 && b.id0 < 0x7f ? b.id0 : '?', b.id1 >= 0x20 && b.id1 < 0x7f ? b.id1 : '?', b.id0, b.id1);
+	say(line);
+	snprintf(line, sizeof(line), "   AERANEC: page 3: EEPROM words 0-4 $%04x $%04x $%04x $%04x $%04x (9346CR at EEM 10 $%02x, the READ's 0 %s)\r\n",
+		 b.ee[0], b.ee[1], b.ee[2], b.ee[3], b.ee[4], b.e_80, b.ee_dummy ? "missing" : "there");
+	say(line);
+	if (cntrl(PORT_NAME, (u32)mac, ('E' << 8) | 'N') == 0) {
+		for (i = 0; i < 3; i++)
+			if (b.ee[2 + i] != (u16)(mac[2 * i] << 8 | mac[2 * i + 1]))
+				break;
+		if (i == 3)
+			order = 1;
+		for (i = 0; i < 3 && !order; i++)
+			if (b.ee[2 + i] != (u16)(mac[2 * i + 1] << 8 | mac[2 * i]))
+				break;
+		if (i == 3 && !order)
+			order = 2;
+	}
+	if (order) {
+		u8 c3 = order == 1 ? (u8)(b.ee[1] >> 8) : (u8)b.ee[1];
+		snprintf(line, sizeof(line), "   AERANEC: the EEPROM holds the card's address (%s byte first): its CONFIG3 byte $%02x, %s duplex\r\n",
+			 order == 1 ? "high" : "low", c3, (c3 & 0x40) ? "full" : "half");
+	} else
+		snprintf(line, sizeof(line), "   AERANEC: the EEPROM's words don't hold the card's address: no EEPROM, or not read\r\n");
+	say(line);
 }
 
 /* ---- 1 ping, through STinG's ICMP */
@@ -1226,7 +1315,7 @@ int main(void)
 		if (parse_ip(t, &pi_ip))
 			strcpy(inf_pi, t);
 	}
-	say("NETTEST 4: the network through STinG and its driver\r\n");
+	say("NETTEST 6: the network through STinG and its driver\r\n");
 	if (!d || memcmp(d->magic, "STiKmagic", 10)) {
 		say("STinG isn't loaded. Boot with STinG and the port to the Pi on, then run NETTEST4 again.\r\n");
 		key_wait();
@@ -1275,15 +1364,16 @@ int main(void)
 			say(line);
 		}
 	}
-	{	/* AERANEC 01.04 on: the card's duplex, CONFIG3 as found and as set ('AD') */
+	{	/* AERANEC 01.04 on: the card's duplex, CONFIG3 as found and as left ('AD') */
 		u32 ad[3] = { 0, 0, 0 };
 		if (cntrl(PORT_NAME, (u32)ad, ('A' << 8) | 'D') == 0) {
 			snprintf(line, sizeof(line), "   AERANEC: the card in %s duplex%s (CONFIG3 $%02lx, was $%02lx)\r\n",
-				 (ad[1] & 0x40) ? "full" : "half", ad[2] ? ", as DEFAULT.CFG asks" : "",
+				 (ad[1] & 0x40) ? "full" : "half", ad[2] ? ", DEFAULT.CFG asks for full" : "",
 				 (unsigned long)(ad[1] & 0xff), (unsigned long)(ad[0] & 0xff));
 			say(line);
 		}
 	}
+	ap_report();
 	log_flush();
 	part_ping();
 	log_flush();

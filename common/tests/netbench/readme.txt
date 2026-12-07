@@ -7,6 +7,17 @@ same measurements as NETTEST 2, but through STinG: ping, UDP both ways,
 echo, and TCP both ways. Run it once with ENEC.STX and once with
 AERANEC.STX to compare the two drivers on your machine.
 
+What NETTEST 6 adds (with AERANEC 01.05, aeranec-6)
+  - At its start, what the driver found on the card's chip: lines
+    beginning "AERANEC: page 3:" (its configuration registers, the same
+    offsets in page 0, the chip's ID, a check that writes reach page 3,
+    and the EEPROM's first words), then "page 3 reached: ... CONFIG3 is
+    CONFIG3" when every check agrees, and what duplex the EEPROM gives
+    the card.
+  - After each part, "the carrier: heard at N of M sends": how often a
+    frame was coming in while the card sent one.
+  - The program is still nettest4.ttp; its first line says NETTEST 6.
+
 What NETTEST 4 adds to NETTEST 3
   - After each part, what the driver counted in that part alone: frames in
     and out, the card's overruns, frames dropped, AERANEC's timer's frames;
