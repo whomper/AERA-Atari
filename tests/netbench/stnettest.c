@@ -683,7 +683,7 @@ static void ap_report(void)
 		 b.p0[0], b.p0[1], b.p0[2], b.p0[3], b.id0, b.id1);
 	say(line);
 	{	/* the page select over the cartridge port: what page 3 must read */
-		int ok_cr = b.cr3 == 0xe1, ok_e = (b.e_c0 & 0xc0) == 0xc0 && (b.e_00 & 0xc0) == 0,
+		int ok_cr = (b.cr3 & 0xc0) == 0xc0,	/* its other bits as the chip has them ($e3 seen) */ ok_e = (b.e_c0 & 0xc0) == 0xc0 && (b.e_00 & 0xc0) == 0,
 		    ok_c0 = (b.cfg[0] & 0x03) == 0, ok_c2 = (u8)(b.cfg2_t ^ b.cfg[2]) == 0x20 && b.cfg2_r == b.cfg[2];
 		snprintf(line, sizeof(line), "   AERANEC: page 3 reached: CR %s, 9346CR %s, CONFIG0 %s, CONFIG2's write %s: %s\r\n",
 			 ok_cr ? "ok" : "NO", ok_e ? "ok" : "NO", ok_c0 ? "ok" : "NO", ok_c2 ? "ok" : "NO",

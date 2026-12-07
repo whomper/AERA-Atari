@@ -45,7 +45,7 @@ long nf_on = 0;
 #define HZ200		(*(volatile u32 *)0x4baL)
 #define Super(s)	trap1_wl(0x20, (long)(s))
 
-#define VERSION "1"
+#define VERSION "2"
 static const char bak_name[] = "NECEEPRM.BAK";
 static const char pre_name[] = "NECEEPRM.PRE";
 
@@ -250,8 +250,10 @@ static u8 config3(void)
 	return v;
 }
 
-/* the page select over the cartridge port: CR reads back with page 3,
-   CONFIG0's bits 1-0 are 0, 9346CR takes EEM 11 and 00 back */
+/* the page select over the cartridge port: CR reads back with page 3 (its
+   other bits as the chip has them: a NetUSBee's reads STA too, $e3), CONFIG0's
+   bits 1-0 are 0, 9346CR takes EEM 11 and 00 back (its unused bits 5-4 may
+   read 1: $f0 and $30) */
 static int page3_ok(void)
 {
 	int ok;
@@ -264,7 +266,7 @@ static int page3_ok(void)
 	WR(0x01, 0x00);
 	e2 = RD(0x01);
 	page0();
-	ok = cr == 0xe1 && !(c0 & 3) && (e1 & 0xc0) == 0xc0 && !(e2 & 0xc0);
+	ok = (cr & 0xc0) == 0xc0 && !(c0 & 3) && (e1 & 0xc0) == 0xc0 && !(e2 & 0xc0);
 	snprintf(line, sizeof(line), "Page 3: CR $%02x, CONFIG0 $%02x, 9346CR $%02x at EEM 11, $%02x at 00: %s\r\n",
 		 cr, c0, e1, e2, ok ? "reached" : "NOT as the datasheet says");
 	say(line);
