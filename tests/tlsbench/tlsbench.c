@@ -7,6 +7,10 @@
  *   chacha  ChaCha20 over the record (the build's br_chacha20_run)
  *   poly    Poly1305 over it (chapol.c's MAC, src/chapol.c)
  *   chapol  a whole record opened: ChaCha20-Poly1305, as tls.c does
+ *   dsp     the same with the MAC on the DSP (atari/dsppoly.c), where
+ *           there is one: its sum must be chapol's
+ *   locked  the same with the DSP held by another program: the 68030's
+ *           own run, chapol's sum again
  *   ctr     AES-128 in counter mode (br_aes_big_ctr, tls.c's)
  *   ghash   GHASH over the record (br_ghash_ctmul, tls.c's)
  * and a sum of the bytes and the tag, which must not change with the
@@ -19,9 +23,11 @@
 #include "plat.h"
 #include "bearssl.h"
 #include "../../src/chapol.c"
+#include "dsppoly.h"
 
 long nf_on = 1;
 unsigned long pf_ms(void) { return tos_ms(); }
+void conn_log(const char *who, const char *dir, const char *text, long n) { (void)who; (void)dir; (void)n; nf_debug(text); nf_debug("\n"); }
 
 #define REC 16384
 #define REPS 8
@@ -92,6 +98,30 @@ int main(void)
 	for (i = 0; i < REPS; i++)
 		chapol_run(key, iv, buf, REC, aad, sizeof(aad), tag, cc, 0);
 	report("chapol", pf_ms() - t, sum(buf, REC) ^ sum(tag, 16));
+
+	if (dsppoly_present()) {
+		fill();
+		tls_chapol_accel = dsppoly_accel;
+		t = pf_ms();
+		for (i = 0; i < REPS; i++)
+			chapol_run(key, iv, buf, REC, aad, sizeof(aad), tag, cc, 0);
+		report("dsp", pf_ms() - t, sum(buf, REC) ^ sum(tag, 16));
+		snprintf(line, sizeof(line), "TLB note %lu of %d records on the DSP, %lu loads", dsppoly_records, REPS,
+			 dsppoly_loads);
+		say(line);
+		/* another program holding the DSP: the 68030's run, the same sums */
+		fill();
+		(void)trap14_w(104);		/* Dsp_Lock: TOS answers 0, then a word of -1 */
+		t = pf_ms();
+		for (i = 0; i < REPS; i++)
+			chapol_run(key, iv, buf, REC, aad, sizeof(aad), tag, cc, 0);
+		report("locked", pf_ms() - t, sum(buf, REC) ^ sum(tag, 16));
+		(void)trap14_w(105);		/* Dsp_Unlock */
+		snprintf(line, sizeof(line), "TLB note locked: %lu of %d records on the DSP", dsppoly_records - REPS,
+			 REPS);
+		say(line);
+		tls_chapol_accel = 0;
+	}
 
 	fill();
 	br_aes_big_ctr_init(&ak, key, 16);

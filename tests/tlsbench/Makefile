@@ -20,14 +20,17 @@ RT      := $(B)/crt0.o $(B)/tos.o $(B)/libc.o $(B)/nf.o
 all: $(B)/TLSBENCH.PRG
 $(B)/TLSBENCH.PRG: $(B)/tlsbench.elf ../../tools/elf2tos.py
 	python3 ../../tools/elf2tos.py $< $@
-$(B)/tlsbench.elf: $(RT) $(B)/tlsbench.o ../../tlsovl/build/libbearssl.a
-	$(CC) $(LDFLAGS) -o $@ $(RT) $(B)/tlsbench.o ../../tlsovl/build/libbearssl.a -lgcc
+DSPO    := $(B)/polydsp.o $(B)/dsppoly.o
+$(B)/tlsbench.elf: $(RT) $(B)/tlsbench.o $(DSPO) ../../tlsovl/build/libbearssl.a
+	$(CC) $(LDFLAGS) -o $@ $(RT) $(B)/tlsbench.o $(DSPO) ../../tlsovl/build/libbearssl.a -lgcc
 ../../tlsovl/build/libbearssl.a: FORCE
 	$(MAKE) -C ../../tlsovl build/libbearssl.a
 FORCE:
 $(B)/tlsbench.o: tlsbench.c $(S)/chapol.c | $(B)
 	$(CC) $(CFLAGS) -c -o $@ $<
 $(B)/%.o: $(A)/%.c stub/plat.h | $(B)
+	$(CC) $(CFLAGS) -c -o $@ $<
+$(B)/polydsp.o: $(S)/polydsp.c $(S)/polydsp.h | $(B)
 	$(CC) $(CFLAGS) -c -o $@ $<
 $(B)/crt0.o: $(A)/crt0.S | $(B)
 	$(CC) -m68030 -DSTACK_SIZE=16384 -c -o $@ $<
