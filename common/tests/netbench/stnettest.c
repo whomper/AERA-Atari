@@ -585,6 +585,15 @@ static void port_counts(const char *when)
 			say(line);
 		}
 	}
+	{	/* AERANEC 01.06 on: the longest stretch it held interrupts off ('AH') */
+		u32 ah[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
+		static const char *const where[4] = { "-", "its timer", "receiving", "sending" };
+		if (cntrl(PORT_NAME, (u32)ah, ('A' << 8) | 'H') == 0) {
+			snprintf(line, sizeof(line), "   (AERANEC %s: the longest time with interrupts held off: %lu us, %s; its timer's work %lu us)\r\n",
+				 when, (unsigned long)ah[0], where[ah[1] & 3], (unsigned long)ah[5]);
+			say(line);
+		}
+	}
 }
 
 /* what the driver counted in one part: a snapshot before and after (NETTEST 4) */

@@ -20,6 +20,12 @@
 |    instruction);
 |  - the 68030's data cache is off only while the card is touched, and only
 |    where _CPU says 68030.
+| Interrupts (01.06): nothing here waits with the IPL raised. Called with
+| IPL 5 or more (an app's interrupt, or STinG polling from one), receive
+| takes one frame a call, send writes one and only when the transmitter is
+| free, and an overrun's 2 ms wait for the card to stop is left to the
+| next call; the timer's frames are read after TOS's handler, at the
+| interrupted code's IPL. cntrl 'AH' gives the longest stretch held.
 | ARP as ENEC does it: a cache of 32, requests and answers. No checksum is
 | worked out here: STinG's IP layer fills the header's and TCP/UDP theirs.
 |
@@ -167,6 +173,7 @@ X_IP_DISCARD = 44
 HZ200	= 0x4ba
 COOKIES	= 0x5a0
 TCDR	= 0xfa23		| MFP timer C's count (192 a 200 Hz tick), as .w
+IPRB	= 0xfa0d		| its interrupt pending: bit 5
 
 | ---- the start: STinG runs us with "STinG_Load" -----------------------------
 	.globl	_start
@@ -414,6 +421,72 @@ now:
 	move.l	(%sp)+,%d2
 	rts
 
+| the time in 1/38400 s as EPlay reads it, d0: the 200 Hz count and Timer
+| C's, a step more where Timer C's interrupt is pending (with interrupts held
+| off the count runs on while _hz_200 waits). Inside Timer C's interrupt,
+| before TOS's handler, _hz_200 is a step behind, the same at both ends of a
+| stretch. Stretches up to 10 ms; d1, d2 changed
+fine:
+1:	move.l	HZ200,%d1
+	moveq	#0,%d0
+	move.b	(TCDR).w,%d0
+	move.b	(IPRB).w,%d2
+	cmp.l	HZ200,%d1
+	bne.s	1b
+	btst	#5,%d2			| pending: _hz_200 a step behind the count
+	beq.s	2f
+	addq.l	#1,%d1
+2:	tst.b	%d0
+	bne.s	3f
+	move.w	#192,%d0
+3:	neg.w	%d0
+	add.w	#192,%d0
+	move.l	%d1,%d2			| the count * 192
+	lsl.l	#7,%d1
+	lsl.l	#6,%d2
+	add.l	%d2,%d1
+	add.l	%d1,%d0
+	rts
+
+| (d0 a stretch's start by fine, d3 where: 1 the timer's hook, 2 receive, 3
+| send) the longest stretch with interrupts held off ('AH', 01.06), in us;
+| d0 the stretch's, d1-d2 changed
+held_note:
+	move.l	%d0,-(%sp)
+	bsr	fine
+	sub.l	(%sp)+,%d0
+	bsr	to_us
+	cmp.l	ah_held,%d0
+	bls.s	1f
+	move.l	%d0,ah_held
+	move.l	%d3,ah_where
+1:	rts
+
+| d0 a time in 1/38400 s (26.04 us): in us, at most 65535 (0 for a time
+| gone back)
+to_us:
+	tst.l	%d0
+	bpl.s	1f
+	moveq	#0,%d0
+	rts
+1:	cmp.l	#2516,%d0
+	bcs.s	2f
+	move.l	#65535,%d0
+	rts
+2:	mulu.w	#625,%d0		| * 625 / 24
+	divu.w	#24,%d0
+	and.l	#0xffff,%d0
+	rts
+
+| d0 the SR a poll was called with: its IPL kept, the highest, in a0's long
+ipl_note:
+	lsr.w	#8,%d0
+	and.l	#7,%d0
+	cmp.l	(%a0),%d0
+	bls.s	1f
+	move.l	%d0,(%a0)
+1:	rts
+
 | ---- set_state(PORT *port, int16 state) ------------------------------------
 my_set_state:
 	movem.l	%d2-%d7/%a2-%a6,-(%sp)
@@ -469,8 +542,10 @@ discard:
 | (supervisor) the card on: the ring, our address, broadcasts taken
 card_open:
 	movem.l	%d2-%d7/%a2-%a6,-(%sp)
-1:	tas	card_busy		| (the timer can't hold it here: it ends
-	bne.s	1b			| before anything else runs)
+1:	tas	card_busy		| (the timer's work holds it at most a few
+	bne.s	1b			| frames' time, at the IPL a Supexec has)
+	sf	ovw_stop
+	sf	ovw_on
 	clr.w	q_put			| the queue empty
 	clr.w	q_get
 	bsr	card_regs
@@ -615,7 +690,19 @@ my_cntrl:
 7:	move.w	(%a0)+,(%a1)+
 	dbra	%d0,7b
 	bra	cn_ok
-12:	cmp.w	#0x4154,%d1		| 'AT' our own times (AERANEC only)
+12:	cmp.w	#0x4148,%d1		| 'AH' the longest time with interrupts held
+	bne.s	13f			| off (AERANEC 01.06 on): AH_LONGS longs;
+	lea	ah_block,%a0		| an argument of 0 starts the record again
+	moveq	#AH_LONGS-1,%d0
+	cmp.l	#0,%a1
+	beq.s	14f
+7:	move.l	(%a0)+,(%a1)+
+	dbra	%d0,7b
+	bra	cn_ok
+14:	clr.l	(%a0)+
+	dbra	%d0,14b
+	bra	cn_ok
+13:	cmp.w	#0x4154,%d1		| 'AT' our own times (AERANEC only)
 	bne	cn_fnavail
 	lea	at_block,%a0
 	moveq	#AT_LONGS-1,%d0
@@ -790,42 +877,100 @@ dr_bad:					| the ring's pointers lost: start it again
 | ---- the 200 Hz timer (MFP timer C): frames off the card between polls ----
 | Only when the card's lock is free (else the poll or the send has the card),
 | the port is up and no overrun's recovery is under way (that is the
-| poll's: it waits 2 ms by the clock this interrupt keeps). The work is done
-| at IPL 5, so the MFP's other interrupts (the keyboard's and MIDI's ACIA)
-| come meanwhile; timer C's own waits, its in-service bit set, until TOS's
-| handler, called after, has cleared it.
+| poll's). Since 01.06 the frames are taken after TOS's handler: the hook
+| gives it a frame of its own to return through (tc_work), so _hz_200 counts
+| on time and Timer C's in-service bit is cleared before any frame is read,
+| and the work runs at the IPL of the code the tick interrupted (0 to 5),
+| where every interrupt that code lets through comes. Before, the frames
+| were read at IPL 5 inside Timer C's interrupt: up to six of them, some
+| milliseconds with _hz_200 a step behind Timer C's count (a clock read
+| from them, as EPlay's, came out 5 ms early, its tick's gap 5 ms too long),
+| the VBL, the SCC and the MFP below Timer C held off. A tick that comes
+| while the work runs finds hook_busy set and only goes on to TOS's. The
+| card's lock is taken in tc_work, not in the hook: STinG polls inside TOS's
+| handler (etv_timer), at IPL 3 when the tick interrupted IPL 3 or less (it
+| looks at the stacked SR and doesn't poll above), and wants the card then.
+| Times are Timer C's steps (26 us): a hook shorter than one reads 0.
 	.long	0x58425241		| 'XBRA'
 	.long	0x41454e43		| 'AENC'
 old_tc:	.long	0
 tc_hook:
-	tas	card_busy
+	tas	hook_busy		| (a tick while the last one's work runs)
 	bne.s	9f
 	tst.b	card_up
 	beq.s	8f
-	tst.b	ovw_on
-	bne.s	8f
 	tst.w	my_port+P_ACTIVE
 	beq.s	8f
-	move.w	%sr,-(%sp)
-	move.w	#0x2500,%sr
+	movem.l	%d0-%d3,-(%sp)
+	bsr	fine			| (both ends before TOS counts the tick)
+	move.l	%d0,-(%sp)
+	move.w	20(%sp),%d0		| the interrupted code's SR
+	and.w	#0x0700,%d0
+	or.w	#0x2000,%d0
+	move.w	%d0,tc_sr
+	move.l	(%sp)+,%d0		| the hook's own time with Timer C held
+	moveq	#1,%d3
+	bsr	held_note
+	cmp.l	ah_hook,%d0
+	bls.s	2f
+	move.l	%d0,ah_hook
+2:	movem.l	(%sp)+,%d0-%d3
+	tst.w	(0x59e).w		| _longframe: TOS's handler's rte to tc_work
+	beq.s	1f
+	move.w	#0x0114,-(%sp)		| format 0, Timer C's vector
+1:	pea	tc_work(%pc)
+	move.w	tc_sr,-(%sp)		| (the interrupted code's IPL, supervisor)
+	move.l	old_tc(%pc),-(%sp)
+	rts
+8:	sf	hook_busy
+9:	move.l	old_tc(%pc),-(%sp)
+	rts
+
+tc_work:				| TOS's handler done, IPL 6 still
 	movem.l	%d0-%d7/%a0-%a6,-(%sp)
+	move.w	tc_sr,%d4		| down to the interrupted code's IPL
+	move.w	%d4,%sr
+	tas	card_busy		| the card's lock taken only now: STinG's
+	bne	6f			| poll runs in TOS's handler (etv_timer)
+	tst.b	ovw_on			| and wants it
+	bne	7f
+	tst.b	ovw_stop
+	bne	7f
+	bsr	fine
+	move.l	%d0,-(%sp)
 	bsr	card_regs
 	bsr	cache_off
+	clr.w	dr_taken
 	getr	R_ISR, %d0
 	btst	#4,%d0			| an overrun: the poll's
-	bne.s	1f
+	bne.s	2f
 	move.w	#TC_FAST,drain_left
-	clr.w	dr_taken
 	bsr	drain
+2:	bsr	cache_on
 	moveq	#0,%d0
 	move.w	dr_taken,%d0
 	add.l	%d0,aq_timer
-1:	bsr	cache_on
+	cmp.l	ah_frames,%d0
+	bls.s	3f
+	move.l	%d0,ah_frames
+3:	bsr	fine
+	sub.l	(%sp)+,%d0
+	bsr	to_us
+	cmp.l	ah_work,%d0
+	bls.s	4f
+	move.l	%d0,ah_work
+4:	cmp.w	#0x2500,%d4		| at IPL 5 (no MFP held): the longest
+	bcs.s	5f			| held stretch too
+	cmp.l	ah_held,%d0
+	bls.s	5f
+	move.l	%d0,ah_held
+	moveq	#1,%d0
+	move.l	%d0,ah_where
+5:
+7:	sf	card_busy
+6:	sf	hook_busy
 	movem.l	(%sp)+,%d0-%d7/%a0-%a6
-	move.w	(%sp)+,%sr
-8:	sf	card_busy
-9:	move.l	old_tc(%pc),-(%sp)
-	rts
+	rte
 
 | (supervisor) the hook in, at the load
 tc_install:
@@ -848,6 +993,18 @@ my_receive:
 	tst.b	card_up
 	beq	rx_quit
 	addq.l	#1,at_rx_calls
+	move.w	%sr,%d0			| STinG's IPL ('AH'): 5 or more, interrupts
+	lea	ah_ipl_rx,%a0		| held off: one frame a call, no waiting
+	bsr	ipl_note
+	sf	raised
+	move.w	%sr,%d0
+	and.w	#0x0700,%d0
+	cmp.w	#0x0500,%d0
+	bcs.s	2f
+	st	raised
+	bsr	fine
+	move.l	%d0,t_raised
+2:
 	tst.b	cpu_fast		| the times (NETTEST's 'AT') on a 68020 or
 	beq.s	1f			| better: on an ST the poll's time is the
 	bsr	now			| program's, every bit of it
@@ -858,10 +1015,16 @@ my_receive:
 	bsr	card_regs
 	bsr	cache_off
 	move.l	HZ200,d_start
+	tst.b	ovw_stop		| an overrun's stop under way
+	bne.s	1f
 	getr	R_ISR, %d0
 	btst	#4,%d0			| overrun?
 	beq.s	rx_next
 	bsr	overrun
+	bra.s	2f
+1:	bsr	ovw_go
+2:	tst.b	ovw_stop		| (raised: the card still stopped)
+	bne.s	rx_done
 rx_next:
 	move.l	HZ200,%d0
 	sub.l	d_start,%d0
@@ -870,6 +1033,8 @@ rx_next:
 	move.w	#1,drain_left
 	bsr	drain
 	tst.w	drain_left		| one taken: on
+	bne.s	rx_done
+	tst.b	raised			| (interrupts held off: one a call)
 	beq.s	rx_next
 rx_done:
 	bsr	tallies
@@ -884,7 +1049,12 @@ rx_done:
 	sf	card_busy
 	bsr	rx_queue
 rx_after:
-	tst.b	cpu_fast
+	tst.b	raised
+	beq.s	1f
+	move.l	t_raised,%d0
+	moveq	#2,%d3
+	bsr	held_note
+1:	tst.b	cpu_fast
 	beq.s	rx_quit
 	bsr	now
 	sub.l	t_enter,%d0
@@ -930,26 +1100,40 @@ rx_queue:
 overrun:
 	addq.w	#1,st_rx_over_errors
 	addq.l	#1,at_lost
-	getr	R_CR, %d3		| was a frame going out?
+	getr	R_CR, %d0		| was a frame going out?
+	move.b	%d0,ovw_cr
 	putc	R_CR, CR_NODMA+CR_STOP
-	bsr	now			| a whole transmit's time and more, 2 ms: National's
-	move.l	%d0,%d4			| later datasheets call RST no sure sign
-1:	bsr	now
-	sub.l	%d4,%d0
+	bsr	fine
+	move.l	%d0,ovw_t0
+	st	ovw_stop
+| the stop's 2 ms (a whole transmit's time and more: National's later
+| datasheets call RST no sure sign), waited for here; with interrupts held
+| off (raised, 01.06) not waited for: a later poll goes on once they are up
+ovw_go:
+	tst.b	raised
+	bne.s	2f
+1:	bsr	fine
+	sub.l	ovw_t0,%d0
 	cmp.l	#77,%d0
 	bcs.s	1b
-	putc	R_RBCR0, 0
+	bra.s	3f
+2:	bsr	fine
+	sub.l	ovw_t0,%d0
+	cmp.l	#77,%d0
+	bcs.s	9f
+3:	putc	R_RBCR0, 0
 	putc	R_RBCR1, 0
 	sf	ovw_resend
-	btst	#2,%d3
-	beq.s	2f
+	btst	#2,ovw_cr
+	beq.s	4f
 	getr	R_ISR, %d0
 	and.b	#ISR_PTX+ISR_TXE,%d0
 	seq	ovw_resend		| it was, and didn't finish: again after
-2:	putc	R_TCR, 0x02
+4:	putc	R_TCR, 0x02
 	putc	R_CR, CR_NODMA+CR_START
+	sf	ovw_stop
 	st	ovw_on
-	rts
+9:	rts
 
 | the overrun's end, once the ring is read (or the poll's time is up: the
 | frames still in it are the next poll's, now that OVW is cleared)
@@ -1194,6 +1378,18 @@ my_receive68:
 	tst.b	card_up
 	beq	rx_quit68
 	addq.l	#1,at_rx_calls
+	move.w	%sr,%d0			| STinG's IPL ('AH'): 5 or more, interrupts
+	lea	ah_ipl_rx,%a0		| held off: one frame a call, no waiting
+	bsr	ipl_note
+	sf	raised
+	move.w	%sr,%d0
+	and.w	#0x0700,%d0
+	cmp.w	#0x0500,%d0
+	bcs.s	2f
+	st	raised
+	bsr	fine
+	move.l	%d0,t_raised
+2:
 	tst.b	cpu_fast		| the times (NETTEST's 'AT') on a 68020 or
 	beq.s	1f			| better: on an ST the poll's time is the
 	bsr	now			| program's, every bit of it
@@ -1202,12 +1398,23 @@ my_receive68:
 	bsr	card_regs
 	bsr	cache_off
 	move.l	HZ200,d_start
-
+	clr.w	dr_taken
+	tst.b	ovw_stop		| an overrun's stop under way
+	bne.s	1f
 	getr	R_ISR, %d0
 	btst	#4,%d0			| overrun?
 	beq.s	rx_next68
 	bsr	overrun
+	bra.s	2f
+1:	bsr	ovw_go
+2:	tst.b	ovw_stop		| (raised: the card still stopped)
+	bne	rx_done68
 rx_next68:
+	tst.b	raised			| (interrupts held off: one a call)
+	beq.s	1f
+	tst.w	dr_taken
+	bne	rx_done68
+1:
 	move.l	HZ200,%d0
 	sub.l	d_start,%d0
 	cmp.l	#RECV_TICKS,%d0
@@ -1270,6 +1477,7 @@ rx_next68:
 	putc	R_ISR, ISR_RDC
 	addq.w	#1,st_rx_packets
 	addq.l	#1,at_frames_in
+	addq.w	#1,dr_taken
 	move.b	%d4,next_pkt		| the ring past it
 	move.b	%d4,%d1
 	subq.b	#1,%d1
@@ -1308,7 +1516,12 @@ rx_done68:
 	beq.s	1f
 	putd	R_ISR, %d0
 1:	bsr	cache_on
-	tst.b	cpu_fast
+	tst.b	raised
+	beq.s	1f
+	move.l	t_raised,%d0
+	moveq	#2,%d3
+	bsr	held_note
+1:	tst.b	cpu_fast
 	beq.s	rx_quit68
 	bsr	now
 	sub.l	t_enter,%d0
@@ -1540,8 +1753,22 @@ my_send:
 	bne.s	1f			| the poll's every cycle is the program's,
 	tst.l	P_SEND(%a6)		| whose answer may make this very poll)
 	beq	tx_quit
-1:	tas	card_busy		| the timer has the card: the next poll
+1:	tst.b	ovw_stop		| an overrun's stop: the card's back at a
+	bne	tx_quit			| later poll
+	tas	card_busy		| the timer has the card: the next poll
 	bne	tx_quit
+	move.w	%sr,%d0			| STinG's IPL ('AH'): 5 or more, interrupts
+	lea	ah_ipl_tx,%a0		| held off: one frame a call, no waiting
+	bsr	ipl_note
+	sf	raised
+	move.w	%sr,%d0
+	and.w	#0x0700,%d0
+	cmp.w	#0x0500,%d0
+	bcs.s	2f
+	st	raised
+	bsr	fine
+	move.l	%d0,t_raised
+2:
 	tst.b	cpu_fast
 	beq.s	2f
 	bsr	now
@@ -1552,15 +1779,29 @@ my_send:
 	clr.w	sent_now
 	tst.b	arp_due			| an ARP answer first
 	beq.s	tx_next
-	lea	arp_out,%a0
+	tst.b	raised			| (interrupts held off: only with the
+	beq.s	3f			| transmitter free, no waiting for it)
+	bsr	tx_check
+	bne.s	tx_next
+3:	lea	arp_out,%a0
 	bsr	tx_arp
 	sf	arp_due
+	addq.w	#1,sent_now
 tx_next:
 	tst.b	cpu_fast		| frames come in while STinG sends (its ACKs,
 	beq.s	0f			| a window's updates): the card emptied into
 	move.w	#TC_FAST,drain_left	| the queue between them, as the timer would,
-	bsr	drain			| whose ticks miss while the lock is ours
-0:	tst.w	P_ACTIVE(%a6)
+	tst.b	raised			| whose ticks miss while the lock is ours
+	beq.s	4f			| (with interrupts held off, one)
+	move.w	#1,drain_left
+4:	bsr	drain
+0:	tst.b	raised			| interrupts held off: one frame a call,
+	beq.s	5f			| and only with the transmitter free
+	tst.w	sent_now
+	bne	tx_done
+	bsr	tx_check
+	bne	tx_done
+5:	tst.w	P_ACTIVE(%a6)
 	beq	tx_done
 	move.l	P_SEND(%a6),%d0
 	beq	tx_done
@@ -1648,6 +1889,12 @@ tx_done:
 	move.w	%d0,at_most+2
 1:	bsr	cache_on
 	sf	card_busy
+	tst.b	raised
+	beq.s	2f
+	move.l	t_raised,%d0
+	moveq	#3,%d3
+	bsr	held_note
+2:
 	tst.b	cpu_fast
 	beq.s	tx_quit
 	bsr	now
@@ -1867,7 +2114,9 @@ pg_check:
 	tst.w	%d4
 	rts
 
-| the transmitter free (it is quick: 1.2 ms for the longest frame)
+| the transmitter free (1.2 ms for the longest frame; longer in half
+| duplex, deferring to the frames coming in and backing off after a
+| collision). Called with interrupts let through: STinG's IPL 3
 tx_wait:
 	tst.b	tx_busy
 	beq.s	2f
@@ -1879,6 +2128,22 @@ tx_wait:
 	neg.w	%d1
 	ext.l	%d1
 	add.l	%d1,at_tx_spins
+	bra.s	tx_free
+
+| Z set when the transmitter is free, without waiting (01.06: with
+| interrupts held off); d0, d1 changed
+tx_check:
+	tst.b	tx_busy
+	beq.s	1f
+	getr	R_CR, %d0
+	btst	#2,%d0
+	bne.s	1f			| (Z clear: still sending)
+	bsr.s	tx_free
+	moveq	#0,%d0			| Z
+1:	rts
+
+| (the frame sent) its collisions counted, the transmitter free
+tx_free:
 	getr	R_TPSR, %d0		| TSR: the frame's collisions ('AC', 01.03)
 	moveq	#0,%d1
 	getr	0x05, %d1		| NCR: how many
@@ -2048,7 +2313,7 @@ msg_run:	.asciz	"AERANEC.STX: a STinG module, loaded by STinG.\r\n"
 msg_card:	.asciz	"AERANEC.STX: no EtherNEC or NetUSBee answers on the cartridge port.\r\n"
 msg_sting:	.asciz	"AERANEC.STX: STinG not found.\r\n"
 s_name:		.asciz	"EtherNet"
-s_version:	.asciz	"01.05"
+s_version:	.asciz	"01.06"
 dup_name:	.asciz	"AERANEC_DUPLEX"
 s_author:	.asciz	"AERA | Erez Yaary"
 s_none:		.asciz	"No selection"
@@ -2109,6 +2374,8 @@ old_buserr:	.space	4
 probe_sp:	.space	4
 d_start:	.space	4
 t_enter:	.space	4
+t_raised:	.space	4		| when a raised call began (fine's)
+ovw_t0:		.space	4		| when the overrun's stop began (fine's)
 my_mac:		.space	6
 sent_now:	.space	2
 wait_arp:	.space	2
@@ -2141,6 +2408,21 @@ at_lost:	.space	4
 at_rdc_late:	.space	4		| remote writes the card never finished
 at_tx_spins:	.space	4		| turns spent waiting for the transmitter
 AT_LONGS = 10
+| 'AH' (01.06): the longest stretch with interrupts held off, in us, and
+| where (1 the timer's hook, 2 receive, 3 send); the highest IPL STinG
+| called receive and send with; the hook's longest time before TOS's 200 Hz
+| handler ran (Timer C's interrupt held: _hz_200 late), in us; its longest
+| work after it, in us, and the most frames it took in one
+ah_block:
+ah_held:	.space	4
+ah_where:	.space	4
+ah_ipl_rx:	.space	4
+ah_ipl_tx:	.space	4
+ah_hook:	.space	4
+ah_work:	.space	4
+ah_frames:	.space	4
+		.space	4
+AH_LONGS = 8
 aq_timer:	.space	4		| frames the timer took off the card
 aq_full:	.space	4		| times the queue had no room
 ac_block:				| 'AC': the card's tallies, the transmit's
@@ -2160,6 +2442,9 @@ rq_after:	.space	2
 drain_left:	.space	2
 dr_taken:	.space	2
 card_busy:	.space	1		| the card's lock (tas)
+hook_busy:	.space	1		| the timer's hook at work (tas)
+	.even
+tc_sr:		.space	2		| the SR TOS's handler returns to tc_work with
 next_pkt:	.space	1
 tx_busy:	.space	1
 tx_page:	.space	1
@@ -2169,6 +2454,9 @@ cpu030:		.space	1
 cpu_fast:	.space	1		| _CPU 20 or more
 ovw_on:		.space	1		| an overrun's recovery under way (loopback)
 ovw_resend:	.space	1		| the frame the stop cut off, to send again
+ovw_stop:	.space	1		| the card stopped for it, the 2 ms not yet up
+ovw_cr:		.space	1		| CR as the overrun found it
+raised:		.space	1		| this call came with IPL 5 or more (01.06)
 ri_short:	.space	1		| rx_ip: memory refused
 ad_found:	.space	1		| CONFIG3 as the card had it ('AD', 01.04)
 ad_now:		.space	1		| and as duplex_set left it

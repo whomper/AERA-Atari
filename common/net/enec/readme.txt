@@ -17,6 +17,34 @@ Ports dialog, the same ARP. What it does faster:
     own on the card, so they are written while a big frame goes out;
   - on a 68030 the data cache is off only while the card is touched.
 
+What aeranec-7 (driver 01.06) changes
+  - On a TT or Falcon, the 200 Hz timer took up to six frames off the
+    card inside Timer C's interrupt, at IPL 5, before TOS's handler had
+    counted the tick: up to 1.2 ms on an emulated stock Falcon. All that
+    time the 200 Hz clock was a step behind Timer C's count, so a program
+    that reads its time from the two (EPlay does) found its sound timer's
+    ticks 6 ms apart when they were 1.1 ms apart. 01.06 runs TOS's
+    handler first and takes the frames after it, at the IPL of the code
+    the tick interrupted: the clock is on time and every interrupt that
+    code allows comes. The hook itself now holds Timer C for under 60 us.
+  - When STinG (or a program) calls the driver at IPL 5 or more, the
+    driver no longer waits for the card there: it takes one frame a
+    call, sends a frame only when the transmitter is free (on a
+    half-duplex switch it can wait 2 ms or more behind other frames and
+    collisions), and leaves an overrun's 2 ms wait for the card to stop
+    to the next call.
+  - It records the longest stretch it kept interrupts held off, and
+    where, and NETTEST prints it after each part: "the longest time with
+    interrupts held off: N us" (cntrl 'AH').
+  - Measured in the emulator (an EtherNEC on a stock Falcon and an 8 MHz
+    ST, STinG 1.26, a tick at 997 Hz on Timer A as EPlay has it, TCP in
+    and out, the switch in full and in half duplex with its deferrals
+    and collisions): the tick's longest gap by EPlay's clock 6.0 ms with
+    01.05 on the Falcon, 1.1 ms with 01.06; the longest stretch held off
+    1223 us with 01.05, 104 us with 01.06; an ST was 1.1 ms with both
+    (no timer there). The speed is the same, within the runs' spread
+    (Falcon 210-224 KB/s out, 179-213 in; ST 77-79 out, 68-76 in).
+
 What aeranec-6 (driver 01.05) changes
   - 01.04 set the card to half duplex by writing CONFIG3's FUDUP bit. A
     real card read back $50 (full duplex) afterwards: the write did not
