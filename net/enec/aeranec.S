@@ -54,6 +54,7 @@ R_RBCR1	= 0x0b
 R_RCR	= 0x0c
 R_TCR	= 0x0d
 R_DCR	= 0x0e
+R_RSR	= 0x0c			| read (page 0); RCR when written
 R_IMR	= 0x0f
 R_PAR0	= 0x01			| page 1
 R_CURR	= 0x07			| page 1
@@ -82,6 +83,25 @@ TX_SMALL = 0x46
 RX_START = 0x47
 RX_STOP	= 0x60			| the ring's end on 8 KB; $80 where the card has 16 KB
 				| (ring_probe: rx_stop, 01.03)
+
+| 'AP' (01.05): ap_block's bytes
+AP_VER	= 0			| 1
+AP_CR0	= 1			| CR as the port's start found it
+AP_CR3	= 2			| CR with page 3 chosen
+AP_E0	= 3			| 9346CR as found
+AP_EC0	= 4			| 9346CR after $C0 written (EEM 11)
+AP_CFG	= 5			| CONFIG0-4 as found
+AP_C2T	= 10			| CONFIG2 with BSELB turned over
+AP_C2R	= 11			| and put back
+AP_C3W	= 12			| CONFIG3 at EEM 11
+AP_E00	= 13			| 9346CR after $00
+AP_ID0	= 14			| page 0's 8019ID0 ('P') and ID1 ('p')
+AP_ID1	= 15
+AP_EE	= 16			| the EEPROM's words 0-4, high byte first
+AP_DUMMY = 26			| the READ's dummy bit (0 from an EEPROM)
+AP_E80	= 27			| 9346CR at EEM 10
+AP_WANT	= 44			| AERANEC_DUPLEX = FULL
+AP_P0	= 48			| page 0's registers 1, 3, 5 and 6
 
 SEND_TICKS = 2			| a poll sends until it has had 10 ms
 RECV_TICKS = 4			| and empties the ring for up to 20 ms
@@ -186,10 +206,10 @@ _start:
 	addq.l	#4,%sp
 	move.l	%d0,tpl
 	beq	no_sting
-	move.l	%d0,%a0			| DEFAULT.CFG's AERANEC_DUPLEX = FULL: the
-	move.l	T_GETVSTR(%a0),%a0	| card in full duplex (a switch port set
-	pea	dup_name(%pc)		| to full); else half, as the switch's
-	jsr	(%a0)			| auto-negotiation takes a 10BASE-T card
+	move.l	%d0,%a0			| DEFAULT.CFG's AERANEC_DUPLEX = FULL: kept
+	move.l	T_GETVSTR(%a0),%a0	| and reported only (01.05: an RTL8019AS's
+	pea	dup_name(%pc)		| duplex is its EEPROM's, CONFIG3's FUDUP
+	jsr	(%a0)			| can't be written)
 	addq.l	#4,%sp
 	tst.l	%d0
 	beq.s	1f
@@ -587,7 +607,15 @@ my_cntrl:
 	moveq	#1,%d0
 11:	move.l	%d0,(%a1)
 	bra	cn_ok
-10:	cmp.w	#0x4154,%d1		| 'AT' our own times (AERANEC only)
+10:	cmp.w	#0x4150,%d1		| 'AP' the card's page 3 and EEPROM as the
+	bne.s	12f			| port's start found them, and the carrier
+	lea	ap_block,%a0		| at each send (AERANEC 01.05 on): AP_BYTES
+	move.b	want_full,AP_WANT(%a0)
+	moveq	#AP_BYTES/2-1,%d0
+7:	move.w	(%a0)+,(%a1)+
+	dbra	%d0,7b
+	bra	cn_ok
+12:	cmp.w	#0x4154,%d1		| 'AT' our own times (AERANEC only)
 	bne	cn_fnavail
 	lea	at_block,%a0
 	moveq	#AT_LONGS-1,%d0
@@ -1629,35 +1657,127 @@ tx_quit:
 	movem.l	(%sp)+,%d2-%d7/%a2-%a6
 	rts
 
-| (supervisor, the card stopped, its registers in a2-a5) the duplex: an
-| RTL8019AS keeps it in CONFIG3's FUDUP (page 3, bit 6), loaded from the
-| card's EEPROM or jumpers. In full duplex the card sends whenever it has a
-| frame and never sees a collision; a switch port that auto-negotiates
-| hears only a 10BASE-T card's link pulses and falls back to half duplex,
-| so it takes a frame the card sends while its own is on the wire as a
-| collision and cuts its frame short: the card counts it a bad CRC, and the
-| TCP segment in it is lost (TCP in, with the card's ACKs going out, fell
-| to 8-19 KB/s at window 4380). So half duplex unless DEFAULT.CFG says
-| AERANEC_DUPLEX = FULL. CONFIG3 is written with 9346CR's EEM bits at 11
-| (the config registers' write enable), then 00 again; it takes effect at
-| once (the datasheet; no reset). A card or model without page 3 ignores
-| it, and CONFIG3 then reads what it reads ('AD' says so)
+| (supervisor, the card stopped, page 0, its registers in a2-a5) the duplex,
+| looked at, not set (01.05). The RTL8019AS's datasheet (Realtek LS003.8,
+| 2000-08-20: 5.1.1's page 3 table, 5.1.2.2's CONFIG3, 6.1's initial values,
+| 6.3's 9346 contents) has CONFIG3 read only but for SLEEP and PWRDN (bits
+| 2-1, writable with 9346CR's EEM bits at 11); FUDUP (bit 6) comes from
+| the 93C46 EEPROM's CONFIG3 byte (byte 2) at power-up or an auto-load, in
+| jumper mode too. 01.04 wrote it and a real card kept $50: the datasheet's
+| answer (NECDUPLX.TTP changes the EEPROM's byte, where that is wanted).
+| What the card has is kept in ap_block for 'AP' (NETTEST 6 prints it):
+| CR, 9346CR, CONFIG0-4, page 0's registers at the same offsets, a test
+| that page 3's writes reach the chip (CONFIG2's BSELB, writable at EEM 11,
+| turned over and back: the card has no boot ROM on the cartridge port),
+| the 8019's ID bytes and the EEPROM's first five words, read (EEM 10)
 duplex_set:
-	putc	R_CR, CR_NODMA+CR_STOP+0xc0	| page 3
+	lea	ap_block,%a0
+	move.b	#1,AP_VER(%a0)
 	moveq	#0,%d0
+	getr	R_CR, %d0
+	move.b	%d0,AP_CR0(%a0)
+	getr	0x0a, %d0		| 8019ID0, 'P'
+	move.b	%d0,AP_ID0(%a0)
+	getr	0x0b, %d0		| 8019ID1, 'p'
+	move.b	%d0,AP_ID1(%a0)
+	getr	0x01, %d0		| page 0 at page 3's offsets, to set beside
+	move.b	%d0,AP_P0(%a0)		| them: CLDA0, BNRY, NCR, FIFO (a page
+	getr	0x03, %d0		| select that didn't take would read these
+	move.b	%d0,AP_P0+1(%a0)	| for 9346CR, CONFIG0, CONFIG2, CONFIG3)
+	getr	0x05, %d0
+	move.b	%d0,AP_P0+2(%a0)
+	getr	0x06, %d0
+	move.b	%d0,AP_P0+3(%a0)
+	putc	R_CR, CR_NODMA+CR_STOP+0xc0	| page 3
+	getr	R_CR, %d0
+	move.b	%d0,AP_CR3(%a0)
+	getr	0x01, %d0		| 9346CR
+	move.b	%d0,AP_E0(%a0)
+	getr	0x03, %d0		| CONFIG0
+	move.b	%d0,AP_CFG(%a0)
+	getr	0x04, %d0		| CONFIG1
+	move.b	%d0,AP_CFG+1(%a0)
+	getr	0x05, %d0		| CONFIG2
+	move.b	%d0,AP_CFG+2(%a0)
 	getr	0x06, %d0		| CONFIG3
+	move.b	%d0,AP_CFG+3(%a0)
 	move.b	%d0,ad_found
-	move.b	%d0,%d1
-	and.b	#0xbf,%d1		| FUDUP off
-	tst.b	want_full
-	beq.s	1f
-	or.b	#0x40,%d1		| or on
-1:	putc	0x01, 0xc0		| 9346CR: EEM 11, the config registers writable
-	putd	0x06, %d1
+	getr	0x0d, %d0		| CONFIG4
+	move.b	%d0,AP_CFG+4(%a0)
+	putc	0x01, 0xc0		| 9346CR: EEM 11, CONFIG1-3 writable
+	getr	0x01, %d0
+	move.b	%d0,AP_EC0(%a0)
+	move.b	AP_CFG+2(%a0),%d1	| CONFIG2: PL1-0 as they are, BSELB
+	and.b	#0xe0,%d1		| turned over, read, and put back
+	eor.b	#0x20,%d1
+	putd	0x05, %d1
+	getr	0x05, %d0
+	move.b	%d0,AP_C2T(%a0)
+	eor.b	#0x20,%d1
+	putd	0x05, %d1
+	getr	0x05, %d0
+	move.b	%d0,AP_C2R(%a0)
+	getr	0x06, %d0		| CONFIG3 at EEM 11 (not written: FUDUP
+	move.b	%d0,AP_C3W(%a0)		| can't be)
 	putc	0x01, 0x00		| 9346CR: EEM 00
+	getr	0x01, %d0
+	move.b	%d0,AP_E00(%a0)
 	getr	0x06, %d0
 	move.b	%d0,ad_now
+	bsr	ee_read
 	putc	R_CR, CR_NODMA+CR_STOP	| page 0
+	rts
+
+| (page 3, EEM 00, a0 ap_block) the 93C46's words 0-4 (CONFIG1-4, then the
+| Ethernet address) read through 9346CR at EEM 10, "9346 programming", where
+| bits 3-0 are the EECS, EESK, EEDI and EEDO pins. Each: CS up, READ (a start
+| bit, 10) and six address bits clocked in on SK's rise, a 0 from the EEPROM
+| (no EEPROM: the pin as it floats, kept in AP_DUMMY), 16 bits out, MSB
+| first, then CS down. The 93C46 starts write-disabled and only EWEN (00 11)
+| lets it write: never sent. d3-d6 changed
+ee_read:
+	putc	0x01, 0x80		| EEM 10, CS down
+	getr	0x01, %d0
+	move.b	%d0,AP_E80(%a0)
+	clr.b	AP_DUMMY(%a0)
+	lea	AP_EE(%a0),%a1
+	moveq	#0,%d3			| the word
+1:	putc	0x01, 0x88		| CS up
+	move.w	#0x180,%d4		| 1 10 aaaaaa
+	or.w	%d3,%d4
+	moveq	#8,%d5
+2:	btst	%d5,%d4
+	beq.s	3f
+	putc	0x01, 0x8a		| DI 1
+	putc	0x01, 0x8e		| SK up
+	putc	0x01, 0x8a
+	bra.s	4f
+3:	putc	0x01, 0x88		| DI 0
+	putc	0x01, 0x8c
+	putc	0x01, 0x88
+4:	dbra	%d5,2b
+	getr	0x01, %d0		| the dummy 0 (time for DO: twice)
+	getr	0x01, %d0
+	and.b	#1,%d0
+	or.b	%d0,AP_DUMMY(%a0)
+	moveq	#0,%d6
+	moveq	#15,%d5
+5:	putc	0x01, 0x8c		| SK up: the next bit on DO
+	getr	0x01, %d0
+	getr	0x01, %d0
+	putc	0x01, 0x88
+	lsr.b	#1,%d0			| DO into X
+	addx.w	%d6,%d6
+	dbra	%d5,5b
+	move.b	%d6,1(%a1)		| (a1 may be odd: by bytes)
+	lsr.w	#8,%d6
+	move.b	%d6,(%a1)
+	addq.l	#2,%a1
+	putc	0x01, 0x80		| CS down
+	addq.w	#1,%d3
+	cmp.w	#5,%d3
+	blo.s	1b
+	putc	0x01, 0x00		| EEM 00
 	rts
 
 | the card's own tallies (page 0, cleared when read): frames it threw away
@@ -1796,7 +1916,13 @@ dma_end_send:
 	addq.l	#1,at_rdc_late
 2:	putc	R_ISR, ISR_RDC
 	bsr	tx_wait
-	putd	R_TPSR, %d2
+	addq.l	#1,ap_sends		| RSR's DFR, the carrier, as the frame goes
+	moveq	#0,%d0			| (01.05: a live bit, or one kept from the
+	getr	R_RSR, %d0		| last frame in? NETTEST 6 shows which)
+	tst.b	%d0
+	bpl.s	3f
+	addq.l	#1,ap_dfr
+3:	putd	R_TPSR, %d2
 	putd	R_TBCR0, %d5
 	move.w	%d5,%d1
 	lsr.w	#8,%d1
@@ -1922,7 +2048,7 @@ msg_run:	.asciz	"AERANEC.STX: a STinG module, loaded by STinG.\r\n"
 msg_card:	.asciz	"AERANEC.STX: no EtherNEC or NetUSBee answers on the cartridge port.\r\n"
 msg_sting:	.asciz	"AERANEC.STX: STinG not found.\r\n"
 s_name:		.asciz	"EtherNet"
-s_version:	.asciz	"01.04"
+s_version:	.asciz	"01.05"
 dup_name:	.asciz	"AERANEC_DUPLEX"
 s_author:	.asciz	"AERA | Erez Yaary"
 s_none:		.asciz	"No selection"
@@ -2047,5 +2173,14 @@ ri_short:	.space	1		| rx_ip: memory refused
 ad_found:	.space	1		| CONFIG3 as the card had it ('AD', 01.04)
 ad_now:		.space	1		| and as duplex_set left it
 want_full:	.space	1		| DEFAULT.CFG's AERANEC_DUPLEX = FULL
+	.even
+ap_block:				| 'AP' (01.05): what the port's start found
+	.space	28
+ap_sends:	.space	4		| frames sent
+ap_dfr:		.space	4		| of them, with RSR's DFR set at the send
+	.space	8			| (reserved)
+	.space	4			| AP_WANT, AP_DEFON, two spare
+	.space	4			| AP_P0
+AP_BYTES = 52
 	.even
 rxq:		.space	RXQ_SIZE	| the queue

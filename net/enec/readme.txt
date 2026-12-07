@@ -17,6 +17,30 @@ Ports dialog, the same ARP. What it does faster:
     own on the card, so they are written while a big frame goes out;
   - on a 68030 the data cache is off only while the card is touched.
 
+What aeranec-6 (driver 01.05) changes
+  - 01.04 set the card to half duplex by writing CONFIG3's FUDUP bit. A
+    real card read back $50 (full duplex) afterwards: the write did not
+    take. Realtek's RTL8019AS datasheet says why: CONFIG3 is read only
+    but for its SLEEP and PWRDN bits. FUDUP comes from the card's 93C46
+    EEPROM (its CONFIG3 byte) at power-up, in every configuration mode,
+    jumper mode too. No register can change it. 01.05 doesn't try; it
+    looks at the card and says what it found.
+  - When STinG turns the port on, the driver reads the chip's page 3
+    (CR, 9346CR, CONFIG0 to CONFIG4), the same offsets in page 0 to set
+    beside them, the chip's ID ("Pp"), checks that writes reach page 3
+    (CONFIG2's boot ROM bit turned over and back), and reads the
+    EEPROM's first five words (the configuration bytes and the card's
+    address). It only reads the EEPROM: the chip can't write it without
+    a command the driver never sends. NETTEST 6 prints all of it.
+  - It counts, at each frame it sends, whether the card hears a frame
+    coming in at that moment (RSR's DFR bit). NETTEST 6 prints it for
+    each part: "the carrier: heard at N of M sends". (Whether the bit
+    follows the wire as it happens or keeps the last frame's state isn't
+    in the datasheet; the counts show which.)
+  - NECDUPLX.TTP (its own release, necduplx-N) changes the duplex where
+    it lives, in the card's EEPROM, and can put the EEPROM back.
+  - AERANEC_DUPLEX = FULL no longer changes anything; it is still shown.
+
 What aeranec-5 (driver 01.04) changes
   - The card is set to half duplex when STinG turns the port on. Some
     cards come from their EEPROM in full duplex, but the card sends only
@@ -113,8 +137,7 @@ STinG's settings with AERANEC
                                                      NETTEST 4 says the
                                                      ring holds 9 frames
     STinG Protocols CPX, TCP, Initial RTT and TTL:   leave as they are
-    DEFAULT.CFG, AERANEC_DUPLEX:                     leave it out (half
-                                                     duplex), unless the
+    The card's duplex (NECDUPLX.TTP):                half, unless the
                                                      switch port is set
                                                      to full by hand
   A Receive Window of 4380 brought a Falcon 213 KB/s in by TCP (191 with
