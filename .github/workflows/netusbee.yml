@@ -2,7 +2,7 @@ name: NETUSBEE
 
 # netusbee.zip, the package for anyone with an EtherNEC or a NetUSBee:
 # aeranec.stx (AERANEC, common/net/enec/aeranec.S), necduplx.ttp (NECDUPLX,
-# common/net/enec/necduplx.c), nettest.ttp (NETTEST 7, common/tests/netbench/
+# common/net/enec/necduplx.c), nettest.ttp (NETTEST 8, common/tests/netbench/
 # stnettest.c, with its web mode: no Pi needed) and readme.txt
 # (common/net/enec/package.txt). Only formal releases leave the build
 # machine: run this workflow on main with a tag (netusbee-1, netusbee-2, ...
@@ -40,7 +40,7 @@ jobs:
           cp common/net/enec/build/NECDUPLX.TTP dist/necduplx.ttp
           cp common/tests/netbench/build/NETTEST4.TTP dist/nettest.ttp
           cp common/net/enec/package.txt dist/readme.txt
-          grep -q "NETTEST 7" dist/nettest.ttp
+          grep -q "NETTEST 8" dist/nettest.ttp
           cd dist && zip -9 netusbee.zip aeranec.stx necduplx.ttp nettest.ttp readme.txt
       - name: Publish the release
         env:
