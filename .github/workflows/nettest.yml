@@ -1,7 +1,7 @@
 name: NETTEST
 
-# NETTEST.TOS (NETTEST 2: the NetUSBee measured without STinG), NETTEST3.TTP
-# (NETTEST 3: the same through STinG and its driver) and netbench.py
+# NETTEST.TOS (NETTEST 2: the NetUSBee measured without STinG), NETTEST4.TTP
+# (NETTEST 4: the same through STinG and its driver) and netbench.py
 # (common/tests/netbench), run on a real Atari against the Pi. Only formal releases
 # leave the build machine: run this workflow on main with a tag (nettest-1,
 # nettest-2, ... never reused) and the notes.
@@ -33,9 +33,9 @@ jobs:
           sudo make -C common/tests/netbench test
           mkdir -p dist
           cp common/tests/netbench/build/NETTEST.TOS dist/nettest.tos
-          cp common/tests/netbench/build/NETTEST3.TTP dist/nettest3.ttp
+          cp common/tests/netbench/build/NETTEST4.TTP dist/nettest4.ttp
           cp common/tests/netbench/netbench.py common/tests/netbench/readme.txt dist/
-          cd dist && zip -9 nettest.zip nettest3.ttp nettest.tos netbench.py readme.txt
+          cd dist && zip -9 nettest.zip nettest4.ttp nettest.tos netbench.py readme.txt
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
