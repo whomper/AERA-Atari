@@ -19,6 +19,11 @@ What NETTEST 7 adds: a test without a Pi
     another driver it says the counts aren't available. STinG must reach
     the internet (a gateway in ROUTE.TAB, a NAMESERVER in DEFAULT.CFG).
   - The Pi's tests are as in NETTEST 6; the first line says NETTEST 7.
+  - With AERANEC 01.06 (aeranec-7) on, the port's counts end with "the
+    longest time with interrupts held off: N us": the longest stretch
+    the driver kept every interrupt below its own waiting (a sound
+    played from a timer, the 200 Hz clock). Under about 1000 is as it
+    should be.
 
 What NETTEST 6 adds (with AERANEC 01.05, aeranec-6)
   - At its start, what the driver found on the card's chip: lines

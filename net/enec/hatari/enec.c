@@ -38,6 +38,7 @@ static uint8_t cr = 0x21, isr, pstart = 0x46, pstop = 0x60, bnry = 0x46, tpsr, r
 	curr = 0x47, par[6], mar[8], tsr, rsr;
 static uint16_t tbcr, rsar, rbcr;
 static double tx_until;
+static int tx_abort;
 /* page 3, after the RTL8019AS's datasheet (Realtek LS003.8, 5.1.1 and
    5.1.2.2): 9346CR (EEM, bits 7-6; at 10 bits 3-0 are the 93C46's pins),
    CONFIG0-4 (CONFIG1's IRQEN, CONFIG2's PL1-0 and BSELB and CONFIG3's SLEEP
@@ -60,9 +61,18 @@ static uint16_t ee_in, ee_word, ee_rom[64];
 static uint32_t ee_data;
 static int ee_ready;
 static unsigned long n_crc, n_mismatch, n_early;
-static uint8_t pend[2000];
-static int pend_n = -1, pend_cut;
-static double pend_start, pend_end;
+/* the switch's frames on their way to the card (HATARI_ENEC_HALFSW), each
+   with its time on the wire: back to back as they come, after the card's
+   own frame while it sends; delivered at their end. In half duplex the
+   card's sends wait for them (half_start) */
+#define SW_MAX 64
+static struct { uint8_t f[1520]; int n, cut; double start, end; } sw[SW_MAX];
+static int sw_head, sw_n;
+#define SW(i) sw[(sw_head + (i)) % SW_MAX]
+static uint8_t ncr;		/* the last frame's collisions (NCR) */
+static unsigned long n_defer, n_coll, n_abort;
+static double t_defer_max;
+static uint32_t rnd_state = 12345;
 static int sock = -1;
 static struct sockaddr_in them;
 static const uint8_t mac[6] = { 0x00, 0x00, 0xe8, 0x12, 0x34, 0x56 };
@@ -286,8 +296,14 @@ static void tx_done(void)
 {
 	if ((cr & 0x04) && now() >= tx_until) {
 		cr &= (uint8_t)~0x04;
-		isr |= 0x02;
-		tsr = 0x01;
+		if (tx_abort) {
+			isr |= 0x08;		/* TXE: 16 collisions */
+			tsr = 0x0c;		/* ABT, COL */
+			n_abort++;
+		} else {
+			isr |= 0x02;
+			tsr = (uint8_t)(0x01 | (ncr ? 0x04 : 0));
+		}
 	}
 }
 
@@ -302,6 +318,11 @@ static int halfsw(void)
 
 static void deliver(const uint8_t *f, ssize_t n);
 
+#define IFG	9.6e-6			/* the gap between frames */
+#define SLOT	51.2e-6			/* 512 bit times: a backoff's step */
+#define MEET	2e-6			/* starts this close: neither heard the other */
+#define WTIME(n) (((n) < 60 ? 60 : (n)) + 24) * 8 / 10e6	/* preamble, CRC, gap */
+
 static void take(void)
 {
 	uint8_t f[2000];
@@ -310,18 +331,21 @@ static void take(void)
 	if (cr & 1)
 		return;
 	for (;;) {
-		if (pend_n >= 0) {	/* a frame still on the wire */
-			if (now() < pend_end)
-				return;
-			n = pend_n;
-			pend_n = -1;
-			if (pend_cut) {
-				n_crc++;	/* cut by a late collision: CNTR1 */
-				n_mismatch++;
+		if (sw_n > 0) {	/* frames still on the wire */
+			if (now() < SW(0).end) {
+				if (sw_n == SW_MAX)
+					return;
+			} else {
+				n = SW(0).n;
+				if (SW(0).cut) {
+					n_crc++;	/* cut by a late collision: CNTR1 */
+					n_mismatch++;
+				} else
+					deliver(SW(0).f, n);
+				sw_head = (sw_head + 1) % SW_MAX;
+				sw_n--;
 				continue;
 			}
-			deliver(pend, n);
-			continue;
 		}
 		if ((n = recv(sock, f, sizeof(f), 0)) <= 0)
 			return;
@@ -332,15 +356,18 @@ static void take(void)
 		{	/* on the wire from now, or after the last one's gap, or after
 			   the card's own frame (the switch hears its carrier) */
 			double t = now(), start = t;
-			if (pend_end + 9.6e-6 > start)
-				start = pend_end + 9.6e-6;
-			if ((cr & 0x04) && tx_until + 9.6e-6 > start)
-				start = tx_until + 9.6e-6;
-			memcpy(pend, f, (size_t)n);
-			pend_n = (int)n;
-			pend_cut = 0;
-			pend_start = start;
-			pend_end = start + ((n < 60 ? 60 : n) + 12) * 8 / 10e6;
+			if (sw_n > 0 && SW(sw_n - 1).end + IFG > start)
+				start = SW(sw_n - 1).end + IFG;
+			if ((cr & 0x04) && tx_until + IFG > start)
+				start = tx_until + IFG;
+			if (n > (ssize_t)sizeof(sw[0].f))
+				n = sizeof(sw[0].f);
+			memcpy(SW(sw_n).f, f, (size_t)n);
+			SW(sw_n).n = (int)n;
+			SW(sw_n).cut = 0;
+			SW(sw_n).start = start;
+			SW(sw_n).end = start + WTIME(n);
+			sw_n++;
 		}
 	}
 }
@@ -348,11 +375,84 @@ static void take(void)
 /* DFR: a carrier on the wire now (only the switch's frames are modelled) */
 static int carrier(void)
 {
-	double t;
-	if (pend_n < 0)
-		return 0;
-	t = now();
-	return t >= pend_start && t < pend_end;
+	double t = now();
+	int i;
+	for (i = 0; i < sw_n; i++)
+		if (t >= SW(i).start && t < SW(i).end)
+			return 1;
+	return 0;
+}
+
+static unsigned rnd(unsigned range)
+{
+	rnd_state = rnd_state * 1103515245u + 12345u;
+	return (rnd_state >> 16) % range;
+}
+
+/* the switch's frames from i on moved to start at t at the earliest */
+static void sw_after(int i, double t)
+{
+	for (; i < sw_n; i++) {
+		if (SW(i).start < t) {
+			double d = t - SW(i).start;
+			SW(i).start += d;
+			SW(i).end += d;
+		}
+		t = SW(i).end + IFG;
+	}
+}
+
+/* a TXP on a half-duplex wire with the card in half duplex: when its frame
+   goes. The card defers to a frame on the wire, and where it and the
+   switch start within a slot of each other both back off (802.3's
+   truncated binary exponential backoff, the switch's as the card's), the
+   smaller wait going first; after 16 tries the card gives up (TSR's ABT).
+   Returns the card's start; ncr the collisions, *abort set at 16 */
+static double half_start(double t, int len, int *abort)
+{
+	int i = 0, n = 0;
+	double t0 = t;
+	*abort = 0;
+	while (i < sw_n) {
+		if (SW(i).end <= t) {
+			i++;
+			continue;
+		}
+		if (SW(i).start < t - MEET) {
+			t = SW(i).end + IFG;	/* deferred to it */
+			i++;
+			continue;
+		}
+		if (SW(i).start <= t + MEET) {	/* both at once: a collision */
+			double at = SW(i).start > t ? SW(i).start : t, ct, st;
+			unsigned k = 1u << (n + 1 > 10 ? 10 : n + 1);
+			n++;
+			n_coll++;
+			if (n >= 16) {
+				*abort = 1;
+				t = at + 32 * 8 / 10e6;
+				break;
+			}
+			ct = at + 32 * 8 / 10e6 + IFG + rnd(k) * SLOT;
+			st = at + 32 * 8 / 10e6 + IFG + rnd(k) * SLOT;
+			t = ct;
+			sw_after(i, st);
+			SW(i).start = st;	/* (sw_after keeps it at st or later) */
+			SW(i).end = st + WTIME(SW(i).n);
+			sw_after(i + 1, SW(i).end + IFG);
+			continue;	/* the smaller wait goes first, or they meet again */
+		}
+		break;			/* room before the switch's next frame */
+	}
+	if (!*abort)
+		sw_after(i, t + WTIME(len));	/* the switch hears the card's carrier */
+	ncr = (uint8_t)(n > 15 ? 15 : n);
+	if (t > t0) {
+		n_defer++;
+		if (t - t0 > t_defer_max)
+			t_defer_max = t - t0;
+	}
+	return t;
 }
 
 static void deliver(const uint8_t *f, ssize_t n)
@@ -450,6 +550,7 @@ static uint8_t rd(int reg)
 		switch (reg) {
 		case 0x03: return bnry;
 		case 0x04: tx_done(); return tsr;
+		case 0x05: return ncr;
 		case 0x07: tx_done(); take(); return isr;
 		case 0x0a: return 0x50;
 		case 0x0b: return 0x70;
@@ -544,11 +645,21 @@ static void wr(int reg, uint8_t v)
 			if (getenv("HATARI_ENEC_DEBUG") && mem[(tpsr << 8) + 12] == 0x08 && mem[(tpsr << 8) + 13] == 0x06)
 				fprintf(stderr, "enec: %.3f ARP %s out\n", now(), mem[(tpsr << 8) + 21] == 1 ? "question" : "answer");
 			tx_until = now() + (len + 24) * 8 / 10e6;
-			if (halfsw() && (config3 & 0x40) && carrier()) {	/* full duplex: no wait */
-				if (now() >= pend_start + 64 * 8 / 10e6)
-					pend_cut = 1;	/* late: the switch's frame lost */
-				else
-					n_early++;	/* the switch sends it again */
+			tx_abort = 0;
+			ncr = 0;
+			if (halfsw() && !(config3 & 0x40)) {	/* half duplex: deferral, collisions */
+				take();
+				tx_until = half_start(now(), len, &tx_abort) + (tx_abort ? 0 : (len + 24) * 8 / 10e6);
+			} else if (halfsw() && (config3 & 0x40)) {	/* full duplex: no wait */
+				double t = now();
+				int i;
+				for (i = 0; i < sw_n; i++)
+					if (t >= SW(i).start && t < SW(i).end) {
+						if (t >= SW(i).start + 64 * 8 / 10e6)
+							SW(i).cut = 1;	/* late: the switch's frame lost */
+						else
+							n_early++;	/* the switch sends it again */
+					}
 			}
 			cr |= 0x04;
 			n_tx++;
@@ -617,6 +728,32 @@ static void etrace(const char *what)
 	fprintf(stderr, "enec: t %.3f %s\n", CyclesGlobalClockCounter / 8000.0, what);
 }
 
+/* a test program's tick (test/sttest.c): each read of register $1E is a
+   tick's start, timed in the emulated machine's cycles; a read of $1D
+   prints the longest gap between two since the last $1D, as a share of
+   the ticks' mean (the tick's period, 1.003 ms at 997 Hz). The chip has
+   nothing at $1D and $1E (its reset port is $1F) */
+static uint8_t tick_probe(int reg)
+{
+	static Uint64 last, first, gmax;
+	static unsigned long n;
+	Uint64 t = CyclesGlobalClockCounter;
+	if (reg == 0x1e) {
+		if (n++ == 0)
+			first = t;
+		else if (t - last > gmax)
+			gmax = t - last;
+		last = t;
+	} else {
+		if (n > 100)
+			fprintf(stderr, "enec: the tick's longest gap in the emulated time %.2f ms (%lu ticks)\n",
+				(double)gmax * (n - 1) / (double)(last - first) * (1000.0 / 997.4), n);
+		n = 0;
+		gmax = 0;
+	}
+	return 0;
+}
+
 static uint8_t cycle(uaecptr addr)
 {
 	if (getenv("HATARI_ENEC_TXLOG")) {
@@ -642,6 +779,8 @@ static uint8_t cycle(uaecptr addr)
 	}
 	uint32_t off = addr & 0x1ffff;
 	int reg = (int)(off >> 9) & 0x1f;
+	if (off < 0x10000 && (reg == 0x1e || reg == 0x1d))
+		return tick_probe(reg);
 	if (off < 0x10000)
 		return rd(reg);
 	wr(reg, (uint8_t)(off >> 1));
@@ -691,6 +830,8 @@ void enec_report(void)
 {
 	if (sock >= 0)
 		fprintf(stderr, "enec: %lu frames sent, %lu taken in, %lu lost to a full ring, %lu while in loopback,"
-			" %lu cut by a duplex mismatch, %lu early collisions (CONFIG3 %02x)\n",
-			n_tx, n_rx, n_over, n_loop, n_mismatch, n_early, config3);
+			" %lu cut by a duplex mismatch, %lu early collisions (CONFIG3 %02x); in half duplex %lu sends"
+			" deferred (the longest %.2f ms), %lu collisions, %lu given up\n",
+			n_tx, n_rx, n_over, n_loop, n_mismatch, n_early, config3, n_defer, t_defer_max * 1000,
+			n_coll, n_abort);
 }
