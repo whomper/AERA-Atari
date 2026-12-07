@@ -1272,7 +1272,7 @@ static char why[100];
 
 static int web_get(const WEBSRV *s, u32 ip, u32 *got, u32 *ticks, u32 *stall)
 {
-	static char hdr[1024];
+	static char hdr[8192];	/* Cloudflare's answer has some 1.5 KB of header lines */
 	char req[200];
 	int hn = 0, inbody = 0, status = 0;
 	u32 tfirst = 0, tlast = 0, t0, len = 0xffffffffUL, want = s->want;
@@ -1619,7 +1619,7 @@ int main(void)
 		else if (!strcasecmp(t, "WEB"))
 			web = 1;
 	}
-	say("NETTEST 7: the network through STinG and its driver\r\n");
+	say("NETTEST 8: the network through STinG and its driver\r\n");
 	if (!d || memcmp(d->magic, "STiKmagic", 10)) {
 		say("STinG isn't loaded. Boot with STinG and the port to the Pi on, then run NETTEST4 again.\r\n");
 		key_wait();

@@ -81,8 +81,11 @@ def http_client(c, cap):
             c.sendall(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
             return
         n = min(n, cap)
+        # as long a header as Cloudflare's speed server sends (some 1.5 KB: its
+        # report-to, server-timing and the cf-meta lines): NETTEST 7 took 1 KB
+        pad = b"".join(b"x-pad-%02d: %s\r\n" % (i, b"v" * 200) for i in range(8))
         c.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: %d\r\n"
-                  b"Connection: close\r\n\r\n" % n)
+                  b"%sConnection: close\r\n\r\n" % (n, pad))
         block = bytes(range(256)) * 64
         while n > 0:
             k = min(n, len(block))
