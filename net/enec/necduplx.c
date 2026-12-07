@@ -45,7 +45,7 @@ long nf_on = 0;
 #define HZ200		(*(volatile u32 *)0x4baL)
 #define Super(s)	trap1_wl(0x20, (long)(s))
 
-#define VERSION "2"
+#define VERSION "3"
 static const char bak_name[] = "NECEEPRM.BAK";
 static const char pre_name[] = "NECEEPRM.PRE";
 
@@ -552,14 +552,29 @@ static int run(const char *what)
 	return 0;
 }
 
-int main(int argc, char **argv)
+/* the command line's first word, from the basepage (crt0 hands main no
+   argc or argv): a length byte at $80, then the text */
+static void cmdline(char *what)
+{
+	const unsigned char *c = (const unsigned char *)_BasePage + 0x80;
+	int n = c[0], i = 1, k = 0;
+	if (n > 126)
+		n = 126;
+	while (i <= n && c[i] <= ' ')
+		i++;
+	while (i <= n && c[i] > ' ' && k < 9)
+		what[k++] = (char)c[i++];
+	if (k)
+		what[k] = 0;
+}
+
+int main(void)
 {
 	char what[10] = "";
 	long ssp;
 	int r;
 	inf_read(what);
-	if (argc > 1)
-		strncpy(what, argv[1], sizeof(what) - 1);
+	cmdline(what);
 	say("NECDUPLX " VERSION ": the duplex in an EtherNEC's or NetUSBee's EEPROM\r\n");
 	if (get_cookie(0x5354694BL)) {		/* 'STiK' */
 		say("STinG is loaded and its driver uses the card. Boot without STinG (hold Control\r\n"
