@@ -1655,6 +1655,20 @@ static long sock_read(TLS *t, unsigned char *buf, long len)
 	}
 	if (t->aeof)
 		return -1;
+	/* nothing read ahead: one look at the socket takes all it has, up to
+	   the read-ahead's room, not a record's 5-byte header and then its
+	   body (two STinG calls a record, CNbyte_count and CNget_block each:
+	   a station's small records, some 160 bytes at 128 kbit/s, came at
+	   33 % of the music's rate on Falcon-4:16 through FAKESTNG, 37 % so).
+	   The look is one the read would make anyway: none is added */
+	if (t->ahead && len < t->acap) {
+		long r = net_read(t->sock, t->ahead, t->acap);
+		if (r <= 0)
+			return r;
+		t->aoff = 0;
+		t->alen = r;
+		return sock_read(t, buf, len);
+	}
 	return net_read(t->sock, buf, len);
 }
 
