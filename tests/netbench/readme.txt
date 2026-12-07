@@ -7,6 +7,19 @@ same measurements as NETTEST 2, but through STinG: ping, UDP both ways,
 echo, and TCP both ways. Run it once with ENEC.STX and once with
 AERANEC.STX to compare the two drivers on your machine.
 
+What NETTEST 7 adds: a test without a Pi
+  - Run nettest4.ttp with WEB as its parameter (or press Return alone when
+    it asks for the Pi's address). It downloads 2,000,000 bytes five
+    times over plain HTTP from speed.cloudflare.com (else from
+    ipv4.download.thinkbroadband.com), each on a new TCP connection, and
+    shows each run's speed and longest wait, with AERANEC the card's own
+    counts in it (bad CRC, collisions, missed), then a verdict: bad CRCs
+    with no collisions (or the card's FUDUP bit set) are a card in full
+    duplex on a switch port in half duplex: run NECDUPLX HALF. With
+    another driver it says the counts aren't available. STinG must reach
+    the internet (a gateway in ROUTE.TAB, a NAMESERVER in DEFAULT.CFG).
+  - The Pi's tests are as in NETTEST 6; the first line says NETTEST 7.
+
 What NETTEST 6 adds (with AERANEC 01.05, aeranec-6)
   - At its start, what the driver found on the card's chip: lines
     beginning "AERANEC: page 3:" (its configuration registers, the same
