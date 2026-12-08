@@ -190,7 +190,14 @@ class Rig:
             for m in parts[:-1]:
                 self.xdo("keydown", m)
                 self.held.append(m)
-            self.xdo("key", "--delay", "120", parts[-1])
+            # down, 0.1 s, up: a make and break sent together can overrun the
+            # keyboard ACIA while FAKESTNG's bridge streams (Hatari passes
+            # the serial bytes to the MFP back to back, its interrupt first)
+            # and the break is lost, the key auto-repeated (EPlay, 8 Dec 2026)
+            self.xdo("keydown", parts[-1])
+            time.sleep(0.1)
+            self.xdo("keyup", parts[-1])
+            time.sleep(0.02)
             if not self.in_act:
                 self.release()
 
@@ -205,7 +212,9 @@ class Rig:
         g = dict(l.split("=") for l in self.xdo("getwindowgeometry", "--shell", self.win()).split())
         self.xdo("mousemove", str(int(g["X"]) + x), str(int(g["Y"]) + y))
         time.sleep(0.4)
-        self.xdo("click", button)
+        self.xdo("mousedown", button)   # down, 0.1 s, up: as key() above
+        time.sleep(0.1)
+        self.xdo("mouseup", button)
 
     def dclick(self, x, y):
         """a double click: two presses 80 ms apart (xdotool's own repeat)"""
