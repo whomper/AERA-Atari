@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 AERA | Erez Yaary
 # VDEC.OVL (vdecovl/): vdec.c on the host under AddressSanitizer and UBSan
-# against the ffmpeg program's own decoding, and the three overlays under
+# against the ffmpeg program's own decoding, and the two overlays under
 # qemu-m68k against the host's, picture for picture: make test (run.py;
 # needs ffmpeg with libx264 for the clips it makes in build/, qemu-m68k)
 CROSS  ?= m68k-linux-gnu-
@@ -28,14 +28,14 @@ $(B)/test_host: test_host.c $(B)/host/vdec.o $(HOSTFF)
 	cc $(HOSTFL) -I$(FF) -I$(OVL)/ffconfig/host -I$(C)/src -Wall -Wextra -o $@ test_host.c $(B)/host/vdec.o $(HOSTFF) -lm
 
 # the overlays, and test_ovl for each processor (tests/coldfire's rt.S, common's libc.c)
-$(OVL)/build/vdec060.ovl:
+$(OVL)/build/vdec.ovl:
 	$(MAKE) -C $(OVL)
-NAMES     := 060 fb 040
+# (vdec.ovl's harness built for the 68060, and run on a 68060 and a 68040)
+NAMES     := 060 fb
 FLAGS_060 := -m68060
 FLAGS_fb  := -mcpu=5475
-FLAGS_040 := -m68040
 define one
-$(B)/$(1)/test_ovl: test_ovl.c $(C)/src/ovl.c $(C)/atari/libc.c $(OVL)/build/vdec060.ovl $(C)/tests/coldfire/rt.S
+$(B)/$(1)/test_ovl: test_ovl.c $(C)/src/ovl.c $(C)/atari/libc.c $(OVL)/build/vdec.ovl $(C)/tests/coldfire/rt.S
 	@mkdir -p $(B)/$(1)
 	$(CC) $(FLAGS_$(1)) $$(FREE) -Wall -c test_ovl.c -o $(B)/$(1)/test_ovl.o
 	$(CC) $(FLAGS_$(1)) $$(FREE) -Wall -c $(C)/src/ovl.c -o $(B)/$(1)/ovl.o

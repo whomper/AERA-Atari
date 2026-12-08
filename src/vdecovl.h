@@ -2,11 +2,11 @@
  * Copyright (C) 2026 AERA | Erez Yaary */
 /*
  * vdecovl.h - VDEC.OVL as a program loads it (vdec.h's decoding, FFmpeg's
- * in an overlay: vdecovl/, one per processor: vdec060.ovl for a 68060,
- * vdecfb.ovl for the FireBee's ColdFire, vdec040.ovl for a 68040 or the
- * V4SA's 68080). Its text starts with VDEC_OVL; what it takes of the
- * program (memory, strings, printf: common's libc) is placed when it is
- * loaded by common's ovl_imports (tools/mkovl.py's list vdec_imports).
+ * in an overlay: vdecovl/, two, each shipped as VDEC.OVL: vdec.ovl, the
+ * standard package's, for a 68060 (the CT63), a 68040 or the V4SA's
+ * 68080; vdecfb.ovl, the FireBee package's, for its ColdFire). Its text
+ * starts with VDEC_OVL; what it takes of the program (memory, strings,
+ * printf: common's libc) is placed when it is loaded by common's ovl_imports (tools/mkovl.py's list vdec_imports).
  * Loaded when a video opens and let go when it closes: its 380 KB of
  * tables (BSS) held only while a video plays.
  */

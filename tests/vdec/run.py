@@ -13,8 +13,9 @@ program, then
 3. test_host checks: a source that isn't an MP4, one that fails, the tx cap
    (a transform past 2048 points made by FFmpeg's slower kinds, and right);
 4. a clip cut short: no crash, the pictures before the cut;
-5. each overlay (vdec060.ovl, vdecfb.ovl, vdec040.ovl) under qemu-m68k
-   -cpu m68060, cfv4e, m68040, loaded by src/ovl.c with its imports, gives
+5. each overlay, vdec.ovl under qemu-m68k -cpu m68060 and m68040 (the CT63's
+   and, for its code, the V4SA's), vdecfb.ovl under cfv4e, loaded by
+   src/ovl.c with its imports, gives
    the host's pictures byte for byte and its sound at most 1 apart, a seek
    too.
 
@@ -142,9 +143,10 @@ def main():
               : os.path.getsize(os.path.join(d, "pic.yuv"))],
           "a clip cut short at 60 %%: no crash, its %d pictures the whole clip's first" % n)
     # 5. the overlays under QEMU against the host's
-    for cpu, qemu, ovl in (("060", "m68060", "vdec060.ovl"), ("fb", "cfv4e", "vdecfb.ovl"), ("040", "m68040", "vdec040.ovl")):
+    for cpu, qemu, ovl, out in (("060", "m68060", "vdec.ovl", "060"), ("fb", "cfv4e", "vdecfb.ovl", "fb"),
+                                ("060", "m68040", "vdec.ovl", "040")):
         for name, (clip, what) in list(c.items()) + [("av-seek", (c["av"][0], "a seek to 2 s"))]:
-            d = os.path.join(B, cpu, name)
+            d = os.path.join(B, "run" + out, name)
             os.makedirs(d, exist_ok=True)
             cmd = ["qemu-m68k", "-cpu", qemu, os.path.join(B, cpu, "test_ovl"), os.path.join(OVL, ovl), clip, d]
             if name == "av-seek":
@@ -156,8 +158,8 @@ def main():
             mem = [l for l in open(os.path.join(d, "out.txt")) if l.startswith("memory")]
             check(rc == 0 and same and apart is not None and apart <= 1 and
                   lines(os.path.join(d, "out.txt"), "P") == lines(os.path.join(h, "out.txt"), "P"),
-                  "%s on the %s (qemu %s), %s: the host's pictures, the sound %s apart%s" % (
-                      ovl, cpu, qemu, name, apart, "; " + mem[0].strip() if mem and name == "av" else ""))
+                  "%s on qemu -cpu %s, %s: the host's pictures, the sound %s apart%s" % (
+                      ovl, qemu, name, apart, "; " + mem[0].strip() if mem and name == "av" else ""))
     print("vdec: %s" % ("all passed" if not failed else "%d FAILED" % failed))
     return 1 if failed else 0
 
