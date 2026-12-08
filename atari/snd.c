@@ -1168,6 +1168,10 @@ void snd_update(void)
 	if (played + d > written) {	/* past what was written: it played old sound */
 		if (!snd_underruns++)
 			snd_first_under = played;
+		if (snd_raw)
+			snd_silent += played + d - written;	/* (not the program's sound: counted
+								   as silence, a clock of the sound
+								   played holds there, EVideo's) */
 		written = played + d;
 		wpos = p;
 	}
