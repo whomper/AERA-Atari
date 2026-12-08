@@ -3,3 +3,5 @@ common/tests/*/build/
 common/tools/pens/build/
 common/tlsovl/build/
 common/tlsovl/build-5475/
+common/tlsovl/build-060/
+common/tests/*/build-060/
