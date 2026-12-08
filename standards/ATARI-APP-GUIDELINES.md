@@ -2425,6 +2425,19 @@ install video` adds yt-dlp and ffmpeg on the Pi), and a Direct connection withou
 machines (CT63, FireBee, V4SA: 144p, 240p where they keep up), the user setting the picture's size,
 colours, frame rate and sound. The measurements behind it: `common/tests/vidbench`.
 
+**EBackup** joins the active apps (decided 8 Dec 2026): folders and files of every Atari backed up to the
+Gateway's storage. Backup sets (folders, things left out, by hand / daily at / every N hours / at start); a
+file is copied when its archive bit is set or its date or size differs from the last backup, the bit cleared
+once the Pi has it; up to N versions kept on the Pi (Settings, 5 by default), unchanged files shared between
+versions; Compare marks new, changed, deleted and same; Restore a file, folder, set or older version. A
+program, EBACKUP.PRG, and a small scheduler accessory, EBACKUP.ACC (Desk entry `"  E-Backup"`), as EMail
+and EMail check: one EBACKUP.INF, one backup at a time, the twin hand-over; no accessory on 1 MB (2.1), the
+program backing up while open there. The Gateway's `backup` service, backupgate, standard Python only, port
+8980, its storage a folder named at install (SD card by default, a USB disk if given); a file deleted on the
+Atari kept on the Pi until its versions expire. Phase 1: the program and backupgate; phase 2: the
+accessory and the schedule. The 8-bit machines later, if wanted. The design:
+https://claude.ai/artifact/Da2r1FbNvMtmKdzpNeAvpj.
+
 **Focus and maintenance (decided 1 Nov 2026).** EWeb, EPDF and EPlay have the family's effort until
 they reach 1.0. Every other app (ECal, EContact, EMail, EFTP, EHypView, ClaudeST, EUpdate, EDOS and
 EFTP_XL) is in maintenance mode. **AERA-Gateway is not** (decided 28 Nov 2026: the Gateway mirrors the
