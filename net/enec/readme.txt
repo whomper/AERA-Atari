@@ -17,6 +17,20 @@ Ports dialog, the same ARP. What it does faster:
     own on the card, so they are written while a big frame goes out;
   - on a 68030 the data cache is off only while the card is touched.
 
+What aeranec-9 (driver 01.07) changes
+  - On a TT or Falcon, 01.06 took the card's frames after TOS's 200 Hz
+    handler, and a tick that came while the last one's work still
+    waited (STinG polls in the chain below the driver, for up to some
+    milliseconds) took nothing off the card: in the emulator a quarter
+    of the ticks of a download taken as EFTP takes it. A card of four
+    frames could fill in between and lose frames, each costing TCP a
+    wait of about 250 ms. 01.07 lets such a tick do its own work, up to
+    two at once: in the same download 53 ticks took nothing, against
+    about 600 with 01.06. The longest stretch held off is the same
+    (104 us), and so is the speed in the emulator.
+  - The driver counts the ticks that took nothing (the card held, or two
+    ticks' work already waiting) in its 'AH' record's last long.
+
 What aeranec-8 (driver 01.06) changes
   - Nothing in the driver. aeranec.zip is now the whole package: the
     driver, NECDUPLX 3 and NETTEST 8, with readme.txt on installing them
