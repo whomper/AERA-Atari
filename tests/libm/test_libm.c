@@ -58,7 +58,8 @@ int main(void)
 		{ "sinh", sinh, -20, 20 },	{ "cosh", cosh, -20, 20 },	  { "tanh", tanh, -20, 20 },
 		{ "exp", exp, -700, 700 },	{ "expm1", expm1, -5, 5 },	  { "log", log, 1e-9, 1e9 },
 		{ "log10", log10, 1e-9, 1e9 }, { "floor", floor, -1e6, 1e6 }, { "ceil", ceil, -1e6, 1e6 },
-		{ "fabs", fabs, -1e6, 1e6 },
+		{ "fabs", fabs, -1e6, 1e6 },	{ "trunc", trunc, -1e6, 1e6 },	  { "round", round, -1e6, 1e6 },
+		{ "rint", rint, -1e6, 1e6 },	{ "cbrt", cbrt, -1e6, 1e6 },
 	};
 	int i, k;
 #ifdef FPU_DOUBLE
@@ -78,6 +79,9 @@ int main(void)
 		hex("scalbn", x, scalbn(x, k % 40 - 20));
 		hex("frexp", x, frexp(x * 1234.5, &e) + e);
 		hex("fabsf", x, (double)fabsf((float)x));
+		hex("lrint", x, (double)lrint(x * 37.25));
+		hex("hypot", x, hypot(x, y * 3));
+		hex("rint.5", x, rint(k - 200 + 0.5));
 	}
 	return 0;
 }
