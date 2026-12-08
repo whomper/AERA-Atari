@@ -10,11 +10,17 @@ interface, `src/vdecovl.h` the overlay as a program loads it.
 
 | File | For | Built with |
 |---|---|---|
-| `vdec060.ovl` | a 68060 (the CT63, a Falcon with a CT60) | `-m68060` |
-| `vdecfb.ovl` | the FireBee's ColdFire (MCF5474) | `-mcpu=5475` |
-| `vdec040.ovl` | a 68040, and the V4SA's 68080 | `-m68040` |
+| `vdec.ovl` | the standard package's VDEC.OVL: a 68060 (the CT63, a Falcon with a CT60), a 68040, the V4SA's 68080 | `-m68040 -mtune=68060` |
+| `vdecfb.ovl` | the FireBee package's VDEC.OVL: its ColdFire (MCF5474) | `-mcpu=5475` |
 
-`make` builds the three in `build/`, and `build/vdec_imports.c`, the list
+Two, as the program's two packages (decided 8 Dec 2026). `-m68040
+-mtune=68060` gives the `-m68060` build's code byte for byte (the same
+instructions a second on a 68060, measured under QEMU), and no 64-bit
+multiply or divide, which a 68060 traps to its software: `no060.py` reads
+each object's code and stops the build on one, or on an FPU instruction
+the 68060 traps; common's `atari/ll64.c` gives the 64-bit arithmetic.
+
+`make` builds the two in `build/`, and `build/vdec_imports.c`, the list
 of what they take from the program, which the program links. The overlays
 aren't committed (decided 8 Dec 2026: 1.5 MB each, and only EVideo ships
 them): EVideo's Makefile builds them from here, its release ships them.
@@ -75,7 +81,7 @@ UBSan against the ffmpeg program's own decoding (the pictures byte for
 byte, the sound at most 1 apart), a seek, the tx cap (a transform past
 2048 points still made, and right), a source that isn't an MP4 and a clip
 cut short; then each overlay under `qemu-m68k -cpu
-m68060`, `cfv4e` and `m68040`, loaded by `src/ovl.c` with its imports,
+m68060` and `m68040` (`vdec.ovl`) and `cfv4e` (`vdecfb.ovl`), loaded by `src/ovl.c` with its imports,
 against the host's, picture for picture.
 
 ## The LGPL

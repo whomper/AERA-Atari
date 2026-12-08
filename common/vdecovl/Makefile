@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 AERA | Erez Yaary
 # VDEC.OVL (README.md): FFmpeg's MOV demuxer, H.264 and AAC decoders
-# (third_party/ffmpeg) in an overlay, one for each processor, built
-# freestanding with third_party/libm; what it takes of the program (24 of
-# common libc's calls) placed by tools/mkovl.py's list (tag VDCI).
-#   make          build/vdec060.ovl (a 68060: the CT63), build/vdecfb.ovl (the
-#                 FireBee's ColdFire), build/vdec040.ovl (a 68040, and the
-#                 V4SA's 68080), build/vdec_imports.c (the program's list)
+# (third_party/ffmpeg) in an overlay, built freestanding with
+# third_party/libm; what it takes of the program (24 of common libc's calls)
+# placed by tools/mkovl.py's list (tag VDCI). Two, as the program's two
+# packages (decided 8 Dec 2026), each shipped as VDEC.OVL:
+#   make          build/vdec.ovl (-m68040 -mtune=68060: a 68060, the CT63, and
+#                 the V4SA's 68080; the standard package's), build/vdecfb.ovl
+#                 (the FireBee's ColdFire; its package's), build/vdec_imports.c
+#                 (the program's list)
 #   make check    each overlay's SHA-256 is SUMS': the same bytes from the same commit
 #   make sums     SUMS written again, after a change meant to change them
 CROSS   ?= m68k-linux-gnu-
@@ -35,15 +37,16 @@ FFWARN = -Wno-attributes -Wno-deprecated-declarations -Wno-switch-unreachable
 LDOVL = -nostdlib -static -no-pie -Wl,--emit-relocs -Wl,-T,ovl.ld -Wl,-e,vdecovl -Wl,--gc-sections \
         -Wl,--build-id=none -Wl,-z,noexecstack -Wl,--no-warn-rwx-segments -Wl,--unresolved-symbols=ignore-all
 
-CPUS    := 060 fb 040
-CPU_060 := -m68060
+# (-m68040 -mtune=68060: the -m68060 build's code byte for byte, and no
+# 64-bit multiply or divide, which a 68060 traps; no060.py checks)
+CPUS    := 040 fb
+CPU_040 := -m68040 -mtune=68060
 CPU_fb  := -mcpu=5475
-CPU_040 := -m68040
 HDRS    := $(wildcard include/*.h include/sys/*.h) $(C)/src/vdec.h $(C)/src/vdecovl.h ffsrc.mk
 
-all: $(B)/vdec060.ovl
+all: $(B)/vdec.ovl
 
-# one processor's objects and ELF ($(1): 060, fb or 040)
+# one processor's objects and ELF ($(1): 040 or fb)
 define cpu
 $(1)_FF   := $(addprefix $(B)/$(1)/ff/,$(FF_SRC:.c=.o))
 $(1)_LIBM := $(addprefix $(B)/$(1)/libm/,$(notdir $(LIBM_SRC:.c=.o)))
@@ -71,18 +74,23 @@ $(B)/$(1)/vdec.elf: $$($(1)_OWN) $$($(1)_FF) $$($(1)_LIBM) ovl.ld
 endef
 $(foreach c,$(CPUS),$(eval $(call cpu,$(c))))
 
-# (one list of imports for the three: mkovl.py's from all of them)
-$(B)/vdec060.ovl $(B)/vdecfb.ovl $(B)/vdec040.ovl $(B)/vdec_imports.c &: $(B)/060/vdec.elf $(B)/fb/vdec.elf $(B)/040/vdec.elf \
+# nothing in the standard one's code that a 68060 traps (no060.py: each
+# object's code, before the link puts read-only data among it)
+$(B)/040/no060: $(040_OWN) $(040_FF) $(040_LIBM) no060.py
+	python3 no060.py $(040_OWN) $(040_FF) $(040_LIBM)
+	touch $@
+
+# (one list of imports for the two: mkovl.py's from both)
+$(B)/vdec.ovl $(B)/vdecfb.ovl $(B)/vdec_imports.c &: $(B)/040/vdec.elf $(B)/040/no060 $(B)/fb/vdec.elf \
   $(C)/tools/mkovl.py $(C)/tools/elf2tos.py
 	python3 $(C)/tools/mkovl.py --tag VDCI --list vdec_imports --program "the program" \
-	  $(B)/060/vdec.elf $(B)/vdec060.ovl $(B)/fb/vdec.elf $(B)/vdecfb.ovl $(B)/040/vdec.elf $(B)/vdec040.ovl \
-	  $(B)/vdec_imports.c
+	  $(B)/040/vdec.elf $(B)/vdec.ovl $(B)/fb/vdec.elf $(B)/vdecfb.ovl $(B)/vdec_imports.c
 
-check: $(B)/vdec060.ovl
+check: $(B)/vdec.ovl
 	cd $(B) && sha256sum -c ../SUMS
 
-sums: $(B)/vdec060.ovl
-	cd $(B) && sha256sum vdec060.ovl vdecfb.ovl vdec040.ovl > ../SUMS
+sums: $(B)/vdec.ovl
+	cd $(B) && sha256sum vdec.ovl vdecfb.ovl > ../SUMS
 
 clean:
 	rm -rf $(B)
