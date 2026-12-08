@@ -21,8 +21,15 @@ and the report says which ran and why the rest didn't. The paired speed run is u
 | 2 | stock Falcon, 16 colours, no NVDI (speed pair) | `Falcon-4:16` | 4.04 | TOS's | TOS | all GEM apps |
 | 3 | 8 MHz ST, mono (speed pair) | `ST:mono` | 1.04 | TOS's | TOS | apps with 68000 code |
 | 4 | TT, medium | `TT:ttmed` | 3.06 | TOS's | TOS | all GEM apps |
-| 5 | MiNT + XaAES, one variant | `common/tests/xaaes --machine tt` | 3.06 | NVDI | XaAES | all GEM apps |
+| 5 | MiNT + XaAES on a 32-bit screen (decided 8 Dec 2026; was Hatari's TT) | `common/tests/aranym/run.py` (ARAnyM, 68040, fVDI at 800x600x32) | EmuTOS 1.4 | fVDI | XaAES | all GEM apps |
 | 6 | accessories, first and second boot | the app's own acc rigs (`ST-2:mono` or `Falcon:16`) | 1.04 / 4.04 | NVDI | TOS | apps with an accessory |
+
+Row 5 (decided 8 Dec 2026): a graphics card's screen, 24 or 32 bits a pixel (a CT60's Radeon, a FireBee, a
+Vampire), is no Atari's own and Hatari has none: ARAnyM with fVDI's driver gives one, under FreeMiNT and XaAES
+as row 5 was. EmuTOS is the only TOS ARAnyM runs, so this row is the one the real-TOS rule doesn't cover; the
+TT stays in row 4 under TOS 3.06, and `common/tests/xaaes --machine tt` stays for an app's own MiNT rigs. Its
+rigs start the program, open its menu, About and one dialog, show a picture where the app has them, move and
+close a window, quit, and leave no CRASH.LOG (the rig reads the disk back) and no bus error in the log.
 
 One boot with NatFeats off (`NATFEATS=` absent from the INF: starts, runs, quits, no CRASH.LOG) is folded into
 one of the six, not a boot of its own.
