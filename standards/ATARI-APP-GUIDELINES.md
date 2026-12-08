@@ -2432,7 +2432,7 @@ once the Pi has it; up to N versions kept on the Pi (Settings, 5 by default), un
 versions; Compare marks new, changed, deleted and same; Restore a file, folder, set or older version. A
 program, EBACKUP.PRG, and a small scheduler accessory, EBACKUP.ACC (Desk entry `"  E-Backup"`), as EMail
 and EMail check: one EBACKUP.INF, one backup at a time, the twin hand-over; no accessory on 1 MB (2.1), the
-program backing up while open there. The Gateway's `backup` service, backupgate, standard Python only, port
+program backing up while open there. Where the system multitasks (MiNT with XaAES or N.AES, MagiC) the accessory, resident as its own process, runs the backup in parallel with whatever else runs, the program included, and the program hands it the work rather than holding the window (decided 8 Dec 2026); on plain TOS it runs in short steps between other programs' events. The Gateway's `backup` service, backupgate, standard Python only, port
 8980, its storage a folder named at install (SD card by default, a USB disk if given); a file deleted on the
 Atari kept on the Pi until its versions expire. Phase 1: the program and backupgate; phase 2: the
 accessory and the schedule. The 8-bit machines later, if wanted. The design:
