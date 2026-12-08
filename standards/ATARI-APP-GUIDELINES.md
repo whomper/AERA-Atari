@@ -584,7 +584,7 @@ screen redraws above all.
 - **Files.** Upper-case 8.3 names from one stem:
   - `ECAL.PRG`, `ECAL.ACC`, `ECAL.HYP`, `ECAL.INF`, `ECAL.KEY`.
   - `TLS.OVL`, the family's, under that name next to every program that makes secure connections
-    (7.4).
+    (7.4), with `TLS060.OVL`, its 68060 build (decided 8 Dec 2026), in the standard package.
   - EWeb's ST edition adds `ST`: `EWEBST.PRG`. (The others' ST editions, `ECALST.ACC`, `ECONTST.ACC`,
     `EFTPST.PRG` and `EMAILST.PRG`, end with TLS.OVL.)
 - **Desk menu entry.** Two spaces, `E-` and what the accessory is, in plain words (decided 29 Nov 2026):
@@ -2110,6 +2110,12 @@ opened its 491 KB index 123 times, 4 KB at a time. Decided 18 Oct 2026:
   app with a Direct connection ships `tlsfb.ovl` beside `tls.ovl` (common's `tlsovl/tlsfb.ovl`, the same sources
   built for the ColdFire: `make CPU=5475`); `tls_ovl.c` loads it by itself where the `_CF_` cookie is set, and
   `ovl.c` flushes the ColdFire's caches its own way there.
+- **TLS060.OVL for the 68060** (decided 8 Dec 2026: every app with a Direct connection ships it, from its next
+  release). The standard package carries `tls060.ovl` beside `tls.ovl` (common's `tlsovl/tls060.ovl`, the same
+  sources built for the 68060: `make CPU=68060`, with none of the 68030 build's 64-bit `mulu.l`, which a 68060
+  traps into its support package, an exception where there is none). `tls_ovl.c` loads it by itself on `_CPU`
+  60 without `_CF_` where it is beside the program, else `tls.ovl`; the FireBee package doesn't carry it.
+  Its tests: `common/tests/tls030` (`make CPU=68060 test`) and `common/tests/coldfire` (`make test060`).
 - **Every app has a native FireBee edition, in a package of its own** (decided 22 Nov 2026: every app
   native on the FireBee; then two packages, one for the FireBee and one for the ST, TT and Falcon, EUpdate
   fetching the one for the machine it runs on, and the same file names in both; it replaces 15 Nov's
@@ -2526,6 +2532,7 @@ program's window.
 | Machines: `-ffunction-sections -fdata-sections`, `--gc-sections` for every program and accessory (1 Nov) | ✓ (2.39: ECAL.ACC 16.3 KB, ECAL.PRG 9.7 KB less) | ✓ (1.76) | ✓ (6075a05e) | ✓ (1.74: 12.3 KB less) | ✓ (since before 1.16) | ✓ (4ca7128e, 2.11: 10 KB less) | ✓ (cb7143ab: every program and tool; EWEBJS.OVL an overlay, reached by its imports) | ✓ (since 0.1) | ✓ (since 0.1) |
 | Machines: a 68020+ program says so on an ST (`cpucheck.c`, 27 Oct), and on a FireBee names its FireBee edition (`cpu_cf_alert`, 15 Nov) | ✓ (2.57: two packages, each alert names the other, 7.4) | n/a (68000) | ✓ (2.28: two packages, each alert names the other, 7.4) | ✓ (2.16: two packages, each alert names the other, 7.4) | ✓ (2.10: two packages, each alert names the other, 7.4) | ✓ (2.14: two packages, each alert names the other, 7.4) | ✓ (1.25: two packages, each alert names the other, 7.4) | n/a (a 68000 program) | ✓ (1.52: two packages, each alert names the other, 7.4) |
 | Machines: `tlsfb.ovl` shipped beside `tls.ovl` for the FireBee, `tls_ovl.c` loading it by `_CF_` (15 Nov; EUpdate missed it in maintenance, 2.09 under way as decided, 17 Nov) | ✓ (2.57: superseded by the FireBee package, tls.ovl in it) | ✓ | ✓ (2.28: superseded by the FireBee package, tls.ovl in it) | ✓ (2.16: superseded by the FireBee package, tls.ovl in it) | n/a (no TLS) | n/a (no TLS) | ✓ (1.25: superseded by the FireBee package, tls.ovl in it) | n/a (no Direct TLS) | ✓ (1.52: superseded by the FireBee package, tls.ovl in it) |
+| Machines: `tls060.ovl` shipped beside `tls.ovl` in the standard package for the 68060 (CT60, CT63), `tls_ovl.c` loading it on `_CPU` 60 without `_CF_` (8 Dec 2026; EUpdate and EVideo too) | ~ (next release) | ~ (next release) | ~ (next release) | ~ (next release) | n/a (no TLS) | n/a (no TLS) | ~ (next release) | n/a (no Direct TLS) | ~ (next release) |
 | Machines: `oddaccess.py` in `make test`, no odd stack access (27 Oct) | ✓ (2.32: cal.elf and fakeguide.elf, 0 found; CI's `make oddaccess`) | ✓ (e0f1de1d, 1.73) | ✓ (f7b6b3a79, 1.65: pdir_pick fixed) | ✓ (1b0e7402, 1.66) | ✓ (0432c99, 1.31: in make atari) | ✓ (61d07b827, 1.68) | ✓ (EWEBST.PRG: 82bf60544, 0.47; EUpdate n/a, 68030) | ✓ (0.1) | — |
 | Machines: rigs start Hatari through `machines.py` (ST, ST-1, TT, Falcon) | ✓ (043cc6a) | ✓ (da310a6) | ✓ (83734b70) | ✓ (2e58e3e) | ✓ (1450c68) | ✓ (a49765b) | ✓ (gui_test.py) | ✓ | — |
 | 3.2 Shortcuts take Control through `key_ctrl()` | ✓ (2.11) | ✓ (1.46) | ✓ (1.40; key_ctrl on main ec5ec777) | ✓ (1.40) | ✓ (1.10) | ✓ (1.47) | ✓ (0.11) | ✓ (0.1) | — |
