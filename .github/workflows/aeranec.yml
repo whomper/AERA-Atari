@@ -1,19 +1,24 @@
 name: AERANEC
 
-# AERANEC.STX (common/net/enec): the STinG driver for an EtherNEC or a
-# NetUSBee, in place of ENEC.STX. Only formal releases leave the build
-# machine: run this workflow on main with a tag (aeranec-1, aeranec-2, ...
-# never reused) and the notes. Its tests under STinG need real TOS and
-# STinG's own files, so they run on the build machine (make test there),
-# not here.
+# aeranec.zip, the package for anyone with an EtherNEC or a NetUSBee:
+# aeranec.stx (AERANEC, common/net/enec/aeranec.S), necduplx.ttp (NECDUPLX,
+# common/net/enec/necduplx.c), nettest.ttp (NETTEST 8, common/tests/netbench/
+# stnettest.c, with its web mode: no Pi needed) and readme.txt
+# (common/net/enec/package.txt), with the driver's own readme as aeranec.txt.
+# Until 8 Dec 2026 this was netusbee.zip (netusbee-1, -2), and aeranec.zip
+# (aeranec-1 to -7) held the driver alone. Only formal releases leave the build
+# machine: run this workflow on main with a tag (aeranec-8, aeranec-9, ...
+# never reused) and the notes. The rigs need real TOS and the Hatari with the
+# card's model, so they run on the build machine (common/net/enec/test/run.py,
+# necrig.py, common/tests/netbench/webrig.py), not here.
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag, e.g. aeranec-1 (never reuse a number)"
+        description: "Release tag, e.g. aeranec-8 (never reuse a number)"
         required: true
       notes:
-        description: "Release notes (what changed, what to send back)"
+        description: "Release notes (what is in it, what to send back)"
         required: true
 
 permissions:
@@ -30,11 +35,16 @@ jobs:
           sudo apt-get -o Acquire::Retries=3 update && sudo apt-get -o Acquire::Retries=3 install -y gcc-m68k-linux-gnu
       - name: Build
         run: |
-          make -C common/net/enec
+          make -C common/net/enec all necduplx
+          make -C common/tests/netbench build/NETTEST4.TTP
           mkdir -p dist
           cp common/net/enec/build/AERANEC.STX dist/aeranec.stx
-          cp common/net/enec/readme.txt dist/
-          cd dist && zip -9 aeranec.zip aeranec.stx readme.txt
+          cp common/net/enec/build/NECDUPLX.TTP dist/necduplx.ttp
+          cp common/tests/netbench/build/NETTEST4.TTP dist/nettest.ttp
+          cp common/net/enec/package.txt dist/readme.txt
+          cp common/net/enec/readme.txt dist/aeranec.txt
+          grep -q "NETTEST 8" dist/nettest.ttp
+          cd dist && zip -9 aeranec.zip aeranec.stx necduplx.ttp nettest.ttp readme.txt aeranec.txt
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
