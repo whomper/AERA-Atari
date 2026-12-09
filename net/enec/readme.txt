@@ -17,6 +17,15 @@ Ports dialog, the same ARP. What it does faster:
     own on the card, so they are written while a big frame goes out;
   - on a 68030 the data cache is off only while the card is touched.
 
+What AERANEC 1.09 (driver 01.09) changes
+  - 01.09 is 01.07 again: 01.08's frames taken off the card while a send
+    waits made TCP in slower on a real Falcon, with a card of four frames
+    on a half-duplex port, at every Receive Window tried. NETTEST 9 stays.
+  - A card of four frames (8 KB) on a busy home network: Receive Window
+    2920. With 5840 the four frames a server sends fill the card's ring,
+    and a broadcast or a frame sent again that comes with them is lost,
+    each costing TCP about 250 ms.
+
 What AERANEC 1.08 (driver 01.08, NETTEST 9) changes
   - On a TT or Falcon on a half-duplex switch port, a send waits while
     frames come in, and until 01.07 the driver held the card all that
@@ -221,7 +230,9 @@ Which Receive Window
     The card holds 9 frames (any Atari):         5840
     A TT or Falcon, the card holds 4 frames:     5840 for the most speed,
                                                  4380 if NETTEST shows
-                                                 frames missed (see below)
+                                                 frames missed (see below);
+                                                 2920 on a busy network or
+                                                 a half-duplex switch port
     An ST or STE (8 MHz), the card holds 4:      4380, or 2920 if NETTEST
                                                  shows frames missed
     A program that writes to a slow disk while
