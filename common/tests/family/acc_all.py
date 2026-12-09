@@ -143,7 +143,7 @@ def get(app, names):
 # guidelines, 7.4) the one ACC runs on every Atari
 want = {"ECal": ("ECALST.ACC", "ECAL.ACC"), "EContact": ("ECONTST.ACC", "ECONTACT.ACC"),
         "EHypView": ("EHYPVIEW.ACC", "EHYPVIEW.ACC"), "EMailCheck": ("EMAILCHK.ACC", "EMAILCHK.ACC"),
-        "EWeb": ("EWEB.ACC", "EWEB.ACC")}
+        "EWeb": ("EWEB.ACC", "EWEB.ACC"), "EBackup": ("EBACKUP.ACC", "EBACKUP.ACC")}
 # the release an accessory comes in, where it isn't its own app's name
 repo = {"EMailCheck": "EMail"}
 # accessories whose Desk entry shows an alert rather than a window: Esc
