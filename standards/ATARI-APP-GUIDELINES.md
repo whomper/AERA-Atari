@@ -2636,6 +2636,7 @@ program's window.
 | 5.12 Saving through the family's file dialog, with "Use the system file selector" in Settings (25 Nov) | n/a (saves nothing a user names) | — (exception: system selector) | ✓ 2.30 (Save attachment) | n/a (no save) | n/a (no save) | ✓ 2.18 (Save artifact as) | ✓ 1.28 (Save page as, downloads; the family's dialog everywhere) | ✓ 2.46 (Save Optimised) | ✓ 1.58 (Save playlist) |
 | 5.13 Sound: never taken from another, put back, never the volume, a setting (`bell.c`; 27 Nov) | n/a | n/a | ✓ 2.34 (the new-mail bell in EMail and EMail check, BELL=; the soft room at -6 dBFS) | n/a | n/a | n/a | n/a | n/a | ✓ 1.61 (the lock with every path, the matrix put back, its volume control only while it plays; the lock back 2 s after a pause: the next turn, next release) |
 | 4.6 Going back to the program that started you: `--back=`, the place kept, `--resume` (26 Nov) | — | — | ✓ 2.33 (EWeb started for a link, back at the same message; with EWeb 1.27 or newer) | — | — | — | ✓ 1.27 (--back=: back to the program that started it) | — | — |
+| 1.5 Showcase pictures: the richest view, 256 colours on the reference configuration, made by a rig, approved by the owner (10 Dec) | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 
 **Rows added on 9 Nov 2026** for the decisions D1 to D54 ([ui/DECISIONS-2026-11-09.md](ui/DECISIONS-2026-11-09.md)).
 ✗ = the evaluation of 9 Nov shows the app differs from the rule; ? = the app's reply says it already matches, or it
