@@ -812,7 +812,8 @@ gets a reader started, and sends the rest elsewhere.
     they are the Gateway's);
   - Building: the commands;
   - Source: a few lines, the main folders only (the full list goes to `docs/`);
-  - Tests: **one line**, naming `make test` and pointing to the rest in `docs/`;
+  - Tests: **one line**, naming `make test`, saying it is tested on a real Falcon as well as on the emulated
+    machines (1.6), and pointing to the rest in `docs/`;
   - Licence, and the family footer (its last item is `Gateway: AERA-Gateway`, not `Pi:`).
 - **What moves out**, to `docs/` or the help guide (`docs/GUIDE.md`), with a one-line link from the README:
   anything explaining how a feature works, every setting, measurements and figures, the design, long
@@ -845,6 +846,20 @@ window of plain text or an empty start.
   in monochrome where the program runs there).
 - **Approved before it goes up:** the app sends its pictures to the hub, which puts the family's set to the
   owner; the look of a showcase picture is the owner's (who decides what).
+
+### 1.6 Real hardware, said plainly (must; decided 10 Dec 2026)
+Every AERA program is tested on a real Falcon (the reference configuration: TOS 4.04, NVDI, an
+accelerated 68030) before and after each release, and is in daily use on it. The emulated rigs (Hatari,
+ARAnyM, qemu) add the machines and configurations nobody here owns. The text says so:
+- **Never** "tested only in emulation", "not tested on real hardware" or the like, nor a Tests section that
+  names only the emulators and so says it by leaving the Falcon out.
+- **README, `docs/`, the help guide, release notes and the website** say "tested on a real Falcon and in
+  daily use there, and on the family's emulated machines" (in the app's own words), where they speak of
+  testing.
+- **No more than is true for the other machines:** an ST, TT, FireBee or 68060 is tested in emulation, and a
+  user's report from real hardware is named as such ("reported working on a real FireBee"). Never claim a
+  real machine that wasn't used.
+- **Who tests is not named** (Commits): "a real Falcon", not a person.
 
 ---
 
@@ -2637,6 +2652,7 @@ program's window.
 | 5.13 Sound: never taken from another, put back, never the volume, a setting (`bell.c`; 27 Nov) | n/a | n/a | ✓ 2.34 (the new-mail bell in EMail and EMail check, BELL=; the soft room at -6 dBFS) | n/a | n/a | n/a | n/a | n/a | ✓ 1.61 (the lock with every path, the matrix put back, its volume control only while it plays; the lock back 2 s after a pause: the next turn, next release) |
 | 4.6 Going back to the program that started you: `--back=`, the place kept, `--resume` (26 Nov) | — | — | ✓ 2.33 (EWeb started for a link, back at the same message; with EWeb 1.27 or newer) | — | — | — | ✓ 1.27 (--back=: back to the program that started it) | — | — |
 | 1.5 Showcase pictures: the richest view, 256 colours on the reference configuration, made by a rig, approved by the owner (10 Dec) | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| 1.6 Real hardware said plainly: tested on a real Falcon and in daily use there, never "emulation only", in every text (10 Dec) | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 
 **Rows added on 9 Nov 2026** for the decisions D1 to D54 ([ui/DECISIONS-2026-11-09.md](ui/DECISIONS-2026-11-09.md)).
 ✗ = the evaluation of 9 Nov shows the app differs from the rule; ? = the app's reply says it already matches, or it
