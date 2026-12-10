@@ -823,6 +823,29 @@ gets a reader started, and sends the rest elsewhere.
 - A change to the README alone takes the short path (1.2). Apps in maintenance mode shorten theirs with
   the docs-only change (decided 9 Nov 2026, for every session).
 
+### 1.5 The showcase pictures (must; decided 10 Dec 2026)
+The README's screenshot is the first thing a visitor sees of an AERA program, and the website's Software
+page uses the same pictures. They show the software at its best: colour, pictures and a real task, never a
+window of plain text or an empty start.
+- **What it shows:** the program doing what it is for, with its richest view: EPDF a page with a photo and a
+  heading in View > Pages beside the page strip; EWeb a modern site with pictures; EPlay a playlist with
+  its cover; ECal a busy week; EContact a card with its photo; EMail a message with a picture in it.
+  Something a reader would want to own, not a test of the layout.
+- **How:** in 256 colours on the reference configuration (`Falcon-4:256`, TOS 4.04, NVDI), 640 x 480, kept as
+  a palette PNG of the screen's exact colours. The desktop and its colour the same in every app's picture
+  (the hub's), the window filling most of the screen, the pointer out of the way, no rig or test text
+  visible.
+- **Content:** made for the picture or freely redistributable (public-domain or CC0 photos and documents,
+  the family's own pages such as yaary.music), credited in `docs/`, never the owner's own files (Commits).
+  Names, addresses and messages in it are made up.
+- **Made by a rig, not by hand:** `make shots` (or the app's `tools/screenshot.py`) boots the machine and
+  takes it, so a later release can take it again in one command. A change to what the window looks like
+  takes the pictures again in the same release.
+- **Up to three:** the screenshot under the Highlights, and up to two more in `docs/` (a second view, the ST
+  in monochrome where the program runs there).
+- **Approved before it goes up:** the app sends its pictures to the hub, which puts the family's set to the
+  owner; the look of a showcase picture is the owner's (who decides what).
+
 ---
 
 ## 2. Program and desk accessory
