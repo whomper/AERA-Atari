@@ -861,6 +861,24 @@ ARAnyM, qemu) add the machines and configurations nobody here owns. The text say
   real machine that wasn't used.
 - **Who tests is not named** (Commits): "a real Falcon", not a person.
 
+### 1.7 Tested on real-world cases (must; decided 10 Dec 2026)
+A test passes only if it is passed by what users open. Plain made-up text proves little: a PDF of words
+alone says nothing about one with photos, vector drawings, several fonts and columns.
+- **Every app keeps a corpus of real-world cases** and runs its rigs and its speed pairs on it, not only on
+  small made-up inputs: EPDF PDFs with photos, drawings, scans, columns, Hebrew and big books; EWeb
+  recorded modern sites (as `make sites`); EMail HTML mail with pictures and attachments; ECal busy
+  calendars with repeats and invitations; EContact books with photos; EPlay and EVideo real MP3s, streams
+  and videos; EFTP big trees and big files; EHypView real hypertexts with pictures; EUpdate real
+  releases' layouts; EBackup a real disk's folders.
+- **Where it comes from:** freely redistributable files (public domain, CC0, a free licence), fetched by a
+  tool into `build/` and never committed unless their licence allows (EPDF's `tools/fetch-corpus.py` is the
+  model), or made to match real ones (a page with a photo and two columns, not lorem ipsum). Never the
+  owner's own files (Commits): a fault he reports becomes a case that shows the same thing.
+- **The speed rows** are timed on the corpus's typical and heavy cases, named in the report, so a speed
+  figure is what a user meets.
+- **`docs/` lists the corpus:** each case, what it exercises and where it comes from.
+- **Small made-up inputs stay** for unit tests and fault cases; they don't replace the corpus.
+
 ---
 
 ## 2. Program and desk accessory
@@ -2653,6 +2671,7 @@ program's window.
 | 4.6 Going back to the program that started you: `--back=`, the place kept, `--resume` (26 Nov) | — | — | ✓ 2.33 (EWeb started for a link, back at the same message; with EWeb 1.27 or newer) | — | — | — | ✓ 1.27 (--back=: back to the program that started it) | — | — |
 | 1.5 Showcase pictures: the richest view, 256 colours on the reference configuration, made by a rig, approved by the owner (10 Dec) | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | 1.6 Real hardware said plainly: tested on a real Falcon and in daily use there, never "emulation only", in every text (10 Dec) | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| 1.7 Real-world test corpus: rigs and speed pairs on what users open, listed in docs/ (10 Dec) | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 
 **Rows added on 9 Nov 2026** for the decisions D1 to D54 ([ui/DECISIONS-2026-11-09.md](ui/DECISIONS-2026-11-09.md)).
 ✗ = the evaluation of 9 Nov shows the app differs from the rule; ? = the app's reply says it already matches, or it

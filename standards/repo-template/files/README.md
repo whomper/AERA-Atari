@@ -80,7 +80,8 @@ docs/       the user guide (GUIDE.md, the source of ENAME.HYP) and pictures
 
 ## Tests
 
-What `make test` covers. How to run the Hatari rigs, and which emulated machines they use.
+One line: what `make test` covers, that the program is tested on a real Falcon and in daily use there as well as on
+the family's emulated machines (guidelines 1.6), and a link to the rest in `docs/`.
 
 ## Licence
 
