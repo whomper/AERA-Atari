@@ -74,7 +74,7 @@ CFLAGS  += $(TRAILFLAG)
 LDFLAGS := $(MCPU) -nostdlib -static -no-pie -Wl,--emit-relocs -Wl,-T,ovl.ld \
            -Wl,--build-id=none -Wl,-z,noexecstack -Wl,--no-warn-rwx-segments
 
-SRC     := head.c $(C)/src/tls.c $(C)/src/util.c $(DSPSRC) $(C)/atari/libc.c $(C)/src/rsa030.c
+SRC     := head.c $(C)/src/tls.c $(C)/src/tlscrypto.c $(C)/src/util.c $(DSPSRC) $(C)/atari/libc.c $(C)/src/rsa030.c
 OBJS    := $(addprefix $(B)/,$(notdir $(SRC:.c=.o))) $(B)/mont030.o $(B)/i31_montmul_030.o $(B)/mont31_030.o $(GCMOBJ)
 BSSLOBJ := $(patsubst $(BSSL)/src/%.c,$(B)/bssl/%.o,$(BSSLSRC))
 HDRS    := $(wildcard src/*.h $(C)/src/*.h $(C)/atari/*.h $(C)/atari/include/*.h $(C)/dsp/*.h)
