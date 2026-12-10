@@ -30,7 +30,7 @@ B       := build-060
 OUT     := tls060.ovl
 MCPU    := -m68060
 LIBGCC  := $(B)/ll64.o
-DSPSRC  := $(C)/src/ecdsp.c $(C)/ui/dsp.c $(C)/ui/dsp_ec.c $(C)/atari/dsprsa.c $(C)/atari/dspec.c \
+DSPSRC  := $(C)/src/ecdsp.c $(C)/src/dspmodexp.c $(C)/ui/dsp.c $(C)/ui/dsp_ec.c $(C)/atari/dsprsa.c $(C)/atari/dspec.c \
            $(C)/src/polydsp.c $(C)/atari/dsppoly.c
 GCMOBJ  := $(B)/gcm030.o
 else ifeq ($(CPU),5475)
@@ -45,7 +45,7 @@ B       := build
 OUT     := tls.ovl
 MCPU    := -m68030
 LIBGCC  := -lgcc
-DSPSRC  := $(C)/src/ecdsp.c $(C)/ui/dsp.c $(C)/ui/dsp_ec.c $(C)/atari/dsprsa.c $(C)/atari/dspec.c \
+DSPSRC  := $(C)/src/ecdsp.c $(C)/src/dspmodexp.c $(C)/ui/dsp.c $(C)/ui/dsp_ec.c $(C)/atari/dsprsa.c $(C)/atari/dspec.c \
            $(C)/src/polydsp.c $(C)/atari/dsppoly.c
 # AES-GCM's AES rounds in 68030 assembly (src/gcmfast.c's; the ColdFire
 # build takes gcmfast.c's C)

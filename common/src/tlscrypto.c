@@ -22,6 +22,11 @@ uint32_t br_i31_modpow_opt(uint32_t *x, const unsigned char *e, size_t elen, con
 #ifdef TLS_030
 #include "rsa030.h"
 #endif
+#if defined(TLSOVL_BUILD) && defined(TLS_030) && !defined(__mcoldfire__)
+#define HAVE_DSP_MODEXP
+#include "dsprsa.h"
+int falcon_dsp_trusted(void);		/* ui/dsp.c */
+#endif
 
 #ifndef TLSOVL_BUILD
 int tlsc_have(void)
@@ -123,6 +128,14 @@ int tlsc_modexp(unsigned char *out, const unsigned char *x, const unsigned char 
 		modexp_by = "DSP";
 		return 0;
 	}
+#ifdef HAVE_DSP_MODEXP
+	/* a longer exponent (tls_rsa_accel takes 23 bits): rsa.a56's streamed one */
+	memcpy(out, x, mlen);
+	if (elen > 3 && falcon_dsp_trusted() && dsp_modexp(out, mlen, m, mlen, e, elen)) {
+		modexp_by = "DSP";
+		return 0;
+	}
+#endif
 #ifdef TLS_030
 	memcpy(out, x, mlen);
 	if (rsa030_public(out, mlen, m, mlen, e, elen)) {
