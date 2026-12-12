@@ -663,6 +663,23 @@ wait's most per request. The request is zeroed in memory once sent. EUpdate and 
 later. `tests/http`: EUpdate's cases and EPlay's against a scripted network, under
 AddressSanitizer.
 
+## QR codes (12 Dec 2026, for EChat)
+
+EChat's QR sign-in shows its token (`tg://login?token=...`, base64url, about 120 bytes) as a QR code.
+
+| Files | From | What they are |
+|---|---|---|
+| `src/qr.c/.h` | Project Nayuki's QR Code generator library (C, MIT licence) | `qr_encode(data, len, modules, &size)` (0, or -1 past `QR_MAX_LEN`, 213 bytes) and `qr_module(modules, size, x, y)`: byte mode, level M, versions 1 to 10 (21 to 57 modules a side), the smallest that holds the data, the mask chosen by Nayuki's penalty. All in the caller's `QR_BUF` (1258 bytes: the modules, `QR_ROW` bytes a row, and its work space); no malloc, float, 64-bit sum or static data but constant tables, and no multiply or divide: the field's products from log and antilog tables, each mask laid over a byte at a time from a pattern of 12 rows. 4452 bytes of 68000 code |
+| `ui/qrdraw.c/.h` | | `qr_draw(modules, size, x, y, scale)`: the code through gemui.h's `fill`, the ground with the 4-module quiet zone in pen 0, each run of dark modules in a row one fill in pen 1; a module `scale` pixels high, twice that wide where the pixels are twice as tall (`gl_hchar` under 16: ST medium, the Falcon's 640 x 200), so square on every screen. `qr_scale_for(size, room_w, room_h)` gives the largest scale that fits (0 if none), `qr_extent` the size drawn. The caller clips |
+| `third_party/qrcodegen/` | | Nayuki's MIT notice (`LICENSE.txt`) and where qr.c came from (`README.txt`); none of its files is kept |
+
+`tests/qr`: `make test` runs every length from 0 to 213 and sign-in tokens through `qr_encode` (AddressSanitizer
+and UBSan) and checks each code against Nayuki's python version (`qrcodegen`, the whole code), python's
+`qrcode` (the same bytes made with each mask; ours the one Nayuki's penalty picks) and `zbarimg` (read back),
+those there are; lengths past 213 refused. `qr_draw`'s fills against a stand-in `fill`. Where the cross
+compiler and `qemu-m68k` are: `qr.o` and `qrdraw.o` built for the 68000 (sizes, no multiply or divide routine,
+`oddaccess.py`), and the same codes made by the 68000 build under `qemu-m68k -cpu m68000`, byte for byte.
+
 ## Coming next
 
 | Area | Files | Plan |
