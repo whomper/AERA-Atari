@@ -12,7 +12,7 @@ FROM_ATARI / TO_ATARI are the files or FIFOs given to Hatari as
 would be, so the emulated port's buffer doesn't overflow.
 
 --block: the block transport (fakesting.c, at the top): FROM_ATARI and
-TO_ATARI are C:\AUTO\FAKESTNG.TX and FAKESTNG.RX on the Atari's GEMDOS
+TO_ATARI are C:\\AUTO\\FAKESTNG.TX and FAKESTNG.RX on the Atari's GEMDOS
 drive, plain files that only grow. Each frame goes in one write, unpaced
 unless --rate is given (a rig paces its server instead), and FROM_ATARI is
 read as it grows. The Atari reads no faster than it makes room, so a
