@@ -58,6 +58,15 @@ phase (1.2). The hub settles a technical choice on its measurements when it chan
 user sees and no phase or priority, and tells the sessions; if it does change one of those, it is
 the owner's.
 
+### Messages to the owner (decided 12 Dec 2026)
+
+A session writes to the owner only when a milestone is reached (a release out, a phase done, a
+body of work finished) or an analysis has reached its conclusion (what was found, the assessment,
+what the owner should do), or when the owner has a decision to make. No intermediate steps: no
+"started", "running", "landed a patch", "sent X to Y", "nothing for you to do". Work between
+milestones goes to the hub, complete, not to the owner. The hub keeps the same rule: it reports
+to the owner the milestones and conclusions across the family, not each exchange between sessions.
+
 ### The machines
 
 - **The 68000 machines:** an ST or STE with 1 MB or more, TOS or EmuTOS, STinG through a serial line
@@ -2604,6 +2613,7 @@ program's window.
 | 1.2 Only formal releases leave the build machine (no CI artifacts) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (Gateway too) | ✓ | ✓ (0.1 by the Release workflow) | — |
 | 1.2 Releases go out without asking the owner (23 Oct; EUpdate and AERA-Gateway too) | ✓ (d86a7b18) | ✓ (dd24bbab) | ✓ (4597cfd7) | ✓ (35cffa8a) | ✓ (55d79818) | ✓ (c64ed776) | ✓ (061b500d; EUpdate ✓ 6f3e720; AERA-Gateway ✓ 6c72dfc) | ✓ | — |
 | Who decides what: the owner's part (new programs, capabilities, how programs work together, the user experience, phases, priorities, conflicts) in CLAUDE.md (31 Oct; EUpdate ✓ c6c69ddad; AERA-Gateway ✓ 226cb5c) | ✓ (094b9afb) | ✓ (8a9d7888) | ✓ (16e2674b5) | ✓ (c844b2975) | ✓ (738d72c) | ✓ (e192cb83) | ✓ (d7893a129, 0.56) | ✓ (b90c64c) | ✓ (0e26f57) |
+| Messages to the owner: milestones and conclusions only, no intermediate steps, in CLAUDE.md (12 Dec) | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | Speed: plain text, scrolls and selections through common's `text_plain`, `scr_rows`, `scr_xor` where the app draws them (31 Oct) | ✓ 2.35 (text_plain, scr_rows; selections are fills) | ✓ 1.75 (text_plain; its list, 240 px at most, keeps TOS's copy) | ✓ 1.69 (text_plain, scr_rows; scr_xor for the editor's cursor) | ✓ 1.70 (text_plain, scr_rows; selections are fills) | ✓ 1.35 (text_plain, scr_rows; scr_xor for the toolbar's pressed button) | ✓ 1.71 (text_plain, scr_rows; no XOR selections) | ✓ (d40227dd: text_plain, scr_rows; selections drawn in the page, not XOR) | ✓ 0.2 (text_plain, scr_rows, scr_xor) | — |
 | Speed: the stock machines set it; a speed rig on `ST` and `Falcon-4` within the times (26 Oct) | ✗ (exception, decided 31 Oct: a line scrolled on ST:mono 115-155 ms, glide steps kept) | ✓ (2.11: books read 100 ST:mono, 95 Falcon-4:16; the ST's Clr/Home 60-70, arrow 80-90, Backspace 65, accepted 20 Nov) | ✓ (the speed rig on all three; 2.22 level with 2.21) | ✓ (speed.py since 1.76, 5cf85ff; timed at the shipped layout 946c3b4; 2.12 gate) | ✓ (rig within, the rows over in work since 22 Nov) | ✓ (tests/hatari/speed.py; timed at the shipped layout 7b34aac7; 2.11) | ~ (0.56: the ST floor recorded, DESIGN.md 076f9a7c1, decided 31 Oct; Falcon-4: 3 actions still over; EUpdate ✓ 2.16, About within its 150 since 2.11) | ✓ (0.5, the hub's run on TOS 1.04/4.04: ST:mono, ST:med and Falcon-4, plain and under NVDI with Courier 14, all within; About 185 on ST:med, under 2 Nov's 200) | — |
 | Speed: text through `text_n` and `text_fx` (`common/ui/text.c`), clipping off inside the clip (26 Oct) | ✓ (draw.c text_at; 2.34/2.39) | ✓ (2.11: draw.c's bold is text_fx, its v_gtext_n loops text_n; screens pixel for pixel the same) | ✓ (1.62: cb210535) | ✓ (1.61: 25e66d0) | ✓ (266db73, 1.28) | ✓ (1.66: 387e054) | ✓ (d89ee749, 0.43) | ✓ (0.1: textwin.c draw_rows) | — |
