@@ -66,6 +66,9 @@ what the owner should do), or when the owner has a decision to make. No intermed
 "started", "running", "landed a patch", "sent X to Y", "nothing for you to do". Work between
 milestones goes to the hub, complete, not to the owner. The hub keeps the same rule: it reports
 to the owner the milestones and conclusions across the family, not each exchange between sessions.
+A turn woken by a background task, a rig's end or another session's message, that reaches none of
+these, ends with no text at all: no "still running", "nothing needs your decision", "waiting for
+X" line, and never the same status line twice.
 
 ### The machines
 
