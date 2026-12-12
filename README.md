@@ -38,8 +38,9 @@ AERA app repo follows what's here, so the programs feel like one family on the A
 
 The code and documents here are free software under the GNU General Public License, version 2 or (at
 your option) any later version; see [COPYING](COPYING). The fonts in `brand/fonts/` are under the SIL
-Open Font License; BearSSL in `common/third_party/` under the MIT licence; `common/certs/CACERT.PEM`
-under the Mozilla Public License 2.0.
+Open Font License; BearSSL in `common/third_party/` under the MIT licence, and so the parts of
+`common/src/qr.c` ported from Project Nayuki's QR Code generator (`common/third_party/qrcodegen/`);
+`common/certs/CACERT.PEM` under the Mozilla Public License 2.0.
 
 The **AERA name and the AERA logos** (`brand/aera-*.jpg`, `brand/banner.png` and the images in
 `brand/social/`) are **not** covered by the GPL. They identify the work of AERA | Erez Yaary and may not be used for
