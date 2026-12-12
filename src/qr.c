@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-2.0-or-later
+/* SPDX-License-Identifier: GPL-2.0-or-later AND MIT
  * Copyright (C) 2026 AERA | Erez Yaary */
 /*
  * qr.c - QR codes (qr.h): byte mode, error correction level M, versions 1
