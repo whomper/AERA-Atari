@@ -2172,6 +2172,18 @@ opened its 491 KB index 123 times, 4 KB at a time. Decided 18 Oct 2026:
   traps into its support package, an exception where there is none). `tls_ovl.c` loads it by itself on `_CPU`
   60 without `_CF_` where it is beside the program, else `tls.ovl`; the FireBee package doesn't carry it.
   Its tests: `common/tests/tls030` (`make CPU=68060 test`) and `common/tests/coldfire` (`make test060`).
+- **The 68060 inside the standard package, picked at the start** (decided 12 Dec 2026: no third package
+  for the 68060). A 68060 runs the 68030 builds, so a 68060 build is a speed option, not a must: the FireBee's
+  reason for a package of its own (ColdFire code under the same names) doesn't hold, and a third zip has no safe
+  place in the order EUpdate up to 2.14 unpacks them. So:
+  - an app's 68060 code ships in `name-x.y.zip` beside its 68030 code, as a file of its own named with `60`
+    (`tls060.ovl`, `ewebjs60.ovl`), never in a zip of its own and never in the FireBee package;
+  - the program picks it itself at the start or at its first load: on `_CPU` 60 without `_CF_`, where the file is
+    beside the program, else the 68030 file; the user never chooses a program by CPU;
+  - one program file for every Atari of the standard package: no second program for the 68060 (`EWEB60.PRG`
+    becomes an overlay the one `EWEB.PRG` loads);
+  - its tests: the 68060 file under `common/tests/coldfire`'s `make test060` way or the app's own 68060 row, and
+    the 68030 file's run with the 68060 file absent.
 - **Every app has a native FireBee edition, in a package of its own** (decided 22 Nov 2026: every app
   native on the FireBee; then two packages, one for the FireBee and one for the ST, TT and Falcon, EUpdate
   fetching the one for the machine it runs on, and the same file names in both; it replaces 15 Nov's
@@ -2601,7 +2613,8 @@ program's window.
 | Machines: `-ffunction-sections -fdata-sections`, `--gc-sections` for every program and accessory (1 Nov) | ✓ (2.39: ECAL.ACC 16.3 KB, ECAL.PRG 9.7 KB less) | ✓ (1.76) | ✓ (6075a05e) | ✓ (1.74: 12.3 KB less) | ✓ (since before 1.16) | ✓ (4ca7128e, 2.11: 10 KB less) | ✓ (cb7143ab: every program and tool; EWEBJS.OVL an overlay, reached by its imports) | ✓ (since 0.1) | ✓ (since 0.1) |
 | Machines: a 68020+ program says so on an ST (`cpucheck.c`, 27 Oct), and on a FireBee names its FireBee edition (`cpu_cf_alert`, 15 Nov) | ✓ (2.57: two packages, each alert names the other, 7.4) | n/a (68000) | ✓ (2.28: two packages, each alert names the other, 7.4) | ✓ (2.16: two packages, each alert names the other, 7.4) | ✓ (2.10: two packages, each alert names the other, 7.4) | ✓ (2.14: two packages, each alert names the other, 7.4) | ✓ (1.25: two packages, each alert names the other, 7.4) | n/a (a 68000 program) | ✓ (1.52: two packages, each alert names the other, 7.4) |
 | Machines: `tlsfb.ovl` shipped beside `tls.ovl` for the FireBee, `tls_ovl.c` loading it by `_CF_` (15 Nov; EUpdate missed it in maintenance, 2.09 under way as decided, 17 Nov) | ✓ (2.57: superseded by the FireBee package, tls.ovl in it) | ✓ | ✓ (2.28: superseded by the FireBee package, tls.ovl in it) | ✓ (2.16: superseded by the FireBee package, tls.ovl in it) | n/a (no TLS) | n/a (no TLS) | ✓ (1.25: superseded by the FireBee package, tls.ovl in it) | n/a (no Direct TLS) | ✓ (1.52: superseded by the FireBee package, tls.ovl in it) |
-| Machines: `tls060.ovl` shipped beside `tls.ovl` in the standard package for the 68060 (CT60, CT63), `tls_ovl.c` loading it on `_CPU` 60 without `_CF_` (8 Dec 2026; EUpdate and EVideo too) | ~ (on main 4b66d829a, next release) | ~ (on main d857c14e5, next release) | ~ (on main c33bdb5, next release) | ~ (2.23) | n/a (no TLS) | n/a (no TLS) | ~ (next release) | n/a (no Direct TLS) | ~ (next-174 1f247ea2: 1.74) |
+| Machines: `tls060.ovl` shipped beside `tls.ovl` in the standard package for the 68060 (CT60, CT63), `tls_ovl.c` loading it on `_CPU` 60 without `_CF_` (8 Dec 2026; EUpdate and EVideo too) | ~ (on main 4b66d829a, next release) | ~ (on main d857c14e5, next release) | ~ (on main c33bdb5, next release) | ✓ (2.23) | n/a (no TLS) | n/a (no TLS) | ~ (next release) | n/a (no Direct TLS) | ✓ (1.74) |
+| Machines: 68060 code inside the standard package, a `60` file beside the 68030 one, picked by the program on `_CPU` 60 without `_CF_`; one program file, no third package (12 Dec 2026) | n/a (no 68060 build) | n/a (no 68060 build) | n/a (no 68060 build) | n/a (no 68060 build) | n/a (no 68060 build) | n/a (no 68060 build) | ✗ (EWEB60.PRG a second program: to become an overlay EWEB.PRG loads; planned) | n/a (no 68060 build) | n/a (no 68060 build) |
 | Machines: `oddaccess.py` in `make test`, no odd stack access (27 Oct) | ✓ (2.32: cal.elf and fakeguide.elf, 0 found; CI's `make oddaccess`) | ✓ (e0f1de1d, 1.73) | ✓ (f7b6b3a79, 1.65: pdir_pick fixed) | ✓ (1b0e7402, 1.66) | ✓ (0432c99, 1.31: in make atari) | ✓ (61d07b827, 1.68) | ✓ (EWEBST.PRG: 82bf60544, 0.47; EUpdate n/a, 68030) | ✓ (0.1) | — |
 | Machines: rigs start Hatari through `machines.py` (ST, ST-1, TT, Falcon) | ✓ (043cc6a) | ✓ (da310a6) | ✓ (83734b70) | ✓ (2e58e3e) | ✓ (1450c68) | ✓ (a49765b) | ✓ (gui_test.py) | ✓ | — |
 | 3.2 Shortcuts take Control through `key_ctrl()` | ✓ (2.11) | ✓ (1.46) | ✓ (1.40; key_ctrl on main ec5ec777) | ✓ (1.40) | ✓ (1.10) | ✓ (1.47) | ✓ (0.11) | ✓ (0.1) | — |
