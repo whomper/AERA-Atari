@@ -636,7 +636,8 @@ touched.
   the app's session releases it on its own:
   - the repo's own checks pass;
   - the candidate has passed the regression gate (the next bullet): every configuration, no row
-    slower, then the hub's family check.
+    slower, then the hub's family check;
+  - its help file is up to date (the gate's step 1).
 
   It doesn't wait for a yes.
 - **Fewer releases, each carrying more** (decided 26 Nov 2026; this replaces "as soon as the work is done
@@ -671,7 +672,15 @@ touched.
   performance).
   It replaces 7 Nov's "the hub's checks follow the release". Every candidate that changes code, in every app
   (maintenance or not), goes through, in this order:
-  1. the repo's own checks (`make`, `make test`, `make itest` and the rest its CLAUDE.md names);
+  1. the repo's own checks (`make`, `make test`, `make itest` and the rest its CLAUDE.md names), and **the help
+     file up to date with the candidate** (decided 12 Dec 2026: an app is released only once its help file is
+     updated). The session checks the guide (`docs/GUIDE.md` or the repo's source of the help file) and the
+     help front page against the program as the candidate has it: every menu item and key, every Settings
+     row, every alert and status line the user can meet, the INF keys, the release's files and the machines
+     it runs on. Whatever the candidate added or changed is in the guide, in the screen's own words, and
+     nothing the program no longer does is left in it. `make help` builds it and it says the candidate's
+     version. The candidate's message to the hub says the guide was checked, with the commit that brought it
+     up to date (or "checked, nothing to change"); the hub gives no go without it;
   2. **its rigs on the core six of `standards/TEST-MATRIX.md`'s gate (decided 30 Nov 2026), and the other
      configurations only where the change touches them**, on real TOS images and NVDI (every session has them since 15 Nov: EmuTOS is for development and CI
      only, never the gate's evidence), each one named in the report with `describe()`; a configuration the
@@ -2651,6 +2660,7 @@ program's window.
 | 1.2 The hub's checks follow the release; a fault is fixed forward by a new release, never rolled back (decided 7 Nov) | ✓ (2.55) | maintenance | ✓ (8dfe31a8) | ✓ (2.16) | maintenance | ✓ (2.12-2.14) | ✓ | next release | ✓ |
 | 1.2 Fewer releases, each carrying more; only a data-loss, security or crash fault alone (decided 26 Nov) | ✓ (8cf2ae380) | ✓ (5ed3459d3) | ✓ (main, after 2.30) | ✓ (45508a8) | ✓ (352d00a) | ✓ (b0e0d11b7) | ~ (11cac5470 on its branch; EUpdate ✓ 9c00aaf2; AERA-Gateway ✓ 576f115) | ✓ (cb354f0) | ~ (113ff70a9 on midi; main with the next candidate) |
 | 1.2 A feature ships whole, never split across releases (decided 6 Dec) | ✓ (9121498a4) | ✓ (4cabd76bf) | ✓ (e90ed6d83) | ✓ (331068d8c) | ✓ (54dfd192f) | ✓ (739660a) | ✓ (3f92d6b2e) | ✓ (02c94275b) | ✓ (a556e24d on after-167) |
+| 1.2 Released only with the help file up to date; the candidate's message says so (decided 12 Dec) | ✓ (a1f897e) | ✓ (fbccc6558) | ~ (d37814e0a on wip/picture-viewer, with 2.44) | ✓ (d3aed2595) | ✓ (c109d5e01) | ✓ (2ab9c34a8) | ✗ (being fixed; EUpdate ✓ 53bb2f29) | ✓ (2e9a916d2) | ✓ (b55465f5e on next-176) |
 | 1.2 Nothing known left in a queue behind a release; the candidate lists what it left out (26 Nov) | ✓ (40c363898) | ✓ (c0eeb3583) | ✓ (d9b27e54) | ✓ (2675285) | ✓ (d15fda2) | ✓ (55df8fc07) | ? (EUpdate ✓ 2aca8920; AERA-Gateway ✓ 63ec6ed) | ? | ✓ (9e71101) |
 | 2.1 Desk entry `"  E-..."` in plain words: E-Calendar, E-Contacts, E-Mail check, E-Hyper View, E-Web (29 Nov) | ✓ (2.62) | ✓ (2.19) | ✓ (EMAILCHK.ACC, 2.34) | n/a (PRG only) | ✓ (2.13) | n/a (PRG only) | ✓ (EWEB.ACC, 1.31) | n/a (PRG only) | n/a (PRG only) |
 | 2.1 No accessory on a 1 MB machine: `acc_small_machine()`, no heap, `acc_small_alert` from the Desk entry; ST rigs on ST-2 (26 Nov) | ✓ (2.61, a58b1a3c3) | ✓ (2.18, a10dbdf35) | ✓ (EMAILCHK.ACC, 2.31, 98cd01d4) | n/a (PRG only) | ✗ | n/a (PRG only) | n/a (PRG only) | n/a (PRG only) | n/a (PRG only) |

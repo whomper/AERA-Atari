@@ -65,6 +65,9 @@ touched.
   - never reuse a number;
   - a bad release is rolled back with a new one.
   - releases go out without asking the owner, once the checks pass (23 Oct 2026).
+  - a release goes out only with its docs and help up to date with the program (decided 12 Dec 2026):
+    every key, screen, message and file the release has is described in its own words, and nothing it
+    no longer does is left in.
   - fewer releases, each carrying more (decided 26 Nov 2026, the app guidelines 1.2): changes gather on
     `main` and go out together when a body of work is complete, not one release per fix or feature; a
     data-loss, security or crash fault alone goes out at once.
