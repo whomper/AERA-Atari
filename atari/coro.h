@@ -13,7 +13,16 @@
  *
  * Nothing in the job may make an event call (evnt_multi and the like) or
  * start another job: it runs between the event loop's turns. One job at
- * a time.
+ * a time. As in EPDF's doc.c:
+ *  - nothing on the job's stack calls the AES (EPDF keeps the VDI off it
+ *    too);
+ *  - what the job shares with the main loop it reads before its first
+ *    yield, or the main loop doesn't free it while the job waits;
+ *  - no Super(0) in the job: the supervisor stack would go on the job's
+ *    small stack (Supexec is fine);
+ *  - size the stack from its worst case and log coro_used at the job's
+ *    end in the rigs: EPDF's picture stack went from 12 KB to 64 KB when a
+ *    heavier decoder ran on it.
  *
  *	static char *stack;
  *	if ((stack = malloc(16384)) && coro_start(job, &work, stack, 16384))
@@ -28,7 +37,8 @@
  * To end a job early, tell it to (a flag its pic_poll answers 0 to) and
  * resume it until coro_resume() says 0: it gives back what it holds on
  * its way out, as a C function does. A job's stack is never freed while
- * the job is under way.
+ * the job is under way: there is no throwing a waiting job away, whose
+ * heap blocks would leak.
  *
  * The host's tests (tests/coro) build the same three calls on ucontext
  * (coro_host.c), and the real coro.S under qemu-m68k as a 68000, a 68030
@@ -62,8 +72,9 @@ void coro_yield(void);
    its bottom (a job's stack sized from its worst case, as EPDF does) */
 static inline long coro_used(const void *mem, long size)
 {
+	/* from the bottom coro_start filled: mem rounded up to a long */
 	const unsigned char *m = (const unsigned char *)mem;
-	long k = 0;
+	long k = (long)(((unsigned long)m + 3UL) & ~3UL) - (long)(unsigned long)m;
 
 	while (k < size && m[k] == 0xA5)
 		k++;
