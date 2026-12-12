@@ -698,12 +698,14 @@ loop's turns are its own, never nested inside the job's (keys, clicks and redraw
 | Files | From | What they are |
 |---|---|---|
 | `atari/coro.S`, `atari/coro.h` | EPDF (`src/gem/coro.S`, `coro.h`) | `coro_start(fn, arg, stack, size)` (1, or 0 while a job is under way or under `CORO_MIN`, 512 bytes; the stack filled with 0xA5 a long at a time), `coro_resume()` (1 the job yielded, 0 it has ended or there was none: its stack may then be freed), `coro_yield()` (from the job; nothing outside one), `coro_used(stack, size)`. One job at a time; it makes no event call. A job is ended early by a flag its `pic_poll` answers 0 to, then resumed until `coro_resume()` says 0, so it gives back what it holds. Beneath them EPDF's `coro_switch` unchanged (d2-d7 and a2-a6; fp2-fp7 too on the FireBee's edition), for a program with several jobs |
+| `atari/pic_ovl.c` `pic_ovl_dither` | EChat (12 Dec 2026) | PIC.OVL's `dither` of a whole picture once `pic_ovl_step` said 1: 1 the DSP did it, 0 the program does it. `pic_poll` every 4 rows, its answer not taken (the DSP's job ends cleanly); a yielding `pic_poll` gives the event loop its turns there. Its error carried down every row, where `dither_cells` in bands starts each band afresh |
 
 `tests/coro`: `make test` on the build machine with `coro_host.c`, the same calls on ucontext (a program's
 host tests may link it too): turns between the job and the main stack, a yield 31 calls down, refusals, a
 job ended early and drained, a stack reused, `coro_used`. `make test68k`: the same with the real `coro.S`
 under `qemu-m68k` as a 68000, a 68030 and a ColdFire V4e (built without a C library), with `regs.S`
-checking that each switch keeps d2-d7, a2-a6 (and fp2-fp7 on the ColdFire).
+checking that each switch keeps d2-d7, a2-a6 (and fp2-fp7 on the ColdFire). `tests/picsteps`:
+`pic_ovl_dither` against the 68000's `pic_dither` in Hatari, the same pens with its poll answering 1 and 0.
 
 ## Coming next
 
