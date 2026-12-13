@@ -344,7 +344,10 @@ def main():
         # one in the DSP's check), another picture after each: still on the
         # DSP, its pixels as before (EChat's photos, 13 Dec 2026)
         for a, b in (((os.path.join(GEN, "s420.jpg"), "0", "0"), (os.path.join(IMG, "testorig.jpg"), "0", "0")),
-                     ((os.path.join(GEN, "big.jpg"), "530", "348"), (os.path.join(GEN, "s420.jpg"), "113", "74"))):
+                     ((os.path.join(GEN, "big.jpg"), "530", "348"), (os.path.join(GEN, "s420.jpg"), "113", "74")),
+                     # progressive: libjpeg's scans, then the coefficients
+                     # to the DSP with a turn every MCU (libjpeg's builds)
+                     ((os.path.join(GEN, "bigprog.jpg"), "530", "348"), (os.path.join(GEN, "s420.jpg"), "113", "74"))):
             r = subprocess.run(shlex.split(cmd) + ["-T"] + list(a) + list(b), capture_output=True, text=True)
             checks += 1
             print(r.stdout.strip()[-3000:], r.stderr.strip()[-2000:])
