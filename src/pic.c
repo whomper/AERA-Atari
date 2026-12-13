@@ -1539,8 +1539,12 @@ static int decode_dsp(DSPJ *dj, PIC *p, SCALER *sc, int *why)
 			/* a turn every 8 MCUs inside a wide row too (a 500-wide cover at
 			   2/8 left 75 ms between turns on a stock Falcon: EPlay, 3 Nov
 			   2026); the DSP waits for the next scan words meanwhile, as it
-			   does between rows */
-			if (pic_poll != NULL && (mx & 7) == 7 && mx + 1 < mcols && !pic_dsp_failed && !pic_poll()) {
+			   does between rows. From a progressive JPEG's coefficients a
+			   turn every MCU: each is up to 6 blocks of 65 words from the
+			   68030, and 8 of them were the longest stretch of its decode
+			   (30 ms on Hatari's Falcon, about 115 ms reported of a stock
+			   Falcon for a 572 by 429 photo; tests/pic/hatari, 13 Dec 2026) */
+			if (pic_poll != NULL && (coefs || (mx & 7) == 7) && mx + 1 < mcols && !pic_dsp_failed && !pic_poll()) {
 				*why = PIC_STOPPED;
 				goto out;
 			}
