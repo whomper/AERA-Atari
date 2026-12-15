@@ -2192,6 +2192,9 @@ opened its 491 KB index 123 times, 4 KB at a time. Decided 18 Oct 2026:
   sources built for the 68060: `make CPU=68060`, with none of the 68030 build's 64-bit `mulu.l`, which a 68060
   traps into its support package, an exception where there is none). `tls_ovl.c` loads it by itself on `_CPU`
   60 without `_CF_` where it is beside the program, else `tls.ovl`; the FireBee package doesn't carry it.
+  Not on a 68080 (a Vampire V4SA), told by common's `cpu_is_080()` whatever `_CPU` says (its own TOS 80,
+  EmuTOS 40, FreeMiNT 60 or 80): it does the 64-bit `mulu.l` in hardware, so the 68030 build is its
+  faster one (decided 15 Dec 2026).
   Its tests: `common/tests/tls030` (`make CPU=68060 test`) and `common/tests/coldfire` (`make test060`).
 - **The 68060 inside the standard package, picked at the start** (decided 12 Dec 2026: no third package
   for the 68060). A 68060 runs the 68030 builds, so a 68060 build is a speed option, not a must: the FireBee's
@@ -2199,8 +2202,9 @@ opened its 491 KB index 123 times, 4 KB at a time. Decided 18 Oct 2026:
   place in the order EUpdate up to 2.14 unpacks them. So:
   - an app's 68060 code ships in `name-x.y.zip` beside its 68030 code, as a file of its own named with `60`
     (`tls060.ovl`, `ewebjs60.ovl`), never in a zip of its own and never in the FireBee package;
-  - the program picks it itself at the start or at its first load: on `_CPU` 60 without `_CF_`, where the file is
-    beside the program, else the 68030 file; the user never chooses a program by CPU;
+  - the program picks it itself at the start or at its first load: on `_CPU` 60 without `_CF_`, and not a
+    68080 (common's `cpu_is_080()`, 15 Dec 2026), where the file is beside the program, else the 68030 file;
+    the user never chooses a program by CPU;
   - one program file for every Atari of the standard package: no second program for the 68060 (`EWEB60.PRG`
     becomes an overlay the one `EWEB.PRG` loads);
   - its tests: the 68060 file under `common/tests/coldfire`'s `make test060` way or the app's own 68060 row, and
