@@ -70,9 +70,10 @@ class T(unittest.TestCase):
         self.assertEqual(r.ask(u, b"SOURCE 100 200 512"), b"SOURCING")
         out = r.wait("udp_out")
         self.assertEqual(len(out), 1)
-        ip, kind, sent, size, ms, kbs = out[0]
-        self.assertEqual((ip, size, kbs), ("127.0.0.1", 512, 100))
+        ip, kind, nbytes, sent, ms = out[0]
+        self.assertEqual((ip, nbytes), ("127.0.0.1", sent * 512))
         self.assertGreater(sent, 0)
+        self.assertEqual(len(r.wait("hello")), 1)
 
     def test_source_capped(self):
         b = netbench.Bench(lambda d, a: None, log=lambda m: None)
