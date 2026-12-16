@@ -29,8 +29,9 @@ other's figures; a UDP SOURCE goes only to an address that said HELLO in
 the last five minutes, at most 4096 KB/s for 30 s, one at a time for each
 address, in a thread of its own; and on_result(ip, kind, ...) hands each
 test's figures to the program that runs it (Server's hook), as
+    ("hello",)                              a HELLO: a run starts or goes on
     ("udp_in", bytes, datagrams, ms)        the Atari's UDP SINK
-    ("udp_out", datagrams, size, ms, kbs)   a UDP SOURCE sent
+    ("udp_out", bytes, datagrams, ms)       a UDP SOURCE sent (what arrived: REPORT's src_got)
     ("echo", datagrams)                     an ECHO's datagrams sent back
     ("tcp_in", bytes, ms)                   a TCP SINK
     ("tcp_out", bytes, ms, retrans, stall_ms, rto_ms, cwnd)   a TCP SOURCE
@@ -126,6 +127,7 @@ class Bench:
         if cmd[0] == "HELLO":
             self.hello_at = time.monotonic()
             self.send(b"HELLO netbench %d" % VERSION, addr)
+            self.on_result(self.ip, "hello")
             self.log("HELLO from %s" % addr[0])
         elif cmd[0] == "SINK":
             if self.sink is None or self.sink[1]:
@@ -264,7 +266,7 @@ class Bench:
             self.send(b"SOURCEEND %d %d" % (sent, took), addr)
         self.source_end = time.monotonic()
         self.log("sent %d datagrams of %d bytes at %d KB/s asked" % (sent, size, kbs))
-        self.on_result(self.ip, "udp_out", sent, size, took, kbs)
+        self.on_result(self.ip, "udp_out", sent * size, sent, took)
 
 
 class Server:
