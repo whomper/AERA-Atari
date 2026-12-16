@@ -42,7 +42,7 @@ jobs:
           cp common/tests/netbench/build/NETTEST4.TTP dist/nettest.ttp
           cp common/net/enec/package.txt dist/readme.txt
           cp common/net/enec/readme.txt dist/aeranec.txt
-          grep -q "NETTEST 9" dist/nettest.ttp
+          grep -q "NETTEST 10" dist/nettest.ttp
           cd dist && zip -9 aeranec.zip aeranec.stx necduplx.ttp nettest.ttp readme.txt aeranec.txt
       - name: Publish the release
         env:
