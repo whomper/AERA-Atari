@@ -167,7 +167,8 @@ static void job(void *unused)
 		}
 		/* a read on a line that dropped under it: the session opened again and the read made once more,
 		   before anyone is told */
-		if (q_rc != 1 && !again && !conn_stop && (q == K_LIST || q == K_FIND) && rp && !ftp_alive(rp->f)) {
+		if (q_rc != 1 && !again && !conn_stop && (q == K_LIST || q == K_FIND || (q >= LIBPLACE_APP && (q & LIBPLACE_READ))) && rp &&
+		    !ftp_alive(rp->f)) {
 			again = 1;
 			note("library", "again", "dropped");
 			if (connect_now() == 1) {
@@ -411,4 +412,42 @@ void libplace_close(void)
 		repo_close(rp);
 	rp = 0;
 	state = 0;
+}
+
+const char *libplace_err(void)
+{
+	return q_err;
+}
+
+void libplace_stop(void)
+{
+	if (q && !q_done)
+		conn_stop = 1;
+}
+
+int libplace_state(void)
+{
+	return state;
+}
+
+int libplace_kind(void)
+{
+	return q && !q_done ? q : 0;
+}
+
+void libplace_stale(void)
+{
+	if (state == 2)
+		state = 0;
+}
+
+void libplace_lost(void)
+{
+	if (rp && !ftp_alive(rp->f)) {
+		repo_close(rp);
+		rp = 0;
+		state = conn_stop ? 0 : 3;
+		failed_at = tos_ms();
+	}
+	conn_stop = 0;
 }
