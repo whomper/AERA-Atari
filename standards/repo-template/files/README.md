@@ -83,7 +83,7 @@ docs/       the user guide (GUIDE.md, the source of ENAME.HYP) and pictures
 One line: what `make test` covers, that the program is tested on a real Falcon and in daily use there as well as on
 the family's emulated machines (guidelines 1.6), and a link to the rest in `docs/`.
 
-## Licence
+## License
 
 EName is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free

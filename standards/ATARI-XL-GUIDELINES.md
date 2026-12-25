@@ -351,10 +351,10 @@ the directory and the VTOC at 19,200 baud, so:
   - Source;
   - Tests;
   - EDOS's "The story behind it";
-  - Licence;
+  - License;
   - the family footer.
 - **CLAUDE.md:** the shared part from the template's 8-bit version, then the program's own notes.
-- **The name rule, the never-commit rule and British English** hold as on the ST.
+- **The name rule, the never-commit rule and US English** (decided 25 Dec 2026) hold as on the ST.
 
 ---
 

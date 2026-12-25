@@ -37,8 +37,8 @@ This repo is the reference for the AERA Atari family. It holds:
   banners (`common/help/NAME.IMG`). Don't hand-edit the PNGs or the IMGs.
 - **Never put personal details in images or docs.** That means real home-network addresses, logins, and
   photo EXIF/GPS. Strip metadata from any photo before committing it.
-- **The AERA name and logos are not GPL** (see README, Licence). Don't relabel them.
-- British English, as in the app READMEs.
+- **The AERA name and logos are not GPL** (see README, License). Don't relabel them.
+- US English (decided 25 Dec 2026; the guidelines' 1.8), in every text: apps, READMEs, docs, help files, release notes.
 - **The name** reads "AERA | Erez Yaary" wherever it is given: copyright lines, About boxes
   (`common/ui/aboutbox.c`), help files' `@author`, docs, and as the author of every commit
   (`git commit --author="AERA | Erez Yaary <yaary@me.com>"`); see `standards/GITHUB-IDENTITY.md`.

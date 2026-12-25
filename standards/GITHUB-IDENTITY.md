@@ -99,8 +99,9 @@ should update its remote:
 
 ## Wording
 
-- **British English**, as most READMEs already use: licence, colour, organise. EHypView's "License"
-  heading changes to "Licence".
+- **US English** (decided 25 Dec 2026; the guidelines' 1.8): license, color, organize. Every README's
+  last section is "License"; the old British forms ("Licence", "colour", "organise") are changed when a file is
+  next touched, and by each app's sweep for its next release.
 - **Talk to the user**: "Copy ECAL.ACC to the root of your boot drive". Not "The user should copy…".
 - **Name things the way the program shows them:** menu items in **bold**, keys as ^N / ⇧^F / Help,
   files in `CODE`.

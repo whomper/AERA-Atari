@@ -835,7 +835,7 @@ gets a reader started, and sends the rest elsewhere.
   - Source: a few lines, the main folders only (the full list goes to `docs/`);
   - Tests: **one line**, naming `make test`, saying it is tested on a real Falcon as well as on the emulated
     machines (1.6), and pointing to the rest in `docs/`;
-  - Licence, and the family footer (its last item is `Gateway: AERA-Gateway`, not `Pi:`).
+  - License, and the family footer (its last item is `Gateway: AERA-Gateway`, not `Pi:`).
 - **What moves out**, to `docs/` or the help guide (`docs/GUIDE.md`), with a one-line link from the README:
   anything explaining how a feature works, every setting, measurements and figures, the design, long
   how-to and troubleshooting text, history of fixes. The README links to it, never repeats it.
@@ -2523,6 +2523,32 @@ for every app (the ones in maintenance too: section 8).
   Rigs copy `binary/TLS.OVL` beside `CACERT.PEM` (an accessory's folder, not the root); the Direct connection rigs run on a TT or Falcon
   and the gateway rigs on the 1 MB ST, with the same program.
 
+### 1.8 US English (must; decided 25 Dec 2026)
+Every text an AERA program or repository shows a person is in US English: the program's menus, dialogs,
+alerts, tips and status lines, the help file (`docs/GUIDE.md`, `front.json`), the README and `docs/`, release
+notes, the web pages and the Gateway's texts. It replaces British English, which the READMEs and
+`standards/GITHUB-IDENTITY.md` had used until then.
+- **Spelling:** color, gray, center, license (and the README's last section "License"), organize, optimize
+  ("Optimized" badge), catalog, program, behavior, favorite, analyze, cancelled → canceled, recognize,
+  neighbor, defense; "-ize", "-or", "-er" (not "-ise", "-our", "-re") and US punctuation habits. Names of
+  people, products and files stay as they are.
+- **What changes, what does not:** text a person reads, the settings' names shown to the user and the notes
+  that go with them in the INF files, the help file, the docs and the release notes change. Internal
+  identifiers (function and variable names) and code comments change only when the file is next touched.
+  Character sets, keyboard layouts and the Atari's own words (TOS, GEM names) are untouched.
+- **Stored settings and wire words:** an INF key spelled the British way (a COLOUR... key) is read once
+  under its old name and written under the new one, as D43 did (the new key wins); the old name is never
+  written again. A word on a wire protocol (a request parameter, a Gateway option such as `colouronly`)
+  is changed only with its other side: the Gateway accepts both spellings first, the app sends the new one
+  after that Gateway release is out, and an older Gateway keeps working with the old one. Nothing the
+  Atari sees changes by accident ("Nothing the Atari sees changes by accident", 7.3).
+- **Tests follow the text:** a rig that looks for a word looks for the US spelling; a fixture or a
+  recorded answer is changed with it. A candidate's message says the sweep was made (a search for the
+  British forms over the app's own files: colour, grey, centre, licence, organis, optimis, catalogue,
+  behaviour, favour, analys, -ise, cancell, neighbour).
+- **Release:** the sweep rides the app's next release, with its other changes (fewer releases, 1.2); no
+  release of its own, except where a changed word would be a regression (a rig, a help link).
+
 ---
 
 ## 8. Where each app stands (October 2026; checked with every app 22 Nov 2026)
@@ -2652,6 +2678,7 @@ program's window.
 | Speed: the stock machines set it; a speed rig on `ST` and `Falcon-4` within the times (26 Oct) | ✗ (exception, decided 31 Oct: a line scrolled on ST:mono 115-155 ms, glide steps kept) | ✓ (2.11: books read 100 ST:mono, 95 Falcon-4:16; the ST's Clr/Home 60-70, arrow 80-90, Backspace 65, accepted 20 Nov) | ✓ (the speed rig on all three; 2.22 level with 2.21) | ✓ (speed.py since 1.76, 5cf85ff; timed at the shipped layout 946c3b4; 2.12 gate) | ✓ (rig within, the rows over in work since 22 Nov) | ✓ (tests/hatari/speed.py; timed at the shipped layout 7b34aac7; 2.11; the standing rows over the rig's times accepted 24 Dec 2026, 2.29's figures in ClaudeST's CLAUDE.md: a long chat's slice, a line up or down, About opened, a streamed piece on TT:ttmed) | ~ (0.56: the ST floor recorded, DESIGN.md 076f9a7c1, decided 31 Oct; Falcon-4: 3 actions still over; EUpdate ✓ 2.16, About within its 150 since 2.11) | ✓ (0.5, the hub's run on TOS 1.04/4.04: ST:mono, ST:med and Falcon-4, plain and under NVDI with Courier 14, all within; About 185 on ST:med, under 2 Nov's 200) | — |
 | Speed: text through `text_n` and `text_fx` (`common/ui/text.c`), clipping off inside the clip (26 Oct) | ✓ (draw.c text_at; 2.34/2.39) | ✓ (2.11: draw.c's bold is text_fx, its v_gtext_n loops text_n; screens pixel for pixel the same) | ✓ (1.62: cb210535) | ✓ (1.61: 25e66d0) | ✓ (266db73, 1.28) | ✓ (1.66: 387e054) | ✓ (d89ee749, 0.43) | ✓ (0.1: textwin.c draw_rows) | — |
 | Speed: the clip set to the area moved before a scroll's `vro_cpyfm` (26 Oct, EFTP) | ✓ (win.c clip_on before scr_rows) | ✓ (1.70: no change needed) | ✓ (1.62: scroll_copy, as it was) | ✓ (1.62: 71432ab9d) | ✓ (scroll_area's text_clip before scr_rows, 1.28) | ✓ (1.66: text_noclip before each copy) | ✓ (0.43: clip_on before both scrolls; EUpdate ✓ 1.15: 39ffae04a) | ✓ (0.1: textwin.c moved()) | — |
+| 1.8 US English in every text a person reads: UI, help, README, docs, release notes, INF notes (decided 25 Dec 2026) | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ (EUpdate, EVideo, EBackup, EChat, the Gateway, EDOS, EFTP_XL and yaary.music the same) |
 | 1.2 No app tests with another AERA program or accessory (decided 8 Nov): stand-ins in the app's repo, the real ones in the hub's family checks | ✓ (ECal ab0711a0: fakecontact.acc stand-in; hypview_test dropped; no fetch) | ✓ (EContact 78027a582: alertacc.acc stand-in; docs_shots no longer fetches EMail or ECal; the two screenshots stay) | ✓ (EMail e85fd2c, acb5b87: fakeweb/fakehelp/fakecontact/fakecal stand-ins; no getrelease; rig.py fix for Xvfb) | ✓ (EFTP 2954ee7: none loaded or fetched; THING.ACC stand-in; rig.py drops AERA_WITH_ACCS) | ✓ (EHypView c74277de: tests/fixtures/front test guide replaces the family's help in the colour, speed and acc-files tests; nothing fetched; ASKHELP.PRG stand-in) | ✓ (ClaudeST bdc76da: font_gdos.py --release is now --prg FILE; nothing fetched) | ✓ (EWeb 7a43e307f: the gateway group runs EWeb alone; Gateway checks kept) | ✓ (EPDF ec7cbc52e, aa8b18e31: fakegate.py stand-in and the real pdfgate.py) | ✓ (EPlay: none loaded or fetched; no commit) |
 | Machines: 68000 builds with `-fdisable-tree-bswap` (not `-fno-expensive-optimizations`) | ✓ (2.10) | ✓ (1.44) | ✓ (1.39) | ✓ (1.39) | ✓ (1.9, one 68000 build) | ✓ (1.46) | n/a (68030 only) | ✓ (0.1) | — |
 | Machines: `-ffunction-sections -fdata-sections`, `--gc-sections` for every program and accessory (1 Nov) | ✓ (2.39: ECAL.ACC 16.3 KB, ECAL.PRG 9.7 KB less) | ✓ (1.76) | ✓ (6075a05e) | ✓ (1.74: 12.3 KB less) | ✓ (since before 1.16) | ✓ (4ca7128e, 2.11: 10 KB less) | ✓ (cb7143ab: every program and tool; EWEBJS.OVL an overlay, reached by its imports) | ✓ (since 0.1) | ✓ (since 0.1) |
