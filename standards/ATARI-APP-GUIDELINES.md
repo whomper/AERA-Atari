@@ -2443,7 +2443,24 @@ for every app (the ones in maintenance too: section 8).
   address that was checked (no second look-up of the name); TLS 1.2 or newer, certificate and name
   checked.
 - **The log** names who connected where, never a path, a message or a password.
-- **Ports are part of each app's protocol** (143/587/110, 8180, 2121 and 30000-30099, 2323): they
+- **The one exception: EChat's Signal link through the `chat` service (decided 25 Dec 2026).** The `chat` service (chatgate,
+  with signal-cli behind it) is the only Gateway service whose onward connection is not made by the Gateway's own TLS code,
+  and the only one that keeps what it is sent:
+  1. **The only connection the Gateway makes outward for chat is signal-cli's, to Signal's own servers** (chat, storage, CDN,
+     contact discovery, secure value recovery). chatgate itself makes none.
+  2. **Its certificate check is Signal's, not the system's**: libsignal checks Signal's servers against Signal's own pinned root
+     certificate, not the CA list of the Gateway's system. That is a root the Gateway can neither inspect nor change, and a new
+     signal-cli release may pin a different one. The exception stands only while the roots are Signal's: a release that changes
+     them needs a new decision.
+  3. **No connection back home**: signal-cli runs as its own user, with the home network's ranges denied to it (the name
+     servers only let through), and talks to chatgate over a Unix socket that only chatgate's group reaches.
+  4. **What stays on the Gateway, in plain text**: signal-cli's account keys (0700) and the last 10,000 messages (a 0600
+     SQLite file in the service's own folder), kept through an update and a remove unless `--forget`. The Atari's side of the
+     wire is plain TCP on the home network, as mail is, behind a pairing secret's proofs (never the secret itself).
+  5. **The log names no message, name, number, key or path.**
+  The packages (signal-cli 0.14.11, Temurin's Java 25 runtime, libsignal built by the Gateway's own CI) and port 8880 are
+  decided (25 Dec 2026), and the install is the owner's own (`install chat --signal`).
+- **Ports are part of each app's protocol** (143/587/110, 8180, 2121 and 30000-30099, 2323, 8880 for EChat's `chat`, decided 25 Dec 2026): they
   change only with the app's OK.
 - **No test-only switches** such as `--insecure` in the installed service.
 - **Docs and examples use `192.168.1.x`** and `PI_IP` / `ATARI_IP`, never a real home network.
@@ -2623,6 +2640,7 @@ program's window.
 | 7.1 Every network operation can be stopped | ✓ (Esc) | ✓ (Esc) | ✓ (Esc) | ✓ (Stop, Esc) | n/a | n/a | ✓ (Esc, Undo, Stop) | n/a | — |
 | 7.2 No silent plaintext passwords | ✓ | ✓ | ✓ | ✓ | n/a | n/a | n/a (no passwords in 0.11) | n/a | — |
 | 7.3 Gateway in AERA-Gateway, private-only by default | ✓ | ✓ (ecalgate) | ✓ | ✓ | n/a | ✓ (bridge: its own check) | n/a | n/a | — |
+| 7.3 EChat's Signal link through the `chat` service: the exception's five points (25 Dec 2026; signal-cli sandboxed, Signal's pinned roots, plain store of 10,000 messages, 8880) | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a (EChat's own table; built on AERA-Gateway's chat-signal branch, not released) |
 | 7.3 README and guide carry the Gateway's install steps (21 Oct) | ✓ (f97a703, in 2.21) | ✓ (b188b65) | ✓ (36a8c59) | ✓ (fa54f74) | n/a | ✓ (7a7e83e) | ✓ (8089f49, in 0.24) | n/a | — |
 | 7.4 One program; TLS in TLS.OVL; "Direct connection" (24 Oct) | ✓ (a9b9d77, 80ef99d, 2.25) | ✓ (0d310f0b5, 1.64) | ✓ (06dfac1, 1.56) | ✓ (b6cb9b16, 1.49) | n/a | n/a | ✓ (the name: 16fd3b8e, 0.31; EWEBST.PRG stays; EUpdate ✓ 83905f8f1, 1.20: TLS.OVL in place of its own TLS; it carries TLS.OVL and replaces ST editions since a0d1a101, 1.6) | n/a | — |
 | 1.2 No `-dev` label: every build shows `VERSION` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
