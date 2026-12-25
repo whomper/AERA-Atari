@@ -6,7 +6,7 @@ This covers how the repos at github.com/whomper present themselves. How the apps
 
 ## Brand basics
 
-The colours and type come from the yaary.music site and the AERA video style:
+The colors and type come from the yaary.music site and the AERA video style:
 
 | Role | Value |
 |---|---|
@@ -42,7 +42,7 @@ background.
 This is the 1280×640 image GitHub shows when a repo link is shared. Set it under Settings → General →
 Social preview. The layout:
 - Background `#040A11`.
-- The app's icon on the left, scaled ×8 with nearest-neighbour so the pixels stay crisp.
+- The app's icon on the left, scaled ×8 with nearest-neighbor so the pixels stay crisp.
 - To its right:
   - The **name** in Space Grotesk Bold, `#F5F6F1`.
   - The **tagline** under it.
@@ -58,10 +58,10 @@ again.
 ### 2. README header
 Every app README starts the same way (see [repo-template/files/README.md](repo-template/files/README.md)).
 - the name as `#`
-- the 16-colour icon at 96 px, right-aligned
+- the 16-color icon at 96 px, right-aligned
 - a one-sentence tagline
 - a short Highlights list
-- one screenshot from a real Atari or Hatari, in colour, with alt text
+- one screenshot from a real Atari or Hatari, in color, with alt text
 
 ECal and EContact are missing the icon today.
 

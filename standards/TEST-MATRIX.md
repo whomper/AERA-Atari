@@ -18,7 +18,7 @@ and the report says which ran and why the rest didn't. The paired speed run is u
 | # | Configuration | Machine (`machines.py`) | TOS | VDI | AES | Which apps |
 |---|---|---|---|---|---|---|
 | 1 | the reference configuration (speed pair) | `Falcon-4:256` | 4.04 | NVDI | TOS | all GEM apps |
-| 2 | stock Falcon, 16 colours, no NVDI (speed pair) | `Falcon-4:16` | 4.04 | TOS's | TOS | all GEM apps |
+| 2 | stock Falcon, 16 colors, no NVDI (speed pair) | `Falcon-4:16` | 4.04 | TOS's | TOS | all GEM apps |
 | 3 | 8 MHz ST, mono (speed pair) | `ST:mono` | 1.04 | TOS's | TOS | apps with 68000 code |
 | 4 | TT, medium | `TT:ttmed` | 3.06 | TOS's | TOS | all GEM apps |
 | 5 | MiNT + XaAES on a 32-bit screen (decided 8 Dec 2026; was Hatari's TT) | `common/tests/aranym/run.py` (ARAnyM, 68040, fVDI at 800x600x32) | EmuTOS 1.4 | fVDI | XaAES | all GEM apps |
@@ -40,8 +40,8 @@ one of the six, not a boot of its own.
 |---|---|
 | FireBee stand-in (`FireBee:16`), `common/tests/coldfire` | the ColdFire build: `mkfirebee.py`, assembly, `__mcoldfire__` code, the CPU alerts |
 | network paths (plain STinG, the Gateway, Direct with TLS.OVL / tlsfb.ovl, MiNTnet) | network code, the app's gateway service or `gateway/`, TLS.OVL |
-| ST colour (`ST:med`, `ST:low`), STE, `ST-1` | drawing on a 68000, memory use or the start (`ST-1`: anything that moves the program's size or heap) |
-| `Falcon:65536`, `TT:ttlow`, TT with NVDI | drawing, colours or the palette |
+| ST color (`ST:med`, `ST:low`), STE, `ST-1` | drawing on a 68000, memory use or the start (`ST-1`: anything that moves the program's size or heap) |
+| `Falcon:65536`, `TT:ttlow`, TT with NVDI | drawing, colors or the palette |
 | a 68060 (`xaaes --machine ct60`), XaAES's `--ext2` | 68030-specific code, the overlays, file names or file access |
 
 A shared fix from the hub names the rows it touches. Where in doubt, the row runs. A sync of `common/` by itself
@@ -91,13 +91,13 @@ one stay as the record of each check; where they say "follows the release" or "n
 | # | Configuration | Machine (`machines.py`) | TOS | VDI | AES | Which apps |
 |---|---|---|---|---|---|---|
 | 1 | the reference configuration (speed pair too) | `Falcon-4:256` | 4.04 | NVDI | TOS | all GEM apps |
-| 2 | stock Falcon, 16 colours, no NVDI (speed pair too) | `Falcon-4:16` | 4.04 | TOS's | TOS | all GEM apps |
-| 3 | Falcon, true colour | `Falcon:65536` | 4.04 | NVDI | TOS | all GEM apps |
+| 2 | stock Falcon, 16 colors, no NVDI (speed pair too) | `Falcon-4:16` | 4.04 | TOS's | TOS | all GEM apps |
+| 3 | Falcon, true color | `Falcon:65536` | 4.04 | NVDI | TOS | all GEM apps |
 | 4 | TT | `TT:ttmed`, `TT:ttlow`; NVDI with `AERA_WITH_NVDI=1 AERA_NVDI_ON=Falcon,TT` | 3.06 | TOS's and NVDI | TOS | all GEM apps |
 | 5 | MiNT + XaAES | `common/tests/xaaes` (`--machine tt`, `--machine ct60`, `--ext2`) | 4.04 / 3.06 | NVDI | XaAES | all GEM apps |
 | 6 | 68060 (a CT60's stand-in) | `common/tests/xaaes --machine ct60`, and plain TOS | 4.04 | NVDI | TOS, XaAES | all that run on a 68030 |
 | 7 | FireBee stand-in | `FireBee:16`, `FireBee:256` | EmuTOS | — | TOS | all GEM apps; ColdFire code also `common/tests/coldfire` |
-| 8 | ST, mono and colour (speed pair on `ST:mono`) | `ST:mono`, `ST:med`, `ST:low`; `ST-1` where an app runs in 1 MB | 1.04 | TOS's and NVDI | TOS | apps with 68000 code |
+| 8 | ST, mono and color (speed pair on `ST:mono`) | `ST:mono`, `ST:med`, `ST:low`; `ST-1` where an app runs in 1 MB | 1.04 | TOS's and NVDI | TOS | apps with 68000 code |
 | 9 | STE | `STE` | 1.62 | TOS's | TOS | apps with 68000 code (EPlay's STE sound) |
 | 10 | accessories, first and second boot | `ST-2:mono`, `Falcon:16` (`acc_all` and the app's own acc rigs); on `ST-1:mono` only the accessory's small-machine check (26 Nov 2026: no accessory on 1 MB) | 1.04 / 4.04 | NVDI | TOS | apps with an accessory |
 | 11 | network paths | the app's own: plain (STinG), through the Gateway, Direct (TLS.OVL, tlsfb.ovl) | — | — | — | apps that connect |
@@ -109,7 +109,7 @@ report with why. The hub's family check is rows 1 and 5 with the real programs t
 ## Decided 10 Nov 2026: one configuration, and the lighter set
 
 **The reference configuration** is the one every AERA app's testing has once: **a Falcon with TOS 4.04, 4 MB and NVDI, in
-256 colours** (`Falcon-4:256`, `AERA_WITH_NVDI=1`; `machines.ERZ_MACHINE`, `machines.erz_env()`). A real Falcon may have
+256 colors** (`Falcon-4:256`, `AERA_WITH_NVDI=1`; `machines.ERZ_MACHINE`, `machines.erz_env()`). A real Falcon may have
 14 MB, but 4 MB runs it as well and is the stock Falcon (68030 at 16 MHz, no FPU). Each app **replaces one of its
 Falcon runs with it** and does not run the same function twice on two Falcons. Where a session's container has no
 TOS images or NVDI (EMail, EPDF, EPlay), the same rig runs on EmuTOS without NVDI and says so in its report
@@ -124,7 +124,7 @@ This holds for every app, maintenance apps at the next release they make anyway.
 | 2 | the speed rows, paired: the last release and the candidate, one run each | the reference configuration | 5 |
 | 3 | the same, for an app with an ST edition | `ST-1:mono` (TOS 1.04) | 5-12 |
 | 4 | start, menu, About, one dialog, move and close a window, quit, no CRASH.LOG, no alert | TT 1280x960 + MiNT + XaAES (`common/tests/xaaes/run.py --machine tt`) | 1 |
-| 5 | a true-colour shot | `Falcon:65536` + NVDI, drawing candidates only | 3 |
+| 5 | a true-color shot | `Falcon:65536` + NVDI, drawing candidates only | 3 |
 
 About 15 minutes of hub time a candidate, one queue at a time. **No longer a gate:** `acc_all` (monthly, first and
 second boot, on the reference configuration), the plain-VDI Falcon run (once, only for a drawing candidate), repeated runs
@@ -135,7 +135,7 @@ of an ST row on a second ST. A change to the docs alone takes no run (guidelines
 
 | Axis | Values |
 |---|---|
-| Machine and screen | ST, ST-1 (mono, med, low); TT (ttmed, mono, med); Falcon, Falcon-4 (16 colours, 256, true colour) |
+| Machine and screen | ST, ST-1 (mono, med, low); TT (ttmed, mono, med); Falcon, Falcon-4 (16 colors, 256, true color) |
 | TOS | real TOS images (1.04, 3.06, 4.04); EmuTOS 1.4 (development and CI only) |
 | VDI | NVDI (the one that counts); TOS's own VDI (once) |
 | AES | TOS; MiNT + XaAES (dialogs in windows, multitasking) |
@@ -151,7 +151,7 @@ of an ST row on a second ST. A change to the docs alone takes no run (guidelines
 | acc_all, 2 MB | ST-2:mono, TOS 1.04 (since 26 Nov 2026: no accessory on a 1 MB ST, ST-1 refused): each accessory candidate with each of the family's ST programs in front (EFTP, EMail, ClaudeST, EHypView), and each ST program candidate beside each accessory (one a run) | 1 a pair | an accessory's growth taking a program's room, or the other way (22 Nov 2026: EContact 2.13 left EFTP no room, unseen while its accessory ran alone); a pair already refused by the last releases is named, not counted | every candidate that grows the load (text+data+bss) or the accessory's first heap |
 | speed, Falcon | Falcon-4:16 plain, NVDI | 4-14 | an action over its time on a stock Falcon | NVDI full run; plain once, and only the rows that differ in drawing (not repeated for a repeat) |
 | speed, ST | ST:mono, ST:med | 12 | the same on an 8 MHz ST (TOS 1.04: no NVDI) | unchanged |
-| speed, 256 | Falcon-4:256 (EPDF, EWeb) | 3 | 256-colour drawing | only when the change is in drawing |
+| speed, 256 | Falcon-4:256 (EPDF, EWeb) | 3 | 256-color drawing | only when the change is in drawing |
 | compare | 5 runs a side, speedcmp | 5 x above | host noise | replaced by one paired run when the deterministic-input work (hub task) is done |
 
 ### Decided 7 Nov 2026, on the hub's checks (second round)
@@ -164,7 +164,7 @@ of an ST row on a second ST. A change to the docs alone takes no run (guidelines
    ^Q, and leaves no CRASH.LOG and no alert. No speed limits on the TT (the stock-machine rule is for the
    ST and Falcon-4); speed stays on ST:mono, ST:med and Falcon-4 under NVDI.
 2. **The accessory test (`acc_all`) is a memory test** (decided 7 Nov 2026: once the apps' memory and
-   speed are optimised, testing accessories only shows what fits, and that depends on the user's data).
+   speed are optimized, testing accessories only shows what fits, and that depends on the user's data).
    Proposed: not a release gate any more. Each accessory keeps its own memory rows (KB free, MEMKB) in
    its repo's rigs; `acc_all` stays in common/tests/family for a one-off question ("what fits with
    these four"), and the hub runs it only when asked. Still to be confirmed: it also caught crashes
@@ -175,15 +175,15 @@ of an ST row on a second ST. A change to the docs alone takes no run (guidelines
 - **A monthly accessory test**: `acc_all` (the four accessories at once, on Falcon:16 under NVDI, first
   and second boot) once a month, not per candidate.
 - **TT in high resolution** (1280x960, mono) to see how a large screen works with the AERA programs, and
-  **true colour** testing (Falcon, 16 bits, NVDI: `Falcon:65536`, added to machines.py).
+  **true color** testing (Falcon, 16 bits, NVDI: `Falcon:65536`, added to machines.py).
 
 | # | Configuration (emulated) | What it is for | When |
 |---|---|---|---|
 | 1 | `Falcon-4:16`, NVDI | the stock Falcon (16 MHz 030, 4 MB, no FPU): speed rows and function | every candidate (kind 3) |
 | 2 | **`ST-1:mono`, TOS 1.04, 1 MB** | the 8 MHz ST with 1 MB (the smallest the family runs on): speed rows, function, file-access budget, memory refused and recovered | every candidate |
-| 3 | **`ST:med`, 4 MB** | ST medium (640x200, 4 colours) on the 1040 ST (4 MB): the larger activities (big pages, long documents, many messages) and speed | kind 3 only |
+| 3 | **`ST:med`, 4 MB** | ST medium (640x200, 4 colors) on the 1040 ST (4 MB): the larger activities (big pages, long documents, many messages) and speed | kind 3 only |
 | 4 | **TT, 1280x960 mono, with MiNT + XaAES** (one configuration) | the TT (68030 at 32 MHz, TT RAM) on the large screen, under a multitasking AES: dialogs in windows, iconify, drag and drop, layout at 1280x960 | every candidate |
-| 5 | `Falcon:65536`, NVDI | true colour (16 bits, Motorola order: EWeb's byte-swap bug lived here) | drawing candidates, and monthly |
+| 5 | `Falcon:65536`, NVDI | true color (16 bits, Motorola order: EWeb's byte-swap bug lived here) | drawing candidates, and monthly |
 | 6 | `Falcon:16` without NVDI | TOS's own VDI, once | once per drawing candidate |
 | 7 | `acc_all` | the four accessories together | monthly |
 
@@ -194,7 +194,7 @@ EPlay has no ST edition. Every other app's mono ST rows move to `ST-1:mono`.
 
 Removed (decided 7 Nov): the separate TT 640x480 and MiNT runs (merged into 4); "Falcon:16 NVDI, start and quit"
 (the apps' own tests run on Falcons plenty); the monthly TT 1280x960 (4 has that resolution); the monthly
-Falcon 256 colours (each app's own matrix must include a 256-colour run on a Falcon: EPDF has it in speed,
+Falcon 256 colors (each app's own matrix must include a 256-color run on a Falcon: EPDF has it in speed,
 prepared and econv_fsel; EWeb, EMail and EPlay to confirm).
 
 Row 4 is built (7 Nov, `common/tests/xaaes/run.py --machine tt`): a TT030 (68030 at 32 MHz, 4 MB + 16 MB TT RAM,
@@ -206,7 +206,7 @@ app runs its existing xaaes test or a short tour with `--machine tt` (it needs i
 NatFeats, as EWeb's "EWEB shown" and "EWEB quit"). There is no real TT image: EmuTOS is the TOS here.
 
 Not covered by emulation, and tested on a real Falcon: an accelerated Falcon (50 MHz, 128 MB TT RAM), real
-disks, a NetUSBee, graphics cards (1024x768 and up, true colour), and the tester's CT63 (68060 under MiNT).
+disks, a NetUSBee, graphics cards (1024x768 and up, true color), and the tester's CT63 (68060 under MiNT).
 For a large screen with a card, the closest the rig can come is EmuTOS's own VDI at 1024x768 and 16 bits
 (not yet built).
 
@@ -217,7 +217,7 @@ boots of the app's own checks, ST boots included in the count: TOS 1.04 on an ST
 with a fifth of its boots on the ST, 72% of the Falcon and TT boots must. The NVDI copy goes into each of the four
 focus apps' sessions (decided 7 Nov 2026, replacing "the hub runs every NVDI row"): the apps run their function rigs,
 and their speed rows on the Falcon, with AERA_WITH_NVDI=1 in parallel with each other. The hub keeps the paired speed
-comparison for a candidate, the TT + MiNT run and the true-colour shot. Where a rig cannot run under NVDI (FreeMiNT
+comparison for a candidate, the TT + MiNT run and the true-color shot. Where a rig cannot run under NVDI (FreeMiNT
 with XaAES: not yet tried; the ST), it stays as it is and counts in the denominator. A run without NVDI stays once
 per candidate on a Falcon (guideline 1.2). EMail's 30 boots become about 18 under NVDI, EPlay's 20 play_test cases
 run under NVDI, EPDF's gui, prepared and econv rigs on Falcon:16 and Falcon:256 too, EWeb's groups already take
@@ -235,10 +235,10 @@ session's figure in its container.
 | host: make, make test, itest/pi-test, fuzz | - | make test < 1, itest 3 | make 2, test 1, pi-test 0.5 | make 6, test 10, itest 12 | make 1, test 1, dsptest 7 | unchanged: fast, catch logic with no GEM |
 | `Falcon-4:16` NVDI (the stock Falcon) | speed, 4-14 | redraw, font, speed (23 with ST) | speed (EmuTOS) | speed (4 boots with --nvdi) | speed 5 sessions (12), play_test 20 cases (5) | **hub runs it, every kind-3 candidate**; apps run it once on EmuTOS/TOS 4.04 without NVDI |
 | `ST-1:mono`, TOS 1.04, 1 MB | acc_all refuses | net, badge, emailchk (3 rows) | files, big (dropped), gateway | - (4 MB exception) | - (no ST edition) | every app with an ST edition; EMail drops its duplicate ST rows |
-| `ST:mono`/`ST:med`, 4 MB | speed 12 | drag, badge (dupes) | speed, gui, hold, prepared | st group on 4 MB | - | ST:med only where a colour picture or a larger activity matters |
+| `ST:mono`/`ST:med`, 4 MB | speed 12 | drag, badge (dupes) | speed, gui, hold, prepared | st group on 4 MB | - | ST:med only where a color picture or a larger activity matters |
 | `Falcon:16`, TOS 4.04, no NVDI | acc_all (3 boots) | 24 rigs, ~55 | gui, prepared, econv_fsel | browse, scripts, files, net | play_test (second, 32 MHz), acc_all | the function rigs, once; EPlay's 32 MHz run weekly; acc_all monthly |
 | `Falcon:256` | speed (EPDF, EWeb) | **none today** | speed, prepared, econv_fsel | 3 groups | **none today** | **every app has one run** (EMail's net_test moves here; EPlay's row 11 added), drawing candidates only |
-| `Falcon:65536` NVDI (true colour) | planned | - | - | screens group | - | EWeb every drawing candidate; hub monthly for the others |
+| `Falcon:65536` NVDI (true color) | planned | - | - | screens group | - | EWeb every drawing candidate; hub monthly for the others |
 | TT:mono 1280x960 + MiNT + XaAES | row built | xaaes_test (Falcon:16, EmuTOS), help_test TT:mono | - | screens group TT:ttmed + TT:mono | XaAES rig (Falcon:16) | **one hub run per candidate on the TT**; the app supplies its ready and quit lines; app-side XaAES rigs on dialog or window changes only |
 | other apps' releases (EContact, ECal, EHypView) | - | people, invite, econtact, help (4 rows) | - | - | - | run the cross-app row only when the code that talks to it changes |
 | `acc_all` (four accessories) | per candidate | - | - | - | row 8 | **monthly** (decided 7 Nov), not a gate |
@@ -297,16 +297,16 @@ Decided 7 Nov 2026: no heavy file in any app's test for performance; simpler fil
 | Row | Machine and screen | Boots | Min | What only it catches |
 |---|---|---|---|---|
 | make, make test, make itest | host (ASan, UBSan; local servers + webgate) | 0 | ~6, ~10, ~12 | warnings, FPU/68020 instructions, 43 layout pages, CSS/forms/cookies/cache, Hebrew, svg, fuzz seeds, 157 end-to-end checks |
-| hatarigui, 13 groups | browse Falcon:16; scripts Falcon:16 (4 boots); **screens: Falcon:256, Falcon:16 true colour, TT:ttmed, TT:mono, Falcon:256 palette**; st (ST:mono, ST:med); gateway; falcon (256); falcon4; deep; refresh; details; wide; boxes; dialogs (5 boots) | ~29 | 56 | the GEM side in every mode |
+| hatarigui, 13 groups | browse Falcon:16; scripts Falcon:16 (4 boots); **screens: Falcon:256, Falcon:16 true color, TT:ttmed, TT:mono, Falcon:256 palette**; st (ST:mono, ST:med); gateway; falcon (256); falcon4; deep; refresh; details; wide; boxes; dialogs (5 boots) | ~29 | 56 | the GEM side in every mode |
 | hatarifiles | Falcon:16 | ~8 | ~10 | opens and lookups against 6.5's budget |
 | hatarinet | Falcon:16 and TT | ~4 | ~8 | EWGET, TLS.OVL, DSP crypto, Gateway path |
 | hatarispeed | Falcon-4:16, ST:mono (4 boots with --nvdi) | 2-4 | ~15 | AESGAP stretches |
 | appdir.py, h5test, hebtest68k, bc68k, csscmp, urltest, fuzz | Falcon:16 / host / QEMU | 0-1 | 2-5 each | start by another program; parser, bytecode, CSS and URL parity |
 
-EWeb already runs TT:mono (1280x960) and Falcon true colour in its screens group, and Falcon:256 in three groups, on
+EWeb already runs TT:mono (1280x960) and Falcon true color in its screens group, and Falcon:256 in three groups, on
 every drawing candidate. Its proposed cuts (about 5 boots, 10 minutes a candidate): dialogs on EmuTOS weekly; details on
 ST:mono dropped at 1.0; scripts "all" and "none" as one boot; deep's ST run weekly after 1.0; hatarinet's TT run weekly.
-It would keep speed at the stock 16 colours.
+It would keep speed at the stock 16 colors.
 
 ### EMail (its own checks: the 2.0 candidate round of 7 Nov; real TOS 1.04 and 4.04, TT on EmuTOS 1.4, no NVDI in its container, so every row is without NVDI; network "serial" = FAKESTNG over the serial bridge to Dovecot and a test SMTP)
 
@@ -352,7 +352,7 @@ changes. After: ~60 minutes.
 | 8 | acc_all --prg EPlay | Falcon:16 | 1 | ~2 | EPlay with the four accessories loaded |
 | 9 | the XaAES rig | Falcon:16, FreeMiNT + XaAES | 1 | ~4 | MiNT and windowed dialogs |
 | 10 | `make help` (hcp) | host | 0 | <1 | the guide compiles, every link has a page |
-| 11 | speed's list session + shots of the player window, the cover on the DSP path, the list | Falcon:256 | 1 | ~3 | pens 16-22 and the cover's dither in 256 colours (class 3 only; from now on) |
+| 11 | speed's list session + shots of the player window, the cover on the DSP path, the list | Falcon:256 | 1 | ~3 | pens 16-22 and the cover's dither in 256 colors (class 3 only; from now on) |
 
 Rows 6, 7, 4's ten GEM cases, 9 and 11 only for a change that draws, starts or loops over data (kind 3); a DSP-only
 change like 0.28 needs rows 1-3 and the ten sound cases of 4. Proposed cuts (EPlay): row 5 weekly (the 32 MHz machine

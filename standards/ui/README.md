@@ -8,9 +8,9 @@ without seeing the apps. Where these words and a real app differ, the real app i
 
 | File | What it is | Guidelines |
 |---|---|---|
-| [MENUS.md](MENUS.md) | The menu bar and its builder, ticks and greying, key matching, the family shortcuts and every app's own keys, context menus and what each app puts in them, the accessory's menu, tooltips, and every app's menu bar as built | 3.1 to 3.4 |
+| [MENUS.md](MENUS.md) | The menu bar and its builder, ticks and graying, key matching, the family shortcuts and every app's own keys, context menus and what each app puts in them, the accessory's menu, tooltips, and every app's menu bar as built | 3.1 to 3.4 |
 | [CONTROLS.md](CONTROLS.md) | How a dialog is built, drawn and run, Esc and Undo, text fields, the 3D look and the standard parts, pop-up buttons, clicks in dialogs, the progress bar, alerts, the Settings dialog, and the dialog anatomy with all its numbers | 3.5, 5.4, 5.6 to 5.9, new 5.10, 6.1 to 6.3 |
-| [WINDOWS.md](WINDOWS.md) | The main window (parts, title, place, grid, minimum size, iconify), the AES's widgets, panes, lists, status-line conventions, the toolbar, fonts and colour roles, the About box, drag and drop, clipboard commands, job windows, and every app's main window | 5.1, 3.4, 5.3, 1.3, 4.2, 4.4, new 5.11 |
+| [WINDOWS.md](WINDOWS.md) | The main window (parts, title, place, grid, minimum size, iconify), the AES's widgets, panes, lists, status-line conventions, the toolbar, fonts and color roles, the About box, drag and drop, clipboard commands, job windows, and every app's main window | 5.1, 3.4, 5.3, 1.3, 4.2, 4.4, new 5.11 |
 | [DEVIATIONS.md](DEVIATIONS.md) | One table per audit (menus `MG`/`MD`, controls `C`, windows `W`): what each app does against the standard, the recommendation, whether it was a decision, a fix or hub work, which apps are affected, and the status after the answers of 9 Nov | what each app evaluates itself against |
 | [EVALUATION-2026-11-09.md](EVALUATION-2026-11-09.md) | The nine app sessions' evaluation of these standards: the 54 decisions put to the owner, 29 corrections, the contradictions | |
 | [DECISIONS-2026-11-09.md](DECISIONS-2026-11-09.md) | The answers D1 to D54 in plain words: who each affects, its size, and the hub work that comes first | |

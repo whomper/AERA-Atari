@@ -94,9 +94,9 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [COPYING](COPYING).
 
 Copyright (C) 2026 AERA | Erez Yaary.
 
-It includes, under their own licences (compatible with the GPL):
+It includes, under their own licenses (compatible with the GPL):
 
-- [BearSSL](third_party/bearssl) by Thomas Pornin: MIT licence
+- [BearSSL](third_party/bearssl) by Thomas Pornin: MIT license
   ([LICENSE.txt](third_party/bearssl/LICENSE.txt))
 - `CACERT.PEM`, the root certificates for a Direct connection, from Mozilla's CA
   list (Mozilla Public License 2.0)

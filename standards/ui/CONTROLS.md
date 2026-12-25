@@ -35,13 +35,13 @@ left unsettled is under `Still open` at the end of this file. Ids `C1` to `C26` 
   cell + (v >> 8)`), used for the half-line gaps between rows that hold framed fields. The builders are
   `d_begin / d_add / d_end` in EMail, EFTP and EUpdate (and EWeb; EHypView's `build`); EPlay and the shared
   dialogs fill a tree by hand. `d_end` is: `LASTOB`, `rsrc_obfix`, `dlg_3d`.
-- **Opening.** `dlg_modal(tree, start, cancel)` centres, draws, runs and puts away. `dlg_open` ... `dlg_do` (or
+- **Opening.** `dlg_modal(tree, start, cancel)` centers, draws, runs and puts away. `dlg_open` ... `dlg_do` (or
   the app's loop) ... `dlg_close` where the dialog stays open while ticks and pages change (Settings). On TOS
   and EmuTOS: `wind_update(BEG_UPDATE)` and `(BEG_MCTRL)`, `form_center`, the root moved to the **nearest
   multiple of 16 pixels across** so its text starts on a byte (`align16`), the screen under it (and 4 pixels
   round it) saved in memory and put back at the end (`dlg_under`; no `WM_REDRAW` goes to the windows under it),
   `form_dial(FMD_START)` (no zooming boxes: `FMD_GROW` and `FMD_SHRINK` are never called), the mouse hidden
-  while it is drawn. **The dialog is always centred; no app remembers a position.**
+  while it is drawn. **The dialog is always centerd; no app remembers a position.**
 - **In a window** where the AES runs several programs (`dlg_windowed()`: `aes_count() != 1`, or MagiC):
   `dlg_open` makes a window with a name, closer and mover below the menu bar; the root's outline, shadow and
   frame are dropped (the AES's frame is the frame); **its own title band is hidden and what was below it moves
@@ -54,7 +54,7 @@ left unsettled is under `Still open` at the end of this file. Ids `C1` to `C26` 
   has no band. (Alerts and the About box are not dialogs in this sense.) As built: EUpdate and EWeb put a band in
   every dialog, EFTP in four, EMail in one; EMail's and EFTP's small dialogs have a plain `G_STRING` at (2, 1) and
   no band; EPlay's and EHypView's asks have a line of text there; the Font and Languages dialogs have one since 9 Nov 2026 (`fontsel.c`, `langs.c`: " Font", " Languages"); ECal's
-  and EContact's have a black title bar with a centred bold title and a double frame; ClaudeST has a heading
+  and EContact's have a black title bar with a centerd bold title and a double frame; ClaudeST has a heading
   inside; EPDF's Find has a text line. All of those change. Decided 9 Nov 2026 (D22, C4).
 - **Keys** (`dlg_do`; EMail's, EFTP's and EUpdate's private `form_loop` is the same except where 3.5 and 5.4
   say; C11):
@@ -129,7 +129,7 @@ The first paragraph and the "action is not done" list of 3.5 stay. The detail:
   on a page without one Esc is Cancel.
   **There is no exception for a field that only filters a list:** Esc empties the filter, and on an empty one it does
   nothing more. The dialog closes only by its Cancel button or Undo. EPlay's Add files (`filepick.c`: `a == 27 &&
-  !s_mask[0]`; fixed there on 9 Nov 2026, EPlay takes it with its sync) and EContact's choose mode (its toolbar's Cancel, or Undo, ends it) cancelled on an empty field
+  !s_mask[0]`; fixed there on 9 Nov 2026, EPlay takes it with its sync) and EContact's choose mode (its toolbar's Cancel, or Undo, ends it) canceled on an empty field
   and change. Decided 9 Nov 2026 (D28, C15).
 - **A one-line text field of a window empties on Esc too** and nothing else happens (EHypView's library search,
   a list's filter). EWeb's address field puts back the page's address. **A text of several lines never empties
@@ -205,8 +205,8 @@ The first paragraph and the "action is not done" list of 3.5 stay. The detail:
 
 - **Where the AES draws 3D objects, every dialog and alert has the 3D look.** That is AES 3.4 or newer
   (`aes_version() >= 0x0340`) and, where `appl_getinfo(13)` can be asked (AES 4, or the `?AGI` cookie), its
-  answer says so (`dlg_3d_ok`): TOS 4, MagiC, N.AES, XaAES, EmuTOS's AES in 16 colours or more. TOS 1 to 3 and
-  EmuTOS in fewer colours keep the flat look. There is no setting for it (27 Oct 2026).
+  answer says so (`dlg_3d_ok`): TOS 4, MagiC, N.AES, XaAES, EmuTOS's AES in 16 colors or more. TOS 1 to 3 and
+  EmuTOS in fewer colors keep the flat look. There is no setting for it (27 Oct 2026).
 - **What `dlg_3d(tree)` does to each object** (`common/ui/dialog.c`, after `rsrc_obfix`, before the first draw;
   `dlg_modal`, `alert()` and the Font dialog call it; an app's `d_end()` calls it):
 
@@ -215,19 +215,19 @@ The first paragraph and the "action is not done" list of 3.5 stay. The detail:
   | `G_BUTTON` with `EXIT` or `TOUCHEXIT` | `FL3DACT` | raised (OK, Cancel, a choice that opens a list) |
   | `G_BUTTON` with `RBUTTON`, or `SELECTABLE` alone | `FL3DIND` | pressed in while `SELECTED` (radio buttons, a toggle) |
   | `G_BOXTEXT` or `G_BOX` **with a frame** and `EXIT`/`TOUCHEXIT`, `G_BOXCHAR` with them, not inside a white box | `FL3DACT` | raised (a pop-up button, a list's arrow) |
-  | the root, `G_STRING`, `G_BOXTEXT` without a frame, `G_IMAGE`, `G_IBOX`, other boxes | `FL3DBAK` | on the 3D background (grey) |
+  | the root, `G_STRING`, `G_BOXTEXT` without a frame, `G_IMAGE`, `G_IBOX`, other boxes | `FL3DBAK` | on the 3D background (gray) |
   | `G_FTEXT`, `G_FBOXTEXT` | none | stay white |
   | a framed `G_BOX` that is hollow or white (`is_well`) and everything inside it | none | stays white (a list, a text area) |
 
   **A list's rows must be children of its white box** (EFTP's `d_nest`); rows beside the box are painted on the
-  grey, and a `SELECTED` row of that kind is the grey inverted (dark green in EmuTOS's 256 colours; EMail's
+  gray, and a `SELECTED` row of that kind is the gray inverted (dark green in EmuTOS's 256 colors; EMail's
   `pick_w` has this to check, C10).
 - **Flat** (TOS 1 to 3, as TOS 1.04 draws it; `cpu_object`, `K_BUTTON`): the root is white with a 2-pixel black
   frame inside it and a 3-pixel outline (2 white, 1 black) outside; a `G_BUTTON` has a 1-pixel frame
-  **outside** it, 2 with `EXIT`, 3 with `EXIT` and `DEFAULT`, its word centred; `SELECTED` is the box turned
-  over; `DISABLED` is the dithered grey. A framed field (`te_thickness -1`) has its line 1 pixel outside the box.
+  **outside** it, 2 with `EXIT`, 3 with `EXIT` and `DEFAULT`, its word centerd; `SELECTED` is the box turned
+  over; `DISABLED` is the dithered gray. A framed field (`te_thickness -1`) has its line 1 pixel outside the box.
 - **A choice is never marked by `SELECTED` on a background object** (a page in Settings): in 3D the AES
-  inverts the grey. Mark it with a black bar, as the title band is drawn (`te_color` 0x1071 for the chosen one,
+  inverts the gray. Mark it with a black bar, as the title band is drawn (`te_color` 0x1071 for the chosen one,
   0x1180 for the others), or with a radio button.
 - **The tick box** is not an AES object (`d_tick` in EMail, EFTP, EUpdate, EWeb): a 16 x 16 `G_IMAGE` (8 rows
   tall on an 8-pixel font), 2 cells wide, `TOUCHEXIT`, drawn in pen 1 (a frame, and a tick inside when on), and
@@ -244,11 +244,11 @@ The first paragraph and the "action is not done" list of 3.5 stay. The detail:
   EFTP's By type | As text | Binary, EPlay's Auto | FDI | DSP, ClaudeST's `own_add(... RBUTTON)`); the AES
   unselects the others of the same parent. **They are for one of up to four choices; above four, a pop-up button
   (5.7).** An existing pop-up of four choices or fewer (ECal's) becomes radio buttons. A choice that does not apply
-  is greyed (EPlay greys FDI and DSP on a machine without them). **Built 9 Nov 2026, in the shared Settings engine
+  is grayed (EPlay grays FDI and DSP on a machine without them). **Built 9 Nov 2026, in the shared Settings engine
   (`settings.h`):** `set_radio(s, x, y, w, labels, n, &sel)` makes the group (up to four; `G_BUTTON`, `RBUTTON | TOUCHEXIT`
   and not `SELECTABLE`, so the engine keeps the one chosen and the AES does not unchoose the other groups' buttons of the
-  page), `set_radio_enable` and `set_popup_enable` grey one choice or item, `set_choice_when` has the app say which
-  choices apply as the dialog opens and after every change. A greyed choice cannot be chosen by click or key. Decided
+  page), `set_radio_enable` and `set_popup_enable` gray one choice or item, `set_choice_when` has the app say which
+  choices apply as the dialog opens and after every change. A grayed choice cannot be chosen by click or key. Decided
   9 Nov 2026 (D24).
 - **Exit buttons one under another get room between them** (half a line) when 3D is on, because raised buttons
   grow by a few pixels.
@@ -279,7 +279,7 @@ The first paragraph and the "action is not done" list of 3.5 stay. The detail:
     cell: `sprintf(label, " %-21s\x02", choice)` for a button 23 cells wide (EHypView `start_show`); EFTP's
     `choice_label` makes the same for 28 cells, with the right-hand note (an offset) before the arrow. It is
     never a plain `G_BUTTON` and never a drop-down the app draws (EPlay's Add files drew plain `G_BUTTON`s
-    centred, `"%s \x02"`: C9, fixed in `filepick.c` on 9 Nov 2026). In 3D it is raised; flat it is a framed box.
+    centerd, `"%s \x02"`: C9, fixed in `filepick.c` on 9 Nov 2026). In 3D it is raised; flat it is a framed box.
   - **The menu's items** start with two spaces; the ticked one starts with `\x08` (the Atari check mark) in
     place of the first space: `"%c %s"` with `'\x08'` or `' '`. `popup()` puts the check mark half a cell in
     and every item's words 2 cells in from the left edge. The shared `popup_m()` adds the margin itself
@@ -344,22 +344,22 @@ The first paragraph and the "action is not done" list of 3.5 stay. The detail:
 
 ## 7. The progress bar (guidelines 5.9, must)
 
-- **The colour rules are exactly `progbar_pens`:** 256 colours blue (strongest component blue, at least
+- **The color rules are exactly `progbar_pens`:** 256 colors blue (strongest component blue, at least
   250/1000 above the weaker of red and green, hue 195 to 250 degrees, and not within 3000 of the ground in
-  colour), up to `PB_SHADES` = 16; 16 colours pens 1 to 15 in order less the ground's pen; every other screen
+  color), up to `PB_SHADES` = 16; 16 colors pens 1 to 15 in order less the ground's pen; every other screen
   one black pen (pen 1 unless another is darker).
 - **Geometry is the app's.** `progbar_fill(h, x, y, w, hh, from, to)` fills the part `from` to `to` (0 to
   `PB_FULL` = 1024) of a box the app chooses and draws the ground beyond it; `progbar_pens(h, ground)` finds the
   pens (once, and again when pens 16 and up change). Each pen takes an equal share of the width (`w * i /
-  npen`), so with 16 colours the bar has 15 parts or fewer, and filling reveals them. With no blue entry in
-  256 colours it takes the nearest pen of any.
+  npen`), so with 16 colors the bar has 15 parts or fewer, and filling reveals them. With no blue entry in
+  256 colors it takes the nearest pen of any.
 - **Who uses it** (at the release tags): EWeb (`ui/win.c`: a 3-pixel strip, 2 on an 8-pixel font, along the
   foot of its status bar), EPDF (`src/gem/textwin.c`, `epdf.c`) and EConvert (`econvert.c`, two bars) call
-  `progbar_fill`. Own bars remain in EFTP (a bar a row in the Transfers pane, its own colours), EContact (its
+  `progbar_fill`. Own bars remain in EFTP (a bar a row in the Transfers pane, its own colors), EContact (its
   progress box fills with `sel_color()`) and EWeb's quit box (a plain black `G_BOX`); they move to `progbar`
   when each next draws progress (C22). EPlay and the maintenance apps: section 8 of the guidelines.
   **EFTP keeps a bar per running row** (the Transfers pane is a list of items), drawn with `progbar_fill`, so its
-  colours become the shared ones (the direction arrow keeps its colour); **EConvert keeps its two bars** (the file's
+  colors become the shared ones (the direction arrow keeps its color); **EConvert keeps its two bars** (the file's
   and the batch's). Both are written exceptions to 5.9's one bar for the whole job. Decided 9 Nov 2026 (D48,
   D34).
 - **Where:** at the foot of the status bar of a window (EWeb, EPDF), or in the progress box of a job that has
@@ -384,10 +384,10 @@ The first paragraph and the "action is not done" list of 3.5 stay. The detail:
   left. A stop alert has one button, "OK" (in the crash path `form_alert` with "Quit", 6.4).
 - **Layout** (`al_build`, in cells of the system font): 1 cell margin; the icon at (1, 1) takes `ceil(32 / cw)`
   cells (4) and the text starts 2 cells after it; the lines from row 1; one empty row; the buttons; one empty
-  row. Every button is the width of the longest label **plus 1 cell**, the labels centred, **2 cells apart**,
-  the row centred on the box; `G_BUTTON`, `SELECTABLE | EXIT`. A single "OK" is written `" OK "` (spaces inside
+  row. Every button is the width of the longest label **plus 1 cell**, the labels centerd, **2 cells apart**,
+  the row centerd on the box; `G_BUTTON`, `SELECTABLE | EXIT`. A single "OK" is written `" OK "` (spaces inside
   the brackets) so that its button is not narrow (277 uses). The box is the same `G_BOX` as a dialog's
-  (0x00021100, `OUTLINED`), centred like one, 3D by `dlg_3d`, the mouse an arrow. Only a lone OK is padded; the
+  (0x00021100, `OUTLINED`), centerd like one, 3D by `dlg_3d`, the mouse an arrow. Only a lone OK is padded; the
   hub may pad inside `alert()` instead (C19). Not every
   padded form in the old list exists: EFTP pads only a lone OK, and neither EFTP nor EWeb has a padded `Replace |
   Cancel` (EPlay's failure alerts do); EWeb's `confirm()` (` OK |Cancel`) and EHypView's ` Keep |Change` are padded
@@ -439,7 +439,7 @@ The text of 6.1 stays, with two corrections taken from the code:
   (`langs.c`) had OK first and now follow it (9 Nov 2026, C1: Cancel at 24, OK at 36 in 48, 10 wide); EPlay's Settings
   puts OK first and is a deviation to fix, not an alternative (C1).
 - **Decided 9 Nov 2026:** a choice of up to four is radio buttons and of more a pop-up button (D24; the engine learns to
-  grey one choice); a number out of its limits is refused with an alert (D30); the controls and the pages get keys
+  gray one choice); a number out of its limits is refused with an alert (D30); the controls and the pages get keys
   (D25); the pop-up opens over its button (D27).
 
 ---
@@ -516,7 +516,7 @@ wide with a 1-pixel line at column 13 from row 1, page names at x = 2 px, row 2 
 4, values at `SX + 30`; buttons `W - 24`, `W - 12` at row `H - 2`.
 
 **Alert** (`al_build`): 1-cell margin; icon (1, 1); text at x = `ceil(32/cw) + 2` = 6, rows 1 to n; buttons row
-`max(icon rows + 1, n + 1) + 1`; `H` = that + 2; buttons `longest + 1` wide, 2 apart, centred.
+`max(icon rows + 1, n + 1) + 1`; `H` = that + 2; buttons `longest + 1` wide, 2 apart, centerd.
 
 **Progress box** (EContact `prog_open`): `W` 46, `H` 5 of rows `ch + 6`; line 1 at row 2, bar at row 3, line 2 at
 row 4 with a 10-wide Cancel at its right (x = `W - 10`).

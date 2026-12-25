@@ -54,7 +54,7 @@ the context menu, where the evaluation kept it ticking). D13 was confirmed for E
 - **D18.** One shared `tooltip.c`, 0.7 s, with BubbleGEM, and tips on every toolbar; EWeb keeps its status bar and
   adds tips. **Hub first** (`common/ui/tooltip.c`, hub item 5); then EContact, ECal's toolbar, EHypView (1 s to
   0.7 s), EPDF, EPlay and EWeb (H).
-- **D19.** While a job runs, the commands that would start another are greyed. EFTP changes (M); EUpdate already
+- **D19.** While a job runs, the commands that would start another are grayed. EFTP changes (M); EUpdate already
   does it.
 - **D20.** EContact keeps Select all in its Contact menu. The rule: an app with no Edit menu puts Select all in
   the menu of the things selected. No work.
@@ -67,7 +67,7 @@ the context menu, where the evaluation kept it ticking). D13 was confirmed for E
   dialogs.
 - **D23.** The rule as written: a bitmap tick for on/off, radio buttons for one of several. Apps change at a
   release they make anyway: EMail, EUpdate, ECal, EContact (M); S for EMail and ECal, H for EUpdate and EContact.
-- **D24.** Radio buttons for up to four choices, a pop-up above; the shared Settings engine learns to grey a
+- **D24.** Radio buttons for up to four choices, a pop-up above; the shared Settings engine learns to gray a
   single choice. **Hub first** (`set_tick_group`, `set_popup`, hub item 6); then EUpdate's groups, EPlay and
   ECal's pop-ups of four or fewer.
 - **D25.** The keyboard-reach rule: Space on ticks, arrows between radio buttons and in lists, keys for the
@@ -88,9 +88,9 @@ the context menu, where the evaluation kept it ticking). D13 was confirmed for E
 - **D31.** `Stop` for a job, `Cancel` for a dialog; EContact's progress box says Stop. EContact (M).
 - **D32.** Stop in a job acts on the press, the one written exception to "act on release"; EUpdate's other
   toolbar buttons change to act on the release. EUpdate (M, H); EMail's editor bar also moves to release.
-- **D33.** Hand-drawn toolbar buttons are accepted: the rule is the behaviour (sink while held, act on release),
+- **D33.** Hand-drawn toolbar buttons are accepted: the rule is the behavior (sink while held, act on release),
   not the look. New toolbars copy EFTP's AES buttons. No work for ECal, EContact, EHypView, EWeb; EUpdate and
-  EMail's editor bar fix their behaviour (D32).
+  EMail's editor bar fix their behavior (D32).
 - **D34.** EConvert keeps B2 (a fixed form, two bars); 5.9 gets a written exception for EConvert. EPDF (F).
 - **D35.** Job formats are `45%`, sizes `12 KB of 3.4 MB` (EFTP's) and time `2 min left` (EPDF's). EFTP, EUpdate,
   EContact (M) and EConvert (F). S.
@@ -99,11 +99,11 @@ the context menu, where the evaluation kept it ticking). D13 was confirmed for E
   **Hub first** (`common/`); then EMail, EFTP, EUpdate, ClaudeST, EHypView (M).
 - **D38.** Minimum window sizes are content-bound, a toolbar window is wide enough for its buttons, and the open
   check uses the same number as `WM_SIZED`. EFTP, ECal, EContact (M). S.
-- **D39.** Main windows first appear on the whole desk; small fixed windows are centred. ECal, EContact, EHypView's
+- **D39.** Main windows first appear on the whole desk; small fixed windows are centerd. ECal, EContact, EHypView's
   viewer (M). S.
 - **D40.** The info line and the status bar both stay; the status bar where the app has a progress line. No work.
 - **D41.** Column titles are bold dim everywhere; sorting stays EFTP's. EUpdate (M). S. (EPlay: see D42.)
-- **D42.** `theme.c` is the family's, with one selection colour, the hub picking (0,0,667) as in EFTP; ECal and
+- **D42.** `theme.c` is the family's, with one selection color, the hub picking (0,0,667) as in EFTP; ECal and
   EContact keep their palette unless the owner says; EPlay's design D stays. EMail changes (M). **Hub** keeps the one
   `theme.c`.
 - **D43.** INF keys are `WINDOW=x,y,w,h`, `PANES=` and `FONT=name,points`: the focus apps now, the others when
@@ -116,7 +116,7 @@ the context menu, where the evaluation kept it ticking). D13 was confirmed for E
   Up and Down scroll, Return on an empty field opens the item, Insert opens the menu; Esc stops or leaves a search
   and never empties the field. ClaudeST (M), written as a rule.
 - **D47.** EPlay adds the fuller, the iconifier and a saved place, with an AESGAP run. EPlay (F). H.
-- **D48.** EFTP keeps a bar per running row, drawn with the shared `progbar`, so its colours become the shared
+- **D48.** EFTP keeps a bar per running row, drawn with the shared `progbar`, so its colors become the shared
   ones. EFTP (M). M.
 
 ## Other (D49 to D54)
@@ -139,11 +139,11 @@ Done first, in `common/` and the standards (numbers are the evaluation's section
   cancels (D28), the outlined pop-up buttons (C9). Unblocks EPlay's Add files.
 - **Item 5, `common/ui/tooltip.c`** from EFTP's `tip_show`, 0.7 s, BubbleGEM (D18). *Done 9 Nov 2026* (hub); apps adopt.
 - **Item 6, `popup()`:** adds its margin (D15) and opens over a button on request (D27); `popup.h`'s example
-  fixed (MG14); `set_popup` and `set_tick_group` grey one choice (D24). *Margin and example done 9 Nov 2026* (`popup_m()`,
-  hub; apps adopt); "over this button" (`popup_over`, 10 Nov) and the grey single choice (`set_popup_enable`, 9 Nov) are done.
+  fixed (MG14); `set_popup` and `set_tick_group` gray one choice (D24). *Margin and example done 9 Nov 2026* (`popup_m()`,
+  hub; apps adopt); "over this button" (`popup_over`, 10 Nov) and the gray single choice (`set_popup_enable`, 9 Nov) are done.
 - **New:** the Font and Languages dialogs get the band and 10-wide buttons (D22, D26); the dialog loop and the
   Settings engine learn the keyboard reach (D25) and refuse out-of-range numbers where the engine owns them (D30);
-  the window arrows go to the pane under the pointer (D37); one `theme.c` with the one selection colour (D42); a
+  the window arrows go to the pane under the pointer (D37); one `theme.c` with the one selection color (D42); a
   `key_shift` beside `key_ctrl` (item 10).
 - **Text:** 6.1's exception for old INF keys (D44), written in this change.
 
@@ -182,9 +182,9 @@ not ruled on.
 10. "Act on release" against EFTP's Stop: D32. 11. Bare `Space`, `Esc`, `Del`, `ClrHome`, `Return` are right; only
     `Delete` becomes `Del`. 12. Lists copy their selection: EPlay and EConvert copy nothing today (a playlist's copy
     is open). 13. W13 against W27: correction 23, and D47.
-14. A safe default against EFTP's Replace: D29. 15. Greyed commands in a job against EFTP: D19.
+14. A safe default against EFTP's Replace: D29. 15. Grayed commands in a job against EFTP: D19.
 16. "No compatibility code" against reading old INF keys: D44. 17. One bar per job against EFTP's rows: D48.
-18. Radios against the engine that cannot grey one choice: D24, hub item 6.
+18. Radios against the engine that cannot gray one choice: D24, hub item 6.
 
 ## Not settled by the answers (see `Still open` in each file)
 
@@ -214,7 +214,7 @@ which D34 confirms.
 2. **D4, Find words:** the rule as written: ECal `Find...`, EMail `Find`, EContact `Find`; places unchanged.
 3. **ClaudeST's Options order (D6, D13):** dialog items first, ticks after, with a later release (not the 2.4 fix).
 4. **D41/D42, EPlay's column titles:** bold dim like the others; EPlay changes.
-5. **Test configuration:** 256 colours confirmed (Falcon-4:256, TOS 4.04, 4 MB, NVDI).
+5. **Test configuration:** 256 colors confirmed (Falcon-4:256, TOS 4.04, 4 MB, NVDI).
 6. **D49, taglines:** no article ("Calendar for the ST, TT and Falcon").
 7. **Changing the Settings page from a text field:** no direct key; Tab to the page list, then Up/Down.
 8. **C21, EHypView's "Look there anyway?":** kept; D30 covers numbers only, a missing folder is a question.

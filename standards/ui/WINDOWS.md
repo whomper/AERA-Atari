@@ -1,6 +1,6 @@
 # Windows, panes, lists, toolbars, job windows and status
 
-The exact specification behind guidelines 5.1 (windows), 3.4 (the toolbar), 5.3 (text and colour roles in
+The exact specification behind guidelines 5.1 (windows), 3.4 (the toolbar), 5.3 (text and color roles in
 windows), 1.3 (the About box), 4.2 (drag and drop), 4.4 (clipboard commands in the UI), 5.8 (lists) and the new
 5.11 "Job windows". It is written from the code of every app at its latest release tag and of
 `common/` in AERA-Atari at 74253f3.
@@ -67,10 +67,10 @@ others).
   written (guidelines 6.1). Decided 9 Nov 2026 (D43, D44, W18).
 - **Default place when there is no saved one** (W11): the whole desk (EMail, EFTP, EUpdate, EWeb, EPDF,
   ClaudeST); the desk less a twentieth of its width at each side and one text row above and below (ECal,
-  EContact: `win_open`); EHypView's viewer centred across and 3/4 of the desk high with a third of the free
-  height above it, each further viewer two text rows down and to the right; EPlay and EConvert centred across
+  EContact: `win_open`); EHypView's viewer centerd across and 3/4 of the desk high with a third of the free
+  height above it, each further viewer two text rows down and to the right; EPlay and EConvert centerd across
   (EPlay with a third of the free height above it). **A main window first appears on the whole desk; a small fixed
-  window is centred** (EPlay, EConvert). ECal, EContact and EHypView's first viewer change. Decided 9 Nov 2026 (D39,
+  window is centerd** (EPlay, EConvert). ECal, EContact and EHypView's first viewer change. Decided 9 Nov 2026 (D39,
   W11).
 - **The work area sits on an 8-pixel grid** (the Speed rule: text on a byte): `wind_x8(kind, x, y, w, h)`
   (`common/atari/gem.c`) moves the window so that its work area starts at the nearest multiple of 8 (up to 3
@@ -99,8 +99,8 @@ others).
   come in.
 
 ### 1.2 Iconify (must, where the AES has it)
-The iconified window shows the app's icon (the 16-colour picture with 16 colours or more, else the mono one),
-centred, and under it a status in the 6 x 6 font when the work area is at least 40 pixels high and the text
+The iconified window shows the app's icon (the 16-color picture with 16 colors or more, else the mono one),
+centerd, and under it a status in the 6 x 6 font when the work area is at least 40 pixels high and the text
 fits (`common/ui/iconify.c:icon_draw`): ECal today's date ("Oct 14"), EContact the number of contacts ("621"),
 EMail "N new" (none when nothing is unread), EFTP the running transfer's per cent ("45%"), EUpdate "busy" while
 a job runs else "N new", EWeb "loading", EPDF the page ("3/8"), ClaudeST "busy" or "offline", EHypView nothing.
@@ -142,18 +142,18 @@ uses the AES's slider column; one click, one step). In detail, all in `common/ui
 
 ### 2.1 Panes (EMail, EFTP, EUpdate, ClaudeST, EContact, ECal, EHypView's library)
 - **Header strip.** `ch + 4` high above each list pane (EMail, EFTP, EUpdate): the title in bold at the left, 8
-  pixels in; the pane's count or state at the right, right-aligned on a byte, in the dim colour (light text in
+  pixels in; the pane's count or state at the right, right-aligned on a byte, in the dim color (light text in
   mono), dropped whole (a trailing ", ..." part at a time in EFTP) when it does not fit; a 1-pixel rule along
   the foot. The pane with the keyboard has a dark strip (`P_HEAD`) and inverse text; the others `P_PANEL`. A
   click in a pane gives it the keyboard; **Tab** moves it to the next pane (EMail: folders, messages, message;
   EFTP: Atari, server, transfers; EUpdate: the other list).
-- **Column titles** are the first row of a list's own area (`head_h`): bold in the dim colour (EMail, EFTP; plain
+- **Column titles** are the first row of a list's own area (`head_h`): bold in the dim color (EMail, EFTP; plain
   dim in EUpdate; none in ECal and EContact) with a rule under them. In EFTP they sort (name, size, date; the
   sorted one has an arrow, `\x01` up or `\x02` down; a second click on the same column reverses, `opt.sort ^
   8`); in EMail and EUpdate they are labels only. **Column titles are bold dim everywhere a list has them** (EUpdate's
   plain dim changes); click to sort stays EFTP's. EPlay keeps its plain titles as part of design D (D42; `Still
   open`). Decided 9 Nov 2026 (D41, W15).
-- **Divider.** `DIV` = 4 pixels (EMail, EFTP, EUpdate), filled `P_PANEL` in colour and dotted (`vsf_interior 2,
+- **Divider.** `DIV` = 4 pixels (EMail, EFTP, EUpdate), filled `P_PANEL` in color and dotted (`vsf_interior 2,
   style 4`) in mono, between panes; the pane bar of the pane beside it touches it, its frame being the edge
   (5.7). It can be grabbed 3 pixels either side of the drawn 4 (10 in all); over it the pointer is the flat
   hand (`FLAT_HAND`), in EFTP and EUpdate only while the window is on top and no job runs. A drag draws a
@@ -181,8 +181,8 @@ uses the AES's slider column; one click, one step). In detail, all in `common/ui
   **The row heights stay as listed.** Decided 9 Nov 2026 (D36, W8). Nothing in a row is bold or
   light unless it means something: a row's bold or light text cost a stock Falcon four times plain text
   (`eupdate/ui/lists.c:cell`).
-- **Selected row:** the whole row width filled with `P_SEL` (a blue, 0 471 851 in 256 colours) and its text
-  inverse (white); in mono black with white text. The selection does not change colour when its pane loses the
+- **Selected row:** the whole row width filled with `P_SEL` (a blue, 0 471 851 in 256 colors) and its text
+  inverse (white); in mono black with white text. The selection does not change color when its pane loses the
   keyboard. The row holding the keyboard cursor when it is not selected has a 1-pixel `P_SEL` frame while its
   pane has the keyboard (EFTP `files.c:draw`). Hidden files and similar are light.
 - **Mouse** (timing: 5.8): a click selects the row; **Shift+click** adds or removes that row;
@@ -267,12 +267,12 @@ uses the AES's slider column; one click, one step). In detail, all in `common/ui
 - **A button that opens a menu** (EFTP's Connect, EHypView's See also, Bookmarks and [≡], ECal's [≡]) opens it
   with `popup()` at the button's left edge, just below it (`popup(b->x, b->y + b->h, ...)`); EHypView's Back and
   Forward open the history on the right button, and the right button elsewhere on the bar opens the page's menu.
-- **Disabled:** the AES's `DISABLED` (EFTP, the reference); frame and label in the dim colour (EUpdate); the label
+- **Disabled:** the AES's `DISABLED` (EFTP, the reference); frame and label in the dim color (EUpdate); the label
   dimmed with a pattern (EHypView); ECal and EContact never disable a toolbar button, so W2 does not apply to them. A disabled button
   ignores clicks.
 - **Stop** is the toolbar's last button at the right, enabled only while a job runs; Esc and Undo stop too.
   EFTP's is a `G_BUTTON` "Stop" with the tip "Stop the transfer (Esc)"; EUpdate's the same word in the error
-  colour (`P_ERR`) when enabled, tip "Stop (Esc)"; EWeb's is a picture; EConvert's "Convert" button turns into
+  color (`P_ERR`) when enabled, tip "Stop (Esc)"; EWeb's is a picture; EConvert's "Convert" button turns into
   "Stop" in place; EContact's modal box has "Cancel"; EMail, ECal and EHypView have Esc only.
   **The word is `Stop` for a job and `Cancel` only in a dialog;** EContact's modal box says Cancel today and
   changes. Decided 9 Nov 2026 (D31, W3).
@@ -294,7 +294,7 @@ uses the AES's slider column; one click, one step). In detail, all in `common/ui
 
 ---
 
-## 4. Fonts, text grid, colour roles (guidelines 5.3, the UI parts)
+## 4. Fonts, text grid, color roles (guidelines 5.3, the UI parts)
 
 - **The system font** (`gl_wchar` x `gl_hchar`: 8 x 16 on ST high and VGA, 8 x 8 on ST medium) is the font of
   menus, dialogs, alerts, context menus, the AES's buttons and the About box. **Windows' content** (panes,
@@ -304,18 +304,18 @@ uses the AES's slider column; one click, one step). In detail, all in `common/ui
   (`common/ui/text.h`): TOS draws the system font six times as fast there. Row text is plain; bold is for
   titles, column titles, the pane header and the current period (ECal "Today"); a selected row is inverse,
   never bold.
-- **Roles of colour** (EMail, EFTP and EUpdate `theme.c`; `P_*`): `P_TEXT` near black, `P_DIM` slate grey for
-  sizes, dates, column titles and counts, `P_LINE` rules and frames, `P_PANEL` light grey (dividers, idle
+- **Roles of color** (EMail, EFTP and EUpdate `theme.c`; `P_*`): `P_TEXT` near black, `P_DIM` slate gray for
+  sizes, dates, column titles and counts, `P_LINE` rules and frames, `P_PANEL` light gray (dividers, idle
   headers, bar tracks), `P_HEAD` dark slate (the pane with the keyboard), `P_SEL` blue (the selection), and one
-  or two meaning colours per app (EUpdate `P_NEW` orange and `P_OK` teal, EFTP `P_UP` terracotta and `P_DOWN`
-  green, `P_ERR` red). **256 colours:** pens 16 and up set to these RGB values at start and put back at exit
-  (`theme_init`, `theme_exit`). **16 colours:** the pen nearest by `pen_nearest`, never a fixed number (5.2).
-  **Mono and 4 colours:** `P_PANEL` is pen 0, everything else pen 1, selection inverse. `COLOUR=0` turns colour
-  off. Meaning is never colour alone: "Failed", "New release", "Waiting" are words as well.
+  or two meaning colors per app (EUpdate `P_NEW` orange and `P_OK` teal, EFTP `P_UP` terracotta and `P_DOWN`
+  green, `P_ERR` red). **256 colors:** pens 16 and up set to these RGB values at start and put back at exit
+  (`theme_init`, `theme_exit`). **16 colors:** the pen nearest by `pen_nearest`, never a fixed number (5.2).
+  **Mono and 4 colors:** `P_PANEL` is pen 0, everything else pen 1, selection inverse. `COLOUR=0` turns color
+  off. Meaning is never color alone: "Failed", "New release", "Waiting" are words as well.
   `theme.c` is the family's UI palette. ECal and EContact use the Mac palette on the standard pens, and
-  EContact's `draw.c:sel_color` searches pens 2 to 255 for the colour nearest (120, 400, 880), against 5.2's
-  rule; 16-colour `P_SEL` is (0,0,667) in EFTP and EUpdate and (0,0,533) in EMail. **`theme.c` is the family's palette,
-  with one 16-colour selection colour, (0,0,667) as EFTP and EUpdate have it:** EMail changes, and the hub keeps the
+  EContact's `draw.c:sel_color` searches pens 2 to 255 for the color nearest (120, 400, 880), against 5.2's
+  rule; 16-color `P_SEL` is (0,0,667) in EFTP and EUpdate and (0,0,533) in EMail. **`theme.c` is the family's palette,
+  with one 16-color selection color, (0,0,667) as EFTP and EUpdate have it:** EMail changes, and the hub keeps the
   one `theme.c` (`common/ui/theme.c`, `theme.h`, 10 Nov 2026: six base roles, the app's own handed to `theme_init`). ECal and EContact keep their palette unless decided otherwise; EContact's `sel_color` reads pens 0
   to 15 when next touched (5.2). EPlay's design D (its own pens and selection, plain column titles) stays. Decided
   9 Nov 2026 (D42, W16).
@@ -332,7 +332,7 @@ uses the AES's slider column; one click, one step). In detail, all in `common/ui
 ![EMail About, ST:mono](../screens/about-email-st1.png)
 
 
-Every app has the same About box, drawn by `about_show()` (`common/ui/aboutbox.c`), in the system font, centred
+Every app has the same About box, drawn by `about_show()` (`common/ui/aboutbox.c`), in the system font, centerd
 on the **desk** (not the window), with a 3-pixel shadow; on a multitasking AES it is a window of the AES's
 named "About NAME" (`dlg_open_area`). Rows, top to bottom, with `lh = ch + 1` (`ch + 2` where `ch` is 16) and a
 gap `g` of half a line (halved until the box fits the desk):
@@ -355,9 +355,9 @@ gap `g` of half a line (halved until the box fits the desk):
 
 - **Size:** 50 cells wide, wider when a status line plus 4 cells, or a fine-print line, needs it (never past the
   desk less 2 cells). Name and version are `ABOUT.name`, `ABOUT.version`; the version line reads `Version X.Y`.
-- **Icon:** in colour with 16 colours (`icon16_px`, pens 8 to 15 borrowed while the box is open and restored),
-  256 colours (`icon256_px`, mapped to the pens that have those colours, none lent), else the mono `icon_bits`;
-  drawn from ST RAM; the box is drawn off screen and shown whole (within 200 ms on an ST in colour, Speed).
+- **Icon:** in color with 16 colors (`icon16_px`, pens 8 to 15 borrowed while the box is open and restored),
+  256 colors (`icon256_px`, mapped to the pens that have those colors, none lent), else the mono `icon_bits`;
+  drawn from ST RAM; the box is drawn off screen and shown whole (within 200 ms on an ST in color, Speed).
   The picture is drawn at twice its width, not 32 x 32.
 - **Closes** on Return, Esc, Space, Undo, Help or a click anywhere (`wait_close`). OK is drawn by the box, not a
   `G_BUTTON`.
@@ -365,7 +365,7 @@ gap `g` of half a line (halved until the box fits the desk):
   `common/ui/aboutline.c`; the bullet is `\xF9` with two spaces each side). An app with nothing to say on a
   line leaves it out (EHypView and EPDF have no connection line; EPlay has none yet though it has used the network since phase 7, and gets
   one; its own line is "Playing  •  OUTPUT" or "Not playing", then memory).
-- **Fine print:** the licence line is the box's (`GPL_LINE`); an app adds at most three lines, and only for
+- **Fine print:** the license line is the box's (`GPL_LINE`); an app adds at most three lines, and only for
   other people's work it must credit (EUpdate "Git logo by Jason Long, CC BY 3.0"; EWeb its libraries; EPlay's credits are in `NOTICES.TXT`, and "MP3
   decoded on the Falcon's DSP." is not a credit). No repository address.
 - **Taglines** (one line, at most 44 characters): "E-mail for the Atari ST, TT and Falcon", "File transfer for
@@ -479,8 +479,8 @@ because 5.10 is "How a dialog is run", in [CONTROLS.md](CONTROLS.md).)
      size only), `Skipped`, `Stopped` and `Done`'s size and speed; the running row's text is normal ink): `Waiting`,
      and at +10 cells the item's size. Running: a **bar** `bw` cells wide (16; a third of the state column when that
      has 40 cells or fewer), `ch - 4` high, 2 pixels from the row's top, track `P_PANEL` with a 1-pixel `P_LINE`
-     frame, filled as far as `pct` with `progbar_fill`, in the shared colours (it is a bar per running row, kept by
-     D48; it filled with the direction's colour until then); then one cell and `45%  100/200KB  1.2 MB/s  0:42 left`
+     frame, filled as far as `pct` with `progbar_fill`, in the shared colors (it is a bar per running row, kept by
+     D48; it filled with the direction's color until then); then one cell and `45%  100/200KB  1.2 MB/s  0:42 left`
      (per cent, done/total in one unit, speed, time left; the speed and the time appear after 200 ms and 2 s; D35
      turns the time into `42 s left`). A folder runs as `Listing the folder...` then `Making the folder...`. `Done`
      in green (`P_DOWN`), and at +6 cells `1.2 MB  29 KB/s` (a folder's Done has neither).
@@ -493,7 +493,7 @@ because 5.10 is "How a dialog is run", in [CONTROLS.md](CONTROLS.md).)
    - **While it runs:** the info line shows `Uploading NAME  -  file 3/12, 2:10 left   (Esc stops)` (at most every
      400 ms; the time left only every 10 s). The app takes events between steps (`main.c:ui_poll`) but answers
      only some: the window is redrawn, moved, sized, full, iconified and brought up; `WM_ARROWED` and `WM_VSLID` are
-     not answered, so no pane scrolls (a fault: D37); a menu click does nothing ("not now"; D19 greys the commands
+     not answered, so no pane scrolls (a fault: D37); a menu click does nothing ("not now"; D19 grays the commands
      that would start another job instead); a drop is refused; clicks reach only Stop, and it acts on the press; all
      keys but Esc and Undo are dropped; Esc and Undo stop it (and an Esc held down does not stop the next thing: for
      a second after a stop they are ignored, `keys_flush`); the toolbar's other buttons are disabled; closing the
@@ -502,8 +502,8 @@ because 5.10 is "How a dialog is run", in [CONTROLS.md](CONTROLS.md).)
    - **When it ends:** the info line says it in one sentence (`12 files, 6.2 MB in 3:12  (32 KB/s)  - some
      failed`), a bell after more than 30 s if the user set it, a notification (`Transfers done`, button `Show`,
      4.5) when it took more than 30 s and the window is behind another or an icon. No alert.
-   - **Afterwards the rows stay** until the user clears them. Right-click: `Remove from the list  Del` (left out, not greyed, when nothing is
-     selected and on the running row: it should be greyed, MENUS 3.2), `Retry the failed ones`, `Clear the finished
+   - **Afterwards the rows stay** until the user clears them. Right-click: `Remove from the list  Del` (left out, not grayed, when nothing is
+     selected and on the running row: it should be grayed, MENUS 3.2), `Retry the failed ones`, `Clear the finished
      ones`, `Clear the list` (each greyed when there is nothing to act on), and last `Show server messages  ^L`,
      which reads `Show the transfers  ^L` while the messages are shown. Delete removes the selected row, only when no
      run is going; Up and Down move the selection; the tooltip of a row is its path and its note. **Empty:** `Nothing to transfer.` and two lines
@@ -512,7 +512,7 @@ because 5.10 is "How a dialog is run", in [CONTROLS.md](CONTROLS.md).)
    commands are disabled. The toolbar's Check, Update and Find are disabled, the pointer is the busy bee, Stop (red label) is enabled, Esc and Undo stop, and the
    info line says what is done: `Asking GitHub for its latest release...   (Esc stops)`, then for a download
    `NAME  12 KB of 3.4 MB   (Esc stops)` at most every 250 ms and only for files of 16 KB or more
-   (`job_progress`). The rows carry only the result, in one column and one colour each (`lists.c:state_of`):
+   (`job_progress`). The rows carry only the result, in one column and one color each (`lists.c:state_of`):
    `Not checked` (dim), `No release` (dim), `Failed` (red; the row's tip says why), `Not downloaded` (orange),
    `Current` (teal), `New release` (orange). The summary is the info line (`Check 4: 1 with a new release
    (Update downloads it).`, `Update 2: 2 updated.`, `Stopped.`); a notification when a check by the schedule
@@ -520,7 +520,7 @@ because 5.10 is "How a dialog is run", in [CONTROLS.md](CONTROLS.md).)
 3. **EContact's progress box** (`econtact/ui/field.c:prog_open`, Sync Contact Photos): see CONTROLS.md section
    10; two lines of text (`12 of 340: Maya Carter`, then `About 4 minutes left`: hours, minutes, `About a minute
    left`, `Less than a minute left`; `Working out the time left...` for the first 4 s or 2 items; D35 turns these
-   into `4 min left`), a framed bar (`ch` high, filled in the selection colour, to move to `progbar`) and **Stop**
+   into `4 min left`), a framed bar (`ch` high, filled in the selection color, to move to `progbar`) and **Stop**
    (it says Cancel today: D31); Esc and Undo stop it; it says `Stopping...`. The
    result is an alert (`N photos made.`), or a notification when the window is behind.
 4. **EWeb's and EPDF's status bar** (`eweb/ui/win.c:draw_status`, `epdf/src/gem/textwin.c:bar_compose`): at the
@@ -541,8 +541,8 @@ because 5.10 is "How a dialog is run", in [CONTROLS.md](CONTROLS.md).)
 - A job that took long and finished while the window was hidden is a notification (4.5): EFTP, EUpdate,
   EContact, EWeb; EConvert has none.
 - 5.9's rule is one bar for the whole job, words beside it; EWeb and EPDF do it. **Two written exceptions:** EFTP
-  keeps a bar per running row, drawn with `progbar` in the shared colours (D48), and EConvert keeps its two bars
-  (D34). EContact's one bar in the selection colour moves to `progbar`, and EUpdate has no bar.
+  keeps a bar per running row, drawn with `progbar` in the shared colors (D48), and EConvert keeps its two bars
+  (D34). EContact's one bar in the selection color moves to `progbar`, and EUpdate has no bar.
 - **Formats** (W4). Per cent `45%` (EFTP, EPDF, EPlay) or `45 %` (EConvert). Time left `2:10 left`, `1:02:10
   left` (EFTP), `2 min left`, `20 s left`, `3 h` (EPDF `bar_compose`), `45 %, 2 min left` (EConvert), `About 4
   minutes left` (EContact). Sizes `980 B`, `12 KB`, `1.4 MB`, `120 MB` (EFTP `size_str`) or `980 bytes` (EUpdate
@@ -564,7 +564,7 @@ the iconifier.
   left` under each (D35 turns that into `45%, 2 min left`); Esc stops; files dropped (`dd_message`) and VA_START add to
   the batch; a failed file stays and the converted ones leave the list; the Gateway's three phases in the file's line
   (`Sending to the Gateway... 120 KB`, `The Gateway is converting...`, `Receiving from the Gateway... 80 KB`). Window:
-  `NAME | CLOSER | MOVER`, fixed 58 x 21 cells of an AES object tree, title ` EConvert VERSION `, centred or at
+  `NAME | CLOSER | MOVER`, fixed 58 x 21 cells of an AES object tree, title ` EConvert VERSION `, centerd or at
   `WINDOW=x,y`; menus Desk, File, Help; keys ^O add, ^R convert, ^, settings, ^U and ^Q quit, Return converts, Esc
   stops, Help the guide.
 - **B2 still lacks, by EPDF's list of 9 Nov** (D34 does not say whether they are wanted): the version in the title, an
@@ -613,7 +613,7 @@ Cells of the app's font (`cw` x `ch`). "Pane bar" is `common/ui/panebar.c`; "AES
 | Window | as EMail; title ` EUpdate `; minimum 50 x 16 |
 | Toolbar | `ch + 8`: `[Check] [Update] [Find...]  note ... [Hebrew badge] [Stop]`, hand-drawn, act on press after an 80 ms inverse flash; note `2 new releases` (orange) / `Following 5` / `Find a repository to follow`; tips `Ask GitHub for the latest releases of the repositories (^R)`, `Download the newer releases: of those selected, else of all (^D)`, `Find repositories by name, or owners and their repositories (^F)`, `Stop (Esc)` |
 | Panes | **Repositories followed** (top) over **Find** results (bottom), divider 4 px, `PANE=`; the larger has the AES slider |
-| Rows | `ch`; columns `Repository` (name, 12 to 30 cells), `Have` 12, `Latest` 12, `State` 15, `Folder` (the rest, if 12 or more); titles plain dim with a rule; state words and colours in 8.1 |
+| Rows | `ch`; columns `Repository` (name, 12 to 30 cells), `Have` 12, `Latest` 12, `State` 15, `Folder` (the rest, if 12 or more); titles plain dim with a rule; state words and colors in 8.1 |
 | Selection | click selects, Shift+click toggles (no Control range), double click opens Get info, Up/Down, Return, Delete (Unfollow), Insert (context menu), Tab to the other list; `repos_select_all` for ^A |
 | Other | job: info line and Stop, 8.1; drop: text, a repository address; `MAIN=`, `PANE=`, `FOLDER=`, `FONT=`; iconified `busy` or `N new` |
 
@@ -622,7 +622,7 @@ Cells of the app's font (`cw` x `ch`). "Pane bar" is `common/ui/panebar.c`; "AES
 |---|---|
 | Window | `KIND` as EMail; title ` ECal ` (the date when iconified); minimum 40 x 14; the AES slider scrolls the view |
 | Toolbar | `ch + 8`: `[calendar-list icon] [<] [Today] [>]  PERIOD TITLE  [Day] [Week] [Month] [Year] [+] [Refresh] [≡]`; hand-drawn, pressed = inverse, act on release; the current view's button inverse; D W M Y under 70 cells; no tooltips on buttons |
-| Panes | calendar list (22 cells, at most a third; account headers, a tick box in each calendar's colour, rows `ch + 2`; a small month below it, 21 cells wide) and the view; no divider; hide with the button or ⇧^S |
+| Panes | calendar list (22 cells, at most a third; account headers, a tick box in each calendar's color, rows `ch + 2`; a small month below it, 21 cells wide) and the view; no divider; hide with the button or ⇧^S |
 | Other | `WIN_X/Y/W/H`, `VIEW=`, `SIDEBAR=`, `FONT_ID=`, `FONT_PT=`; iconified the date `Oct 14`; tooltip on an event: title bold, when |
 
 ### EContact 1.82 (`ui/win.c`, `list.c`, `sidebar.c`, `card.c`)
@@ -637,7 +637,7 @@ Cells of the app's font (`cw` x `ch`). "Pane bar" is `common/ui/panebar.c`; "AES
 ### EHypView 1.39 (`src/gem/ehypview.c`, `toolbar.c`, `libwin.c`)
 | Part | As built |
 |---|---|
-| Viewer window | `WKIND` with horizontal and vertical sliders; title ` DATABASE - PAGE `; info line the status or the hypertext's path; minimum width 16 system cells, height 6 rows + head; opens centred at 3/4 of the desk's height |
+| Viewer window | `WKIND` with horizontal and vertical sliders; title ` DATABASE - PAGE `; info line the status or the hypertext's path; minimum width 16 system cells, height 6 rows + head; opens centerd at 3/4 of the desk's height |
 | Toolbar | `ch + 8` in the system font: `[<] [>] [house] [<] [Contents] [>] [Index] [See also] [Library] [Bookmarks] ... [≡]`; drawn arrows and house; hand-drawn, pressed inverse (`scr_xor`), act on release; buttons dropped in a fixed order when narrow; tips through BubbleGEM where it runs, else a box after 1 s |
 | Tabs | a strip under the toolbar when more than one tab |
 | Library window | ` Hypertexts `, `LKIND` without `WM_BOTTOMED`; outline or two panes (`LIBRARY=`, `PANECOLS=`), a search line, Up/Down/Left/Right |
@@ -660,8 +660,8 @@ Cells of the app's font (`cw` x `ch`). "Pane bar" is `common/ui/panebar.c`; "AES
 ### EPlay 1.10 (`ui/main.c`, `bar.c`, `list.c`)
 | Part | As built |
 |---|---|
-| Window | `NAME CLOSER MOVER INFO SIZER VSLIDE UPARROW DNARROW` (no fuller, no iconifier yet: both come with a saved place, D47); title ` EPlay `; 56 cells wide fixed, height in whole rows (list 3+ rows); mini player `NAME CLOSER MOVER` only; centred a third of the way down; **no place saved yet**; info line `Playing 2 of 6 · Falcon 49.1 kHz` |
-| Bar | `4 * ch + 4` high, its own colours (pens 16 to 22, design D, decided 3 Nov), its own drawn controls (Previous, Play/Pause, Next, position and volume; shuffle and repeat are in the Play menu and there is no Stop button), cover art |
+| Window | `NAME CLOSER MOVER INFO SIZER VSLIDE UPARROW DNARROW` (no fuller, no iconifier yet: both come with a saved place, D47); title ` EPlay `; 56 cells wide fixed, height in whole rows (list 3+ rows); mini player `NAME CLOSER MOVER` only; centerd a third of the way down; **no place saved yet**; info line `Playing 2 of 6 · Falcon 49.1 kHz` |
+| Bar | `4 * ch + 4` high, its own colors (pens 16 to 22, design D, decided 3 Nov), its own drawn controls (Previous, Play/Pause, Next, position and volume; shuffle and repeat are in the Play menu and there is no Stop button), cover art |
 | List | rows `ch + 4`; page = full rows |
 
 EPlay's design D is decided 3 Nov: its own palette (pens 16 to 22) and 56 columns wide. The hub read
@@ -677,8 +677,8 @@ rules out a saved place. They are added (D47, W13); the palette and the fixed wi
 ### EConvert (`epdf/src/econv/econvert.c`)
 | Part | As built |
 |---|---|
-| Window | `NAME CLOSER MOVER`, fixed 58 x 21 cells made of an AES object tree; title ` EConvert VERSION `; centred or at `WINDOW=x,y`; menus Desk, File, Help (B2 on EPDF's `ui-family` adds the iconifier, a per-file list and Settings under Options: D34) |
-| Controls | `Add files...`, `Add folder...`, `Clear`; `Write to...`; radio groups `Whole pages` None/Mono/Mono and colour, `Photos` 256 colours (fast)/JPEG (small), `Convert on` This Atari/Gateway; `Convert` (Stop while running); two bars; a count line |
+| Window | `NAME CLOSER MOVER`, fixed 58 x 21 cells made of an AES object tree; title ` EConvert VERSION `; centerd or at `WINDOW=x,y`; menus Desk, File, Help (B2 on EPDF's `ui-family` adds the iconifier, a per-file list and Settings under Options: D34) |
+| Controls | `Add files...`, `Add folder...`, `Clear`; `Write to...`; radio groups `Whole pages` None/Mono/Mono and color, `Photos` 256 colors (fast)/JPEG (small), `Convert on` This Atari/Gateway; `Convert` (Stop while running); two bars; a count line |
 
 ---
 

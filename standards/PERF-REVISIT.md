@@ -91,7 +91,7 @@ speed is the focus again.
   270 -> 280, the mini player window 140 -> 155, VGM Settings closed 75 -> 90; faster: VGZ start under NVDI
   2585 -> 2550, VGM Play let go 180 -> 155. STE: no row slower. Accepted as the feature's cost
   (14 Nov).
-- **EHypView 2.3** (the Window menu; colour_pick on muls.w, which had evicted __mulsi3 from the 68030's
+- **EHypView 2.3** (the Window menu; color_pick on muls.w, which had evicted __mulsi3 from the 68030's
   cache: the Falcon's picture rows level with 2.2 or faster): slower in both of two pairs, cause not found:
   the ST start +15 (the bar's one more title), Tab to a link ST:mono +10 and Falcon-4:256 NVDI +25/+30, the
   full-text key ST:mono +10, IMAGES.HYP's line ST:mono +10/+15, drawn ST:med +10, start NVDI +10, the
@@ -109,7 +109,7 @@ speed is the focus again.
 - **EPDF 2.26** (libjpeg's monitor every 16 MCUs and a turn before the DSP's start, AERA-Atari 30d7f2c): View
   > Pages' progressive photo page +70-75 ms (0.8 %) for its longest stretch 245 -> 70. Accepted
   before the release, in EPDF's session (14 Nov).
-- **common's planar copy** (scr_rows, scr_put: each 16-pixel group's planes together, for the colour lines
+- **common's planar copy** (scr_rows, scr_put: each 16-pixel group's planes together, for the color lines
   reported in a scroll): ECal's scroll step Falcon-4:256 NVDI 40 -> 55 ms, Falcon-4:16 20 -> 30, in Hatari. Accepted
   (14 Nov). Each app that takes it pairs its own scroll rows.
 - **ClaudeST 2.10** (Write a log, the 6.5 rule): Settings opened on the ST 230 -> 250-260 ms (one row more,
@@ -213,10 +213,10 @@ Lesson: the group must come from a profile of the 68030 build, and a group that 
   Nov 2026 (the hub's recommendation). Revisit with EPlay's full sync of common.
 - **EWeb 1.17's memory phase ended short of its target** (decided 16 Nov 2026, the hub's recommendation): the news
   page's peak -433 KB (drawbench), but after two earlier pages it doesn't fit whole on a 4 MB Falcon at 256
-  colours under NVDI; the target restated as the news page whole as the first page after start. Left: the
+  colors under NVDI; the target restated as the news page whole as the first page after start. Left: the
   display list in pieces, finer sheet pruning.
 - **EPDF on `Falcon-4:256`:** a line, a line up, a line while reading and Select all at 70-80 ms are under the
-  80 ms row decided for a whole-window move or invert in 256 colours (16 Nov 2026; guidelines, Speed).
+  80 ms row decided for a whole-window move or invert in 256 colors (16 Nov 2026; guidelines, Speed).
 
 - **EPlay 1.42** (the XBIOS's sound alone with no interrupt, mxPlay's way): with one pad round (14 pads, every
   text section at 1.41's place mod 256), `Falcon-4:256` NVDI started with a WAV playing 675 -> 695/700 and
@@ -260,14 +260,14 @@ Lesson: the group must come from a profile of the 68030 build, and a group that 
   View menu's Page strip item (as decided) and two returns with no AES or VDI call, each under a tick. Judged by the
   hub, 15 Nov 2026: the start as a whole is unchanged.
 
-- **EWeb 1.14 and 1.15, `Falcon-4:256` with NVDI: a measuring artefact, not a regression** (hub, 15 Nov 2026). On
+- **EWeb 1.14 and 1.15, `Falcon-4:256` with NVDI: a measuring artifact, not a regression** (hub, 15 Nov 2026). On
   the 4 MB Falcon the news page sits at the edge of memory, and font.c marked a face it couldn't read for want of
   memory as failed for good: no glyphs, its lines measured short (page height 14577 against 17601). 1.14 as
   released fell on that side, 1.15 didn't, by a few hundred bytes free at start. So 1.14's news-page and scroll
   rows there (a page scrolled 355, an arrow held 520) were measured on a page without its text; 1.15's (390,
-  645) are the true figures, and 1.14's c2p gain under NVDI (415 -> 360) is partly the artefact. Falcon-4:16 (the
+  645) are the true figures, and 1.14's c2p gain under NVDI (415 -> 360) is partly the artifact. Falcon-4:16 (the
   page's height the same both ways) stands. Fixed in EWeb 1.16 (a face short of memory tried again); speed.py
-  checks the news page's height from then on. Optimising decided (15 Nov): measured against 1.15.
+  checks the news page's height from then on. Optimizing decided (15 Nov): measured against 1.15.
 
 - **EPlay 1.43** against 1.42 (crash.c's interrupt-time guard, cd4bc7a; the SSI-miss counter; Output DSP's
   volume on the samples), `Falcon-4:16`: started with a CD-quality WAV playing 610 -> 635 in three pairs out of
@@ -276,7 +276,7 @@ Lesson: the group must come from a profile of the 68030 build, and a group that 
   so the CT60 tester got the disk-safety fix at once. To look at in 1.44: data placement (a pad for .data/.bss,
   as EPDF 2.36's EP_PAD_L_DATA did for its Copy).
 
-- **EWeb 1.19** against 1.18 (a picture's flat areas snapped to the page's own colours at 256 colours, the
+- **EWeb 1.19** against 1.18 (a picture's flat areas snapped to the page's own colors at 256 colors, the
   white-dots fix; common 1c01cfd), A B B A, minimum: the news page on `Falcon-4:16` 814 -> 820, `Falcon-4:256`
   with NVDI the home page 644 -> 650 and the sample page 559 -> 565, a tick and a hair each: the snap tables'
   cost (img.c `img_page_colours`, `var_snap`). Accepted, 17 Nov 2026. To look at: the
@@ -334,7 +334,7 @@ Lesson: the group must come from a profile of the 68030 build, and a group that 
   paired against 2.11, 18 Nov 2026.
 - **EUpdate 2.09** against 2.08, `Falcon-4:256` with NVDI: the start 480 -> 490. Timed with MFP timer C, 2.09's
   start code is 1.3 ms faster; the tick's phase. Accepted 17 Nov 2026.
-- **2344fcf's scroll copy (the colour-line fix, accepted 14 Nov)** as the apps took it: EFTP 2.12 the local
+- **2344fcf's scroll copy (the color-line fix, accepted 14 Nov)** as the apps took it: EFTP 2.12 the local
   line scroll 60 -> 70 (`Falcon-4:256` NVDI); EMail 2.21 a line down the letter 35 -> 50 (at its limit), the list's
   page 90 -> 105, Find left 50 -> 60; ClaudeST 2.11 a line 60 -> 75, a streamed piece 90 -> 105, a slice
   125 -> 135, a row pressed <20 -> 20 (`Falcon-4:256` NVDI), a line 45 -> 50-55 (`Falcon-4:16`). To do in common: planar_rows as fast as the VDI's copy under NVDI.
@@ -439,7 +439,7 @@ Lesson: the group must come from a profile of the 68030 build, and a group that 
 - **ECal 2.58** (the stock Falcon's line scroll in two turns where a step fits 50 ms; 22 Nov 2026) against 2.57: the
   start, Falcon-4:16 longest stretch 70 -> 80 ms and picture 1055 -> 1090-1115, Falcon-4:256 with NVDI 85 -> 95,
   ST:mono picture 3445 -> 3460-3475; no new code runs there, the calendar list's drawing moved with win.c (50 -> 55
-  ms). Accepted (22 Nov 2026). To look at: the list's drawing back at its old places. The line scroll in 256 colours
+  ms). Accepted (22 Nov 2026). To look at: the list's drawing back at its old places. The line scroll in 256 colors
   under NVDI stays at 80 ms (the rows' move alone 55-60): a faster move there is its own job.
 
 - **ClaudeST 2.15** (the family rules not yet met; 22 Nov 2026) against 2.14: the start on Falcon-4:256 with NVDI
@@ -455,15 +455,15 @@ Lesson: the group must come from a profile of the 68030 build, and a group that 
   its page 185 / 190 on the STs (365): a line there is a picture line of 48-80 px, the row move alone 25-30 ms of
   an 8 MHz ST's. Accepted (23 Nov 2026). To look at when speed is the focus: the picture pages' lines.
 
-- **EContact 2.16** (the photos in their own 64 colours, guidelines 5.2; PIC.OVL 1.5's quant job; the overlay on a
+- **EContact 2.16** (the photos in their own 64 colors, guidelines 5.2; PIC.OVL 1.5's quant job; the overlay on a
   256-byte boundary; 25 Nov 2026) against 2.15: the reference configuration, "let go: its card" 40 -> 50 ms,
-  only while the photo's own colours are held (with PIC.OVL 1.3 it stays 40); the card's bands sit at about
+  only while the photo's own colors are held (with PIC.OVL 1.3 it stays 40); the card's bands sit at about
   35-40 ms each, so a few ms of placement inside draw.o flips the row. The books read on Falcon-4:16 85 -> 70.
   Accepted (25 Nov 2026: ship as it is).
 
-- **EWeb 1.26** (the top-20 layout fixes, the bar's blues, colours given back when not on top, the Drive page;
+- **EWeb 1.26** (the top-20 layout fixes, the bar's blues, colors given back when not on top, the Drive page;
   25 Nov 2026) against 1.25, padded to 1.25's places: Falcon-4:16, the pictures page's finished picture
-  384 -> 390 and its stretch 385 -> 390, the softer picture colours' CPU rows (pic.c row_many_soft) for
+  384 -> 390 and its stretch 385 -> 390, the softer picture colors' CPU rows (pic.c row_many_soft) for
   pictures the DSP doesn't dither, chosen 22 Nov. Falcon-4:256 with NVDI, the news page on a 4 MB Falcon: 1.25
   dropped its styles for memory (an unstyled list, 16,358 px), 1.26 keeps them (headings and cards, 9,332 px;
   css 185 KB against 47 KB) and draws more: loaded 490 -> 885, page scrolled 395 -> 755, line 75 -> 150,
@@ -478,7 +478,7 @@ Lesson: the group must come from a profile of the 68030 build, and a group that 
   0.1-0.4 % of instructions on every view, the rest TOS's time between slices. ST:mono's day view is two-mode
   in 2.58 itself (960-1035). Accepted (25 Nov 2026: release as it is).
 
-- **EPlay 1.57** (256 colours leave the system palette alone, the bar on the screen's nearest pens; 24 Nov 2026)
+- **EPlay 1.57** (256 colors leave the system palette alone, the bar on the screen's nearest pens; 24 Nov 2026)
   against 1.56, Falcon-4:256 with NVDI: started with 8 files 740 -> 755, About 370 -> 385, a Mega Drive VGM's
   start 2,370 -> 2,385. EPlay's timed draw parts match 1.56 to 0.1 ms and every symbol sits at 1.56's place mod
   256; the same build drawing in 1.56's pens 16-22 reads 735, so the 15 ms is NVDI drawing in the screen's

@@ -28,7 +28,7 @@ as MAC/65's two passes need. No shared file includes another.
 
 | File | What it does | Before the include | Bytes |
 |---|---|---|---|
-| `AXEQU.M65` | The OS's addresses under the Atari's own names (DOSINI, ICCOM, CIOV ...), CIO's commands and modes as `AXOPEN`, `AXGETCHR`, `AXOPNIN` ..., the family's colours. Include it first. | | 0 |
+| `AXEQU.M65` | The OS's addresses under the Atari's own names (DOSINI, ICCOM, CIOV ...), CIO's commands and modes as `AXOPEN`, `AXGETCHR`, `AXOPNIN` ..., the family's colors. Include it first. | | 0 |
 | `AXLOAD.M65` | The load check (4.2): an init segment that refuses to load over DOS or past MEMTOP, says why on E: and goes back to DOS | `AXLOW`, `AXHIGH`, `*=` where it goes, the messages `AXLOWM` and `AXROOMM` | 64, used once |
 | `AXRESET.M65` | RESET back into the program (3.3): `AXSTART` at the start, `AXQUIT` before every way out; RESET runs DOS's init, then `AXWARM` | `AXWARM` | 48 |
 | `AXFONT.M65` | The family font (5.3), just below the screen as EDOS had it. `AXFONT` (X: an IOCB×16): the first call reads D:AERA.FNT to page (RAMTOP-8) AND $FC and selects it; later calls (after RESET) only set CHBAS. No file, a short one or no room keeps the ROM font. C=0 when it is AERA.FNT; `AXFPG` is the page ($E0: the ROM's). `AXFROM`: the ROM font, before going back to DOS | `AXFMIN`: the lowest page the font may take, above the program's own memory | 133 |

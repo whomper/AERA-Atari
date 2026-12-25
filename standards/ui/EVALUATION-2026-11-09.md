@@ -41,7 +41,7 @@ Nine of ten apps answered; EPDF is pending. Of the 100 rows in DEVIATIONS, 8 wer
 | D16 | EFTP's Insert ticks the row (as the TOS desktop); keep it? EFTP then has no keyboard way to its context menu | EFTP | Keep, and write it in 3.2 | R |
 | D17 | Insert opens the context menu where it does nothing (3.3 is a "must") (MD20) | EMail, ECal, EContact, EWeb (half a day each) | Add it | R |
 | D18 | Tooltips on every toolbar, the delay, a shared `tooltip.c` with BubbleGEM (MD21) | 0.7 s: EMail, EFTP, EUpdate, ECal. 1 s with BubbleGEM: EHypView. None: EContact, EPDF, EPlay. EWeb says its status bar already names the hovered button | Yes, 0.7 s, shared code | ? |
-| D19 | During a job, grey the menu commands or leave them live and ignore the choice? | EUpdate greys; EFTP greys nothing and ignores the choice | Grey them (the rule); EFTP changes | R |
+| D19 | During a job, gray the menu commands or leave them live and ignore the choice? | EUpdate grays; EFTP grays nothing and ignores the choice | Gray them (the rule); EFTP changes | R |
 | D20 | Select all in EContact, which has no Edit menu (MD12 against MG17) | Contact menu | Keep it there | R |
 | D21 | Give EPlay's playlist multi-select, so Select all and Delete several make sense? | Single-select | Yes (M) | ? |
 
@@ -49,9 +49,9 @@ Nine of ten apps answered; EPDF is pending. Of the 100 rows in DEVIATIONS, 8 wer
 
 | D | Question | Today (apps) | Recommendation | R/? |
 |---|---|---|---|---|
-| D22 | A black title band in every dialog (C4) | Band everywhere: EUpdate, EWeb. Four dialogs: EFTP. One: EMail. A text line: EPlay, EHypView asks. Centred bar and double frame: ECal, EContact. Heading inside: ClaudeST. None: Font, Languages | Band in every dialog; in a window the window's name replaces it | R |
+| D22 | A black title band in every dialog (C4) | Band everywhere: EUpdate, EWeb. Four dialogs: EFTP. One: EMail. A text line: EPlay, EHypView asks. Centerd bar and double frame: ECal, EContact. Heading inside: ClaudeST. None: Font, Languages | Band in every dialog; in a window the window's name replaces it | R |
 | D23 | Bitmap tick for on/off, radio buttons for one of several (C5) | Drawn box: ECal, EContact. Toggle button: EMail `d_check`. Ticks as radios: EUpdate | The rule as written | R |
-| D24 | One of several: radio buttons or a pop-up? CONTROLS 4 cites EPlay's radios, 6.1 uses pop-ups; the engine cannot grey one choice, EPlay greys FDI and DSP when the machine lacks them | Radios: EMail, EFTP, EPlay, ClaudeST. Pop-up: ECal | Radios for up to four choices, a pop-up above; the engine learns to grey a choice (hub's proposal) | ? |
+| D24 | One of several: radio buttons or a pop-up? CONTROLS 4 cites EPlay's radios, 6.1 uses pop-ups; the engine cannot gray one choice, EPlay grays FDI and DSP when the machine lacks them | Radios: EMail, EFTP, EPlay, ClaudeST. Pop-up: ECal | Radios for up to four choices, a pop-up above; the engine learns to gray a choice (hub's proposal) | ? |
 | D25 | Keyboard reach: Space ticks, arrows move in lists, between radios and Settings pages (C6) | Text fields only, in every app | The rule as written (cost: H EMail and ECal, M EFTP and ClaudeST) | R |
 | D26 | Button width 10 (C2) | EPlay, Font, Languages 9; EFTP "Already there" 12 | 10, wider only if the label needs it | R |
 | D27 | Pop-up opens with the ticked row over its button (C8) | Over: EHypView. Top-left: EFTP, ECal, EContact. Below: EMail Translate, EPlay Add files | Over the button (most apps do the other) | R |
@@ -65,22 +65,22 @@ Nine of ten apps answered; EPDF is pending. Of the 100 rows in DEVIATIONS, 8 wer
 |---|---|---|---|---|
 | D31 | `Stop` for a job, `Cancel` only in a dialog (W3) | Stop: EFTP, EUpdate; picture: EWeb; Cancel in a box: EContact | The rule | R |
 | D32 | Stop in a job acts on the press, not the release | EFTP: while a run goes, clicks reach only Stop and it acts on the press. EUpdate's whole toolbar acts on the press | Write Stop as the one exception to "act on release", or change EFTP (EFTP offers both) | ? |
-| D33 | Hand-drawn toolbar buttons that sink while held and act on release: acceptable? (W1 look) | ECal, EContact, EHypView, EWeb (yours, 24 Oct); EFTP, EConvert use AES buttons | Accept; behaviour is the rule, new toolbars copy EFTP | ? |
+| D33 | Hand-drawn toolbar buttons that sink while held and act on release: acceptable? (W1 look) | ECal, EContact, EHypView, EWeb (yours, 24 Oct); EFTP, EConvert use AES buttons | Accept; behavior is the rule, new toolbars copy EFTP | ? |
 | D34 | EConvert's layout, WINDOWS 8.3 (W26) | A proposal built from existing parts | Adopt it | ? |
 | D35 | Job formats (W4) | `45%` / `45 %`; `2 min left` / `About 8 minutes left`; `980 bytes` / `12 KB` | EFTP's `45%` and sizes, EPDF's `2 min left` | R |
 | D36 | Row heights (W8) | `ch`, `ch+2`, `ch+4`, two lines (EHypView outline) | No change | R |
 | D37 | Which pane the window's arrows scroll; is a wheel wanted? (W9) | EContact: pane under the pointer; others: the slider pane; no `WM_WHEEL` anywhere | One rule (pane under the pointer, else the slider pane); wheel only if you want it | ? |
 | D38 | Minimum window sizes (W10) | Six different; open check differs from `WM_SIZED` in EFTP, ECal, EContact | Content-bound; a toolbar window wide enough for its buttons | R |
-| D39 | First-run place (W11) | Inset: ECal, EContact. 3/4 high, centred: EHypView viewer. Centred: EPlay | Whole desk for a main window, centred for a small fixed one | R |
+| D39 | First-run place (W11) | Inset: ECal, EContact. 3/4 high, centerd: EHypView viewer. Centerd: EPlay | Whole desk for a main window, centerd for a small fixed one | R |
 | D40 | Info line or status bar (W12) | Status bar: EWeb, EPDF. Sidebar foot: ClaudeST | Both stay; a bar where there is a progress line | R |
 | D41 | Column titles bold dim (W15) | EUpdate plain dim | Bold dim; sorting stays EFTP's | R |
-| D42 | Palette: one for ECal and EContact? One 16-colour `P_SEL` (EMail 533, EFTP and EUpdate 667)? EPlay's own selection pen and plain column titles (design D) | W16 | `theme.c` is the family's; EPlay's design D stays unless you say | ? |
+| D42 | Palette: one for ECal and EContact? One 16-color `P_SEL` (EMail 533, EFTP and EUpdate 667)? EPlay's own selection pen and plain column titles (design D) | W16 | `theme.c` is the family's; EPlay's design D stays unless you say | ? |
 | D43 | INF keys: `WINDOW=x,y,w,h`, `PANES=`, `FONT=name,points` (W18) | Several forms; EHypView uses `FONT=` and `POINT=`; ClaudeST also `HEBFONT=` | The focus apps' form; the rest when they next move | R |
 | D44 | May a moving app read the old keys once, so the user keeps window and font? 6.1 says no compatibility code | ECal and EHypView ask | Yes, once | ? |
 | D45 | ⇧^S hides the sidebar only where it can be hidden (W20) | ECal, EContact | Text as written | R |
 | D46 | A list beside a text field: the field keeps the letters; Tab moves to the list; Up/Down scroll the conversation | ClaudeST contradicts the list keys of 2.2 | Write it as a rule for such windows | ? |
 | D47 | EPlay's fuller, iconifier and saved place: design D never ruled them out (DESIGN.md line 1104 lists fuller and iconifier). Confirm they are added (W13, W27) | EPlay | Add (H) | R |
-| D48 | EFTP's bar per running row against 5.9's one bar per job (C22) | EFTP, own colours | Keep a bar per row, drawn with `progbar` | ? |
+| D48 | EFTP's bar per running row against 5.9's one bar per job (C22) | EFTP, own colors | Keep a bar per row, drawn with `progbar` | ? |
 
 ### Other
 
@@ -107,7 +107,7 @@ W = the text was wrong; C = right in substance, a list or number changes.
 | 4 | MG1, MD5; MENUS 1.5 | EUpdate 2.01 removed the Hebrew keyboard item and 2.02 the "Start with the Hebrew keyboard" tick and `HEBREW=`. Released, not "unreleased on main". Basis is now 2.02 | EUpdate | C |
 | 5 | MENUS 2.2 (last of ClaudeST) | "F1 to F5 crash on purpose": the keys are F1, F2 and F5 (`crash.c`, `crash_test`) | ClaudeST | W |
 | 6 | MENUS 2.2 (Other keys) | "Undo does nothing in ClaudeST": in its dialogs Undo is Cancel | ClaudeST | C |
-| 7 | MENUS 1.3 (job running) | EFTP greys no menu item; it drops the choice ("not now"). EUpdate disables commands and drops other keys and menu choices | EFTP, EUpdate | W |
+| 7 | MENUS 1.3 (job running) | EFTP grays no menu item; it drops the choice ("not now"). EUpdate disables commands and drops other keys and menu choices | EFTP, EUpdate | W |
 | 8 | MD17; MENUS 1.8 | "Dropped only in EContact": common's `dlg_evnt` (`dialog.c` `dlg_evnt_`) does not drop a menu choice made while a window dialog is open: a message the caller did not ask for goes to `keep_msg` and is sent back when the dialog is gone, so EMail is right that it runs afterwards (read by the hub, 9 Nov). Only EContact drops it (`menu_drop`). The title is not set normal by `dlg_evnt`. The hub fix (MD17) is to drop it and call `menu_tnormal` in `dlg_evnt` for every app | EMail, EUpdate, EContact (hub read `dialog.c`) | W |
 | 9 | MG15; MENUS 4 | ECal also has dialog tips (`field.c`, `tip_put`, `tip_for`; one per list item, 500 ms; the People field in New Event shows the address). Events: 700 ms, two lines. No toolbar tips | ECal | C |
 | 10 | MD19; MENUS 3.2 | Add EUpdate `Copy name ^C` against the bar's `Copy`; its `Check for a release` is deliberate. EMail's `Reply to all ^E` is a real alias (fine); `Mark as unread ^U` is the error | EUpdate, EMail | C |
@@ -119,7 +119,7 @@ W = the text was wrong; C = right in substance, a list or number changes.
 | 16 | C16 apps | Not only EWeb, EPDF, EPlay: EMail, EHypView and EUpdate also lack `-DDLG_CLICK` (EMail links `click.o` since 2.13). EContact's own dialogs already ask one click; only the Font dialog is affected | EMail, EHypView, EUpdate, EContact | C |
 | 17 | C19; CONTROLS 8 | `Replace \| Cancel` padded is not in EFTP (only a lone OK is padded) nor in EWeb; it is in EPlay's failure alerts. EWeb's `confirm()` (` OK \|Cancel`) and EHypView's ` Keep \|Change` are padded oddly | EFTP, EWeb, EPlay, EHypView | W |
 | 18 | C21 apps | Add EPlay (a bad Gateway port is silently set to 8580) | EPlay | C |
-| 19 | W1; WINDOWS 3 | The row mixes look and behaviour. Behaviour is right (sinks while held, acts on release) in ECal, EContact (since 1.76), EHypView (since 1.38, `press_track`) and EWeb; only the AES `G_BUTTON` look differs. Wrong behaviour: EUpdate and EMail's editor bar (press after a flash) and EFTP's Stop in a job (press). EWeb joins the "acts on release" list | ECal, EContact, EHypView, EWeb, EFTP | W |
+| 19 | W1; WINDOWS 3 | The row mixes look and behavior. Behavior is right (sinks while held, acts on release) in ECal, EContact (since 1.76), EHypView (since 1.38, `press_track`) and EWeb; only the AES `G_BUTTON` look differs. Wrong behavior: EUpdate and EMail's editor bar (press after a flash) and EFTP's Stop in a job (press). EWeb joins the "acts on release" list | ECal, EContact, EHypView, EWeb, EFTP | W |
 | 20 | W2; WINDOWS 3 | ECal and EContact never disable a toolbar button; the row does not apply | ECal, EContact | W |
 | 21 | W6; WINDOWS 2.2 | EContact has Home and Clr/Home and lacks Shift+Up/Down. EFTP has both, but a Shift page moves `rows`, its bars `rows - 1`: one app, two sizes | EContact, EFTP | W |
 | 22 | W25; WINDOWS 7 | EMail's `Open\|Later` (a message) and ECal's `Show\|Later` already fit "Show a window, Open a thing". Only EUpdate and EContact differ | EMail, ECal, EUpdate, EContact | C |
@@ -128,7 +128,7 @@ W = the text was wrong; C = right in substance, a list or number changes.
 | 25 | WINDOWS 9 (ClaudeST), 4 | ClaudeST also has the iconifier (`icon_kind`, SMALLER on AES 4); its Hebrew badge also sits beside text-dialog fields | ClaudeST | C |
 | 26 | WINDOWS 5 | EPlay's "MP3 decoded on the Falcon's DSP." is not a credit (credits are in NOTICES.TXT). EPlay's About has no connection line though it uses the network since phase 7 | EPlay | C |
 | 27 | WINDOWS 1.1 (INF keys) | EHypView keeps `FONT=name` and `POINT=pt` (two keys) and `PANECOLS=`, not `FONT=name,pt` | EHypView | W |
-| 28 | WINDOWS 8.1, EFTP (a-f) | (a) Dim only for Waiting (with size), Skipped, Stopped, and Done's size and speed; the running row's text is normal ink. (b) The arrow is drawn half a cell in, the folder icon at 1.5 cells. (c) Waiting shows a size only for a file of known size; a folder's Done has no size or speed. (d) `Remove from the list Del` is left out, not greyed, when nothing is selected or on the running row; the last entry is `Show the transfers ^L` while messages are shown; Delete removes the selected row only when no run is going. (e) During a run `WM_ARROWED` and `WM_VSLID` are not answered (no pane scrolls), all keys but Esc and Undo are dropped, Stop acts on the press. (f) The header's time left is the whole run's, the row's is the file's | EFTP | W |
+| 28 | WINDOWS 8.1, EFTP (a-f) | (a) Dim only for Waiting (with size), Skipped, Stopped, and Done's size and speed; the running row's text is normal ink. (b) The arrow is drawn half a cell in, the folder icon at 1.5 cells. (c) Waiting shows a size only for a file of known size; a folder's Done has no size or speed. (d) `Remove from the list Del` is left out, not grayed, when nothing is selected or on the running row; the last entry is `Show the transfers ^L` while messages are shown; Delete removes the selected row only when no run is going. (e) During a run `WM_ARROWED` and `WM_VSLID` are not answered (no pane scrolls), all keys but Esc and Undo are dropped, Stop acts on the press. (f) The header's time left is the whole run's, the row's is the file's | EFTP | W |
 | 29 | WINDOWS 8.1 item 2 | EUpdate: "no items shown while a job runs": its lists stay drawn and scroll; only the commands are disabled | EUpdate | W |
 
 Holding as written, said by the apps they name: C12 (EMail and EUpdate copy a shown password; EFTP blocks it;
@@ -156,19 +156,19 @@ app lists). Item 8 waits until the hub has read `dlg_evnt`. Sections 4 and 5 bec
 | 12 | WINDOWS 7 "lists copy their selection" against EPlay's list copying nothing (and EPlay's Edit being the playlist) | EPlay | Say: a list with text to copy copies it; EPlay and EConvert are exceptions |
 | 13 | W13 (EPlay gets iconifier and place) against W27 (design D) | EPlay | Correction 23 |
 | 14 | 6.2 "default is the safe button" against EFTP's "Already there" defaulting to Replace | EFTP | D29 |
-| 15 | MENUS 1.3 "commands greyed in a job" against EFTP greying nothing | EFTP | D19 |
+| 15 | MENUS 1.3 "commands grayed in a job" against EFTP graying nothing | EFTP | D19 |
 | 16 | 6.1 "no compatibility code" against ECal and EHypView reading old INF keys once | ECal, EHypView | D44 |
 | 17 | 5.9 "one bar per job" against EFTP's pane as the job-list pattern (a bar per row) | EFTP | D48 |
-| 18 | CONTROLS 4 "radio buttons" against the engine's `set_tick_group` and `set_popup`, which cannot grey one choice | EPlay | Hub work item 6 |
+| 18 | CONTROLS 4 "radio buttons" against the engine's `set_tick_group` and `set_popup`, which cannot gray one choice | EPlay | Hub work item 6 |
 
 ## 5. What the standards miss
 
-| # | Behaviour to write down | App(s) | Goes in |
+| # | Behavior to write down | App(s) | Goes in |
 |---|---|---|---|
 | 1 | A button drawn by hand and pressed while held needs `press_update_begin/end` (the AES holds BEG_UPDATE) on TOS; `tests/hatari/press_hold.py` | EContact, EHypView | WINDOWS 3 |
 | 2 | Click exception: where a click opens a menu and a double click does another thing (EContact's card values), the double-click wait stays | EContact | 5.8 |
 | 3 | Shift typed while busy: `key_ctrl`, and Shift+Left/Right known by '4' and '6'; a `key_shift` helper | EContact | MENUS 1.4 |
-| 4 | The 5.4 field behaviours in an app's own fields (ECal, EContact) | EContact | CONTROLS 3 |
+| 4 | The 5.4 field behaviors in an app's own fields (ECal, EContact) | EContact | CONTROLS 3 |
 | 5 | PEOPLE pick: choose mode, Esc cancels once the search is empty | EContact | WINDOWS 2 |
 | 6 | Keys typed during a job: Esc, Undo and Stop act; other keys and menu choices are read and dropped; drops are refused; AP_TERM quits after the job | EUpdate (every 20 ms), EFTP | WINDOWS 8.2 |
 | 7 | F10 in a dialog: the band's badge changes at once, the window's at close | EUpdate | 5.3 |
@@ -197,7 +197,7 @@ whatever you decide.
 - Stood: MD2, MD15, W9, W15, W20, W23, W25, W28.
 
 **EWeb 0.82 (F).**
-- Defects: MD22 (Back and Forward get a tick instead of grey in the page menu, 2 characters); the quit box draws its own bar; `confirm()` buttons padded oddly.
+- Defects: MD22 (Back and Forward get a tick instead of gray in the page menu, 2 characters); the quit box draws its own bar; `confirm()` buttons padded oddly.
 - Plain fixes (S): MD22, C16, C19, C22 quit box to `progbar_fill`. Its next release moves Settings onto `settings.c` (C3, 5.7 Translate-into) with the small items, and sends the hub the candidate commit with the Settings-open AESGAP before and after. H: MD20 Insert; MD21 tips after the hub.
 - Waits: D7 (page font, M), D9, D15, D17, D18, D30, D33, D50.
 - Reference or fine: MD3, MD10, MD11, MD12, MD24, MD26, C1, C4, W3, W5, W9, W14, W23, W25.
@@ -209,7 +209,7 @@ whatever you decide.
 - Stood: MD3, MD7, MD9, MD17, C1, C13, W5, W7, W23.
 
 **ClaudeST 2.1 (M).**
-- Defects: Clr/Home empties a field (should go to its start); dialogs sit a third down, not centred; the Keys box closes on any key.
+- Defects: Clr/Home empties a field (should go to its start); dialogs sit a third down, not centerd; the Keys box closes on any key.
 - Plain fixes: S: C14, MD18 (after D15), W17. H: C7 (dialogs decide on press, no pressed look), W18. M: C6.
 - Waits: D3, D4, D22, D36, D46, D52.
 - Stood: MG2, MG11, MG12, MD2, MD29, C5, W5, W20, W25.
@@ -221,14 +221,14 @@ whatever you decide.
 - Stood: MG1, MD5, MD2, MD7, MD12, MD20, MD21, C4, W5, W12, W16, W28.
 
 **EFTP 2.2 (M).**
-- Defects: Stop acts on the press; "Remove from the list" is left out instead of greyed; no pane scrolls during a run; "Already there" overwrites by default with no Cancel; Shift page `rows` against bars `rows - 1`; both pop-up looks (correction 28 lists the Transfers differences).
+- Defects: Stop acts on the press; "Remove from the list" is left out instead of grayed; no pane scrolls during a run; "Already there" overwrites by default with no Cancel; Shift page `rows` against bars `rows - 1`; both pop-up looks (correction 28 lists the Transfers differences).
 - Plain fixes: S: MD3, MD18, MD19, C8, C17 (after D29), W6. H: C4 (bands in four dialogs only), C11 (after hub). M: C6, C22, W14 (closer ignored while running), W18.
 - Waits: D8, D15, D16, D29, D32, D48, D49.
 - Stood: MG7, MG10, C5, C12, C16, W2, W5, W7, W15, W16, W19, W21, W23; W1 is the reference except Stop.
 
 **EHypView 1.39 (M).**
 - Defects: the File group has a line inside (MD9) and Next window comes before Close window (MD8); Help key meaning (D11).
-- Plain fixes: S: MD8, MD9, MD2, MD13, C19, W2, W5, W11, W13 (library `WM_BOTTOMED`), W17, W19, W18 (with a one-time read of `POINT=`). H: MD4 and MD16 (after D10, D11), C4 (asks to a band), C21 (after D30). M: W1 look only (behaviour right since 1.38). Its Settings can move to `common/ui/settings.c` and lose nothing (hub item 8).
+- Plain fixes: S: MD8, MD9, MD2, MD13, C19, W2, W5, W11, W13 (library `WM_BOTTOMED`), W17, W19, W18 (with a one-time read of `POINT=`). H: MD4 and MD16 (after D10, D11), C4 (asks to a band), C21 (after D30). M: W1 look only (behavior right since 1.38). Its Settings can move to `common/ui/settings.c` and lose nothing (hub item 8).
 - Waits: D2, D6, D10, D11, D30, D33, D36 (outline rows), D44.
 - Stood: MG16, MD12, MD18, MD20, MD21, MD26, C1, C8 (reference), C26, W3, W10, W12, W23.
 
@@ -236,11 +236,11 @@ whatever you decide.
 - Defects: none reported.
 - Plain fixes: S: MD16 (About is 21st of 23; Help entry `Help...` against the bar's; no Keys...; `tests/hatari/font_acc.py` must count Font... from the end), MD19, C4, C5, C8, W10. H: MD20 (Insert does nothing), C6 and C7 together, W1 look. M: C24 (rows `ch+6`, second focus frame; Settings, editor and account dialogs to the AES look: days), W18.
 - Waits: D3, D4, D30 (alert words), D36, D39, D44.
-- Stood: MD3, MD25, C12, C13, W1 behaviour, W16, W20, W23.
+- Stood: MD3, MD25, C12, C13, W1 behavior, W16, W20, W23.
 
 **EPlay 1.11 (F).**
-- Defects: a bad Gateway port is silently set to 8580; nothing is greyed (no `menu_ienable`; Save playlist on an empty list alerts); in the mini player Up/Down/Delete/Insert act on the hidden list; the empty-list hint says `File > Add... (^O)` but the item is `Open...`; `status()` sets `WF_INFO` even when unchanged and in the mini player; failure alerts use icon 1, not 3; `Connecting to the station...` lacks `(Esc stops)`; the window is not on the 8-pixel grid; the selected row uses a dim pen, not `P_SEL`.
-- Plain fixes: S: MD14, C1, C2, C4, C16, W5, the no-row items above. H: W13 (fuller, iconifier, `WM_BOTTOMED`, `WINDOW=`), greying in menus, Settings onto the engine (H to a day, plus a sync; its `ui/settings.{c,h}` collide with common's, rename first). unsized: C6 (after D25); M: MD12 (D21).
+- Defects: a bad Gateway port is silently set to 8580; nothing is grayed (no `menu_ienable`; Save playlist on an empty list alerts); in the mini player Up/Down/Delete/Insert act on the hidden list; the empty-list hint says `File > Add... (^O)` but the item is `Open...`; `status()` sets `WF_INFO` even when unchanged and in the mini player; failure alerts use icon 1, not 3; `Connecting to the station...` lacks `(Esc stops)`; the window is not on the 8-pixel grid; the selected row uses a dim pen, not `P_SEL`.
+- Plain fixes: S: MD14, C1, C2, C4, C16, W5, the no-row items above. H: W13 (fuller, iconifier, `WM_BOTTOMED`, `WINDOW=`), graying in menus, Settings onto the engine (H to a day, plus a sync; its `ui/settings.{c,h}` collide with common's, rename first). unsized: C6 (after D25); M: MD12 (D21).
 - Hub first: C8, C9, C15 (`filepick.c`), MD21, MD17, MG9. Its `common/` is the 8 Nov sync, without `dlgbuild`/`settings`.
 - Waits: D10 (you first), D18, D21, D24, D30, D42, D47, D49, D53, D54.
 - Stood: MG2, MG12, MG17, MD6, MD7, MD9, MD20, MD29, C5, W11, W12, W16 (design D pens 16-22).
@@ -257,7 +257,7 @@ whatever you decide.
 | 3 | `filepick.c`: pop-up over the ticked row (`below()`), outlined `G_BOXTEXT` buttons (C9), Esc on an empty field as decided (line 791) | EPlay Add files (C8, C9, C15) |
 | 4 | A "secret" flag in `LFIELD` so a shown password is not copied (C12) | EMail, EUpdate; EFTP's `pw_of` can go |
 | 5 | `tooltip.c` from EFTP's `tip_show` with BubbleGEM, 0.7 s (D18) | EContact, ECal toolbar, EWeb, EPDF, EPlay; EHypView |
-| 6 | `popup()` adds its margin (D15); fix `popup.h`'s example (MG14) and document `~`; let `set_popup` and `set_tick_group` grey one choice (D24) | EMail, EFTP, EUpdate, EWeb, ClaudeST; EPlay |
+| 6 | `popup()` adds its margin (D15); fix `popup.h`'s example (MG14) and document `~`; let `set_popup` and `set_tick_group` gray one choice (D24) | EMail, EFTP, EUpdate, EWeb, ClaudeST; EPlay |
 | 7 | `settings.c` page switch speed. The hub's demo of the shared dialog, on `Falcon-4:16`: Settings opens in 135 ms (150 allowed) but a page change takes 110-155 ms (50 allowed); on `ST:mono` opening takes 390 ms and a page 280-345 ms. Of 11 timed actions, 6 are over on the Falcon, 8 on the ST (from the EPDF review's `settings-lift` rig, TOS 4.04 and 1.04) | EWeb, EPlay, EPDF, EHypView before they move onto it |
 | 8 | `settings.c` meets EPlay (same object name; `-Iui` before `-Icommon/ui`: EPlay renames its INF module first; EPlay lacks `dlgbuild`/`settings` in its sync) and EHypView (common rows have a 3/8-line gap, EHypView whole lines; Cancel restores every field, EHypView keeps a `PATHS` copy; `settings_drawn`/`settings_uncover` hooks; `list_w`/title parameters; no folder check) | EPlay, EHypView, EWeb (C3) |
 | 9 | Click helpers: `press_track` and `press_double` for EMail and EUpdate; `press_update_begin/end` for hand-drawn buttons; `-DDLG_CLICK` for every app (C16); the card-value double-click exception | EMail, EUpdate, EWeb, EPDF, EPlay |

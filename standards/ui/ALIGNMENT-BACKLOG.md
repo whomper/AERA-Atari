@@ -36,7 +36,7 @@ hub ticks them in the table in section 8 of the guidelines. The sessions are not
 ## C. For the owner to settle first (what the `Still open` lists still hold after the answers of 10 Nov)
 
 Settled on 10 Nov: D25 (the keys in Settings as built), D4's words, ClaudeST's Options order, EPlay's column
-titles, the 256-colour configuration, the taglines (no article), the page keys from a text field, EHypView's
+titles, the 256-color configuration, the taglines (no article), the page keys from a text field, EHypView's
 "Look there anyway?", where Insert's menu opens, ECal's tips, the side pane's item in EMail and ClaudeST, EUpdate's
 hours alert and `Copy ^C`, EHypView's Index key (⇧^T), EContact's tagline. What the `Still open` paragraphs of
 MENUS, CONTROLS and WINDOWS still hold, to be put to the owner one at a time with the hub's recommendation (the hub first

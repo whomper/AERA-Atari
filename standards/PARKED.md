@@ -89,7 +89,7 @@ starts before the owner says so. The hub adds to it; each line says where the wo
   it has nothing on sound, the MFP, a YM2149 or a DSP, so those stay the tester's to answer):
   - **FireTOS** (TOS 4.04 for MiNT, Didier Mequignon's ColdFire port) is the default: GEM, accessories, desktops,
     a **STiNG-compatible TCP/IP stack** (our programs' network code uses STinG), a USB, SD, IDE and CF driver set,
-    Videl modes in 256, 65k and 16M colours. Its `cf68klib` emulates the 68k instructions the ColdFire lacks, so
+    Videl modes in 256, 65k and 16M colors. Its `cf68klib` emulates the 68k instructions the ColdFire lacks, so
     today's 68000 and 68030 builds already run there, "if cleanly programmed for a GEM environment", at emulation
     speed.
   - **EmuTOS** is native ColdFire and fast, but has **no `cf68klib`: it cannot run a 68k program at all** unless a

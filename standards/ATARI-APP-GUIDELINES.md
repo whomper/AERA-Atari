@@ -90,11 +90,11 @@ X" line, and never the same status line twice.
   exception on the ST side (its ST edition, 4 MB `ST` only, frozen after 1.0, section 8).
   - **Every 68000 build compiles with `-fdisable-tree-bswap`** (EHypView, 17 Oct 2026). GCC 13's
     bswap pass joins byte reads into one word or long read (`p[0]<<24 | p[1]<<16 | ...`,
-    neighbouring byte fields), even with `-mstrict-align`; on a 68000 that is an address error
+    neighboring byte fields), even with `-mstrict-align`; on a 68000 that is an address error
     whenever the address is odd. `-fno-store-merging` covers only stores. The flag turns off that
     pass alone, and GCC says so in one note per file ("cc1: note: disable pass tree-bswap ..."),
     which is not a warning. Not `-fno-expensive-optimizations`: it also stops the pass, but GCC 13.3
-    miscompiled EHypView's index scanner with it. Check: `be32()` and neighbouring byte fields
+    miscompiled EHypView's index scanner with it. Check: `be32()` and neighboring byte fields
     compile to `move.b` reads.
   - **libgcc is 68020 code** (EPDF, 27 Oct 2026). A 68000 build takes the helpers GCC calls from
     common's `atari/tos.c` (`__mulsi3`, the divisions, `__clzsi2` and `__ctzsi2` for
@@ -106,10 +106,10 @@ X" line, and never the same status line twice.
     prologues, and a Falcon without a 68882 stops with a line-F exception. Only code loaded once
     the `_FPU` cookie says there is one (EWeb's `EWEBJS.OVL`) uses `-m68881`. Check with
     `m68k-linux-gnu-objdump -d` (no `fmove`, `fmovem` or other `f` instruction); TLS.OVL has none.
-  - **No word or long at an odd stack offset** (27 Oct 2026). GCC fills an initialised char array
+  - **No word or long at an odd stack offset** (27 Oct 2026). GCC fills an initialized char array
     on the stack with long moves, and clears its tail with `clr.w`, at the array's own offset,
     odd or not, `-fno-store-merging` notwithstanding: an address error on a 68000 when the code
-    runs (common's accmem at boot, EMail's Settings). An initialised char array on the stack
+    runs (common's accmem at boot, EMail's Settings). An initialized char array on the stack
     gets `__attribute__((aligned(4)))`, or is filled by `strcpy`. `make test` runs
     `common/tools/oddaccess.py` over every 68000 ELF it builds and fails on any find.
   - **Only the code that is called is linked** (1 Nov 2026): every program and accessory is built
@@ -147,7 +147,7 @@ X" line, and never the same status line twice.
     `tos.c`) and reads longs at any address; the 68882 helps floating point only, which no app uses
     today;
   - in Hatari, the nearest is the `Falcon` machine below (32 MHz is Hatari's most);
-  - The reference set-up is 640x480 with 16 colours, sometimes 256, with **TOS 4.04** and **NVDI 5** (17 Oct
+  - The reference set-up is 640x480 with 16 colors, sometimes 256, with **TOS 4.04** and **NVDI 5** (17 Oct
     2026). The NVDI copy, 5.03, is with the hub (19 Oct 2026), outside git as the TOS images are:
     `m.nvdi()` in `machines.py` installs it, with its ASSIGN.SYS, drivers and Bitstream fonts.
     **Every session has them** (decided 15 Nov 2026): the cloud environment's setup script fetches a
@@ -164,8 +164,8 @@ X" line, and never the same status line twice.
     program, not only the accessories, so each program's font rig runs under NVDI
     (`AERA_WITH_NVDI=1`, on `Falcon` and `Falcon-4`). Under NVDI, `machines.py` adds Hatari's
     `--fast-boot` (TOS's memory count and NVDI's font scan together outlast a rig's boot wait on
-    `Falcon-4`). NVDI's 16-colour palette is not TOS's: its light grey, pen 8, is 851 851 851
-    (TOS: 733) and its dark grey, pen 9, 502; a colour pick must not take 851 for white
+    `Falcon-4`). NVDI's 16-color palette is not TOS's: its light gray, pen 8, is 851 851 851
+    (TOS: 733) and its dark gray, pen 9, 502; a color pick must not take 851 for white
     (EContact 1.51 drew a selected bar black).
 - **The test machines** (decided 17 Oct 2026): every rig starts Hatari through
   `common/tools/machines.py` with one of these names, never with Hatari options of its own, and its
@@ -207,7 +207,7 @@ X" line, and never the same status line twice.
     them as a 68060), nor the FireBee's hardware: a tester's FireBee is still the record.
     `common/tests/firebee/run.py` checks the machine from inside.
   - Which machines a change passes: a 68000 build on `ST-1` and `ST` (`mono` and `med`); the
-    68030 code (the Falcon editions, BearSSL, EHypView's colour) on `TT` and `Falcon`; drawing and
+    68030 code (the Falcon editions, BearSSL, EHypView's color) on `TT` and `Falcon`; drawing and
     pictures on `Falcon:16` and `Falcon:256` too. AES messages and drag and drop also under MiNT
     and XaAES (`common/tests/xaaes`).
   - **On a 1 MB ST, one big program or accessory at a time** (decided 19 Oct 2026): EMAIL.PRG (a
@@ -237,7 +237,7 @@ screen redraws above all.
   the times below on these machines is changed before it ships. When the change would alter what the
   user sees (the look, a feature left out on slow machines), it goes to the owner with the numbers, to
   decide.
-- **Optimising must not break anything** (decided 13 Nov 2026: with so much optimising going on, extra care
+- **Optimizing must not break anything** (decided 13 Nov 2026: with so much optimizing going on, extra care
   that it creates no regressions). Every speed change is written with extra care and
   proved before it ships:
   - **What it draws is the same:** a change to drawing leaves every pixel as it was; compare screenshots of
@@ -255,7 +255,7 @@ screen redraws above all.
   - **The rest of the app's rigs run** for the area touched (files, keys, the accessory, MiNT/XaAES where a
     dialog or a window is touched), not only the speed rig; memory is measured where the 1 MB ST or a
     stock Falcon is tight (EContact's 350 contacts, EWeb's big page).
-  - **One change at a time, small, reversible:** each optimisation is its own commit with its numbers (the
+  - **One change at a time, small, reversible:** each optimization is its own commit with its numbers (the
     `AESGAP` stretches before and after) and the checks that proved it. A fault found afterwards is fixed
     forward by a release at once, before any other work.
   - **Where no real TOS or NVDI is in the session,** say "stand-in" and leave what only the real ones can
@@ -289,7 +289,7 @@ screen redraws above all.
   next event call (`-DAES_PROFILE`'s `AESGAP` lines, `common/atari/gem.c`). It is measured on
   `ST:mono`, `ST:med` and `Falcon-4:16` with real TOS 1.04 and 4.04, and on all three also under
   NVDI with one of its GDOS fonts: the Atari community runs NVDI on its STs too (decided 2 Nov 2026).
-  `Falcon-4:256` is measured where the app draws in 256 colours.
+  `Falcon-4:256` is measured where the app draws in 256 colors.
 
   | The user | Longest stretch |
   |---|---|
@@ -298,7 +298,7 @@ screen redraws above all.
   | scrolls a page (Shift+arrow, a click in the track) | 150 ms |
   | opens a menu entry's dialog, a pop-up or an alert | 150 ms |
   | on an 8 MHz ST in low or medium resolution (`ST:low`, `ST:med`), opens the About box | 200 ms |
-  | on a stock Falcon in 256 colours (`Falcon-4:256`), moves or inverts the whole window: a line scrolled, Select all | 80 ms |
+  | on a stock Falcon in 256 colors (`Falcon-4:256`), moves or inverts the whole window: a line scrolled, Select all | 80 ms |
   | on an 8 MHz ST (`ST`, `ST-1`), opens a dialog that covers about half the screen or more (Settings) | 300 ms |
   | has the main window drawn whole at its size (opened, topped, uncovered) | 300 ms |
   | moves or resizes a window: what comes into view drawn | 300 ms |
@@ -310,19 +310,19 @@ screen redraws above all.
   (common's `dialog.c`) brought Settings from 370 to 270 ms. It stays 150 ms on the Falcon, and for
   smaller dialogs on the ST.
 
-  The About box's time on an ST in colour was decided too (2 Nov 2026): its picture and frame cost an
+  The About box's time on an ST in color was decided too (2 Nov 2026): its picture and frame cost an
   8 MHz ST four planes' worth of memory where ST high has one, and common's `aboutbox.c`, drawn in
   memory and shown whole, opens in 140 ms in ST high and some 185 ms in ST medium (EPDF 0.5). The
   other way to 150 ms, drawing straight onto the screen, would show the box build up. It stays
   150 ms in ST high and on the Falcon.
 
-  The whole window moved or inverted in 256 colours was decided on 16 Nov 2026 (the hub's recommendation):
+  The whole window moved or inverted in 256 colors was decided on 16 Nov 2026 (the hub's recommendation):
   a stock Falcon's text window of some 600 x 420 at 8 planes is 250 KB read and 250 KB written over
   the ST RAM bus it shares with the screen, about 60 ms however it is coded (common's `scr_rows` is
   movem blocks at the bus's rate; NVDI's XOR the same: EPDF's gemprof, 16 Nov). Moving it in two
-  halves would bring a line under 50 ms but show a seam for a frame, the kind of artefact the planar
-  copy was made to remove (the colour lines reported on 14 Nov). So 80 ms there: the bus and a turn. Every
-  other row keeps its time on `Falcon-4:256`, and 16 colours and the ST keep 50 ms for a line.
+  halves would bring a line under 50 ms but show a seam for a frame, the kind of artifact the planar
+  copy was made to remove (the color lines reported on 14 Nov). So 80 ms there: the bus and a turn. Every
+  other row keeps its time on `Falcon-4:256`, and 16 colors and the ST keep 50 ms for a line.
 
   Longer jobs (a sync, a load, a search through everything, a page laid out) never run as one
   stretch. They run in slices (`common/ui/bgwork.c`, as 2.2's accessories do), so a key or Esc is
@@ -347,7 +347,7 @@ screen redraws above all.
     as fast as before: a row of the speed rig that gets slower by the change (a line scrolled, a page
     scrolled, a page shown, Select all) is not a finished change. The app makes the drawing cheaper
     until the row is no worse than before the change, on `ST:mono`, `ST:med`, `Falcon-4:16` and
-    `Falcon-4:256` where it draws in 256 colours, and the hub does not clear a candidate that is
+    `Falcon-4:256` where it draws in 256 colors, and the hub does not clear a candidate that is
     slower. What a change could not recover goes to the owner with the numbers.
     "No slower" is the user's wait: the time from the key or click to the moment the result is on
     the screen whole (for a draw in pieces, to the last piece). A whole draw's single stretch is
@@ -448,7 +448,7 @@ screen redraws above all.
     `text_bold_strike` (the plain text struck again a pixel to the right, transparent), never by
     `vst_effects`: NVDI's bold widens each letter, and the next run covers the last ones
     (EHypView 1.30, 27 Oct 2026). A row's state (unread, new) is a mark in its first column and
-    blue where there is colour (the theme's blue, the pen nearest to blue: under NVDI pen 4 needn't
+    blue where there is color (the theme's blue, the pen nearest to blue: under NVDI pen 4 needn't
     be blue; EMail), not bold (decided 26 Oct 2026: EMail's unread
     messages). Clip the VDI to the AES's rectangle (or the pane in it), never to the one row
     being drawn. The area asked for only chooses what to draw.
@@ -762,7 +762,7 @@ touched.
   about 72% of its Falcon and TT boots under NVDI. Each app's session has the NVDI copy in
   `~/.aera/nvdi/x` (ECal, EContact and EHypView since 19 Oct; the rest as the hub puts it there) and
   runs its rigs with `AERA_WITH_NVDI=1`; the hub's paired speed comparison, the TT + MiNT run and
-  the true-colour shot stay with the hub. The focus apps apply it from their next candidate; an app
+  the true-color shot stay with the hub. The focus apps apply it from their next candidate; an app
   in maintenance applies it at its next release and starts nothing before (section 8). The one run
   without NVDI per candidate (above) stays. Each app's matrix in `standards/TEST-MATRIX.md` names its share.
 - **The speed rule in steps.** The rig moves in 5 ms steps and a row swings by about one step
@@ -785,7 +785,7 @@ touched.
 
 ### 1.3 About box (must)
 Every app has the same About box, drawn by the shared `about_show()` (`common/ui/aboutbox.c`, from
-ECal's) in the system font, centred on the desk. The picture (its rows, sizes, icon, fine print and
+ECal's) in the system font, centerd on the desk. The picture (its rows, sizes, icon, fine print and
 taglines, and how it closes) is in [ui/WINDOWS.md](ui/WINDOWS.md) section 5; in short: the icon drawn at twice
 its width, the name bold and underlined, `Version X.Y`, a tagline of at most 44 characters, "Created by AERA |
 Erez Yaary", the copyright line, the three status lines below, "Free software under the GNU GPL 2 or later."
@@ -847,14 +847,14 @@ gets a reader started, and sends the rest elsewhere.
 
 ### 1.5 The showcase pictures (must; decided 10 Dec 2026)
 The README's screenshot is the first thing a visitor sees of an AERA program, and the website's Software
-page uses the same pictures. They show the software at its best: colour, pictures and a real task, never a
+page uses the same pictures. They show the software at its best: color, pictures and a real task, never a
 window of plain text or an empty start.
 - **What it shows:** the program doing what it is for, with its richest view: EPDF a page with a photo and a
   heading in View > Pages beside the page strip; EWeb a modern site with pictures; EPlay a playlist with
   its cover; ECal a busy week; EContact a card with its photo; EMail a message with a picture in it.
   Something a reader would want to own, not a test of the layout.
-- **How:** in 256 colours on the reference configuration (`Falcon-4:256`, TOS 4.04, NVDI), 640 x 480, kept as
-  a palette PNG of the screen's exact colours. The desktop and its colour the same in every app's picture
+- **How:** in 256 colors on the reference configuration (`Falcon-4:256`, TOS 4.04, NVDI), 640 x 480, kept as
+  a palette PNG of the screen's exact colors. The desktop and its color the same in every app's picture
   (the hub's), the window filling most of the screen, the pointer out of the way, no rig or test text
   visible.
 - **Content:** made for the picture or freely redistributable (public-domain or CC0 photos and documents,
@@ -891,8 +891,8 @@ alone says nothing about one with photos, vector drawings, several fonts and col
   calendars with repeats and invitations; EContact books with photos; EPlay and EVideo real MP3s, streams
   and videos; EFTP big trees and big files; EHypView real hypertexts with pictures; EUpdate real
   releases' layouts; EBackup a real disk's folders.
-- **Where it comes from:** freely redistributable files (public domain, CC0, a free licence), fetched by a
-  tool into `build/` and never committed unless their licence allows (EPDF's `tools/fetch-corpus.py` is the
+- **Where it comes from:** freely redistributable files (public domain, CC0, a free license), fetched by a
+  tool into `build/` and never committed unless their license allows (EPDF's `tools/fetch-corpus.py` is the
   model), or made to match real ones (a page with a photo and two columns, not lorem ipsum). Never the
   owner's own files (Commits): a fault he reports becomes a case that shows the same thing.
 - **The speed rows** are timed on the corpus's typical and heavy cases, named in the report, so a speed
@@ -1077,8 +1077,8 @@ The exact rules, every app's bar and the wording are in [ui/MENUS.md](ui/MENUS.m
 - **The ACC has no menu bar.** Its toolbar ≡ menu carries the same commands, About first.
 - **Menu items show their shortcut** as `^N`; Shift is the byte `\x01` (shown ⇧); named keys are `Help`, `Undo`,
   `Del`, `Esc`, `^Left`. An item shows a key only if that key does that command. A command that needs more
-  from the user before it acts ends in "...". A tick shows a state; a command that cannot apply is greyed and
-  its key does nothing; **while a job runs, the commands that would start another are greyed** (D19).
+  from the user before it acts ends in "...". A tick shows a state; a command that cannot apply is grayed and
+  its key does nothing; **while a job runs, the commands that would start another are grayed** (D19).
 - **Settings is in the Options menu** (decided 9 Nov 2026: the family's Settings is reached from Options),
   never in File, and its shortcut is `^,`. **Options, in this order, each item only if the app has it:** the
   account or site item (`Accounts...`, `Add account or calendar...`, `Add account...`, `Sites... ^K`: in Options,
@@ -1163,7 +1163,7 @@ Contents per app, geometry and keys: [ui/MENUS.md](ui/MENUS.md) section 3.
   mouse, on the press,** the item under it selected first. Text fields have one only in EWeb's address field
   and EMail's editor; a toolbar button has its own pop-up only where it opens a menu (EHypView's Back history).
 - **It is drawn by the shared `popup_m()`** (`common/ui/popup.c`, hub done 9 Nov 2026, D15), which adds the margin
-  itself so that ticked and unticked text line up: a label is its words, `"-"` a line, `"~"` greyed, `"\x08"`
+  itself so that ticked and unticked text line up: a label is its words, `"-"` a line, `"~"` grayed, `"\x08"`
   ticked, every text 2 cells in and the tick in the margin. `popup()` stays as it was (the label carries two
   spaces of padding, text 4 cells in) for the apps that have not moved: an app changes its calls to `popup_m()`
   and drops its padding in one commit when it syncs `common/`. Nothing else draws a pop-up.
@@ -1192,7 +1192,7 @@ section 4.
 The keys, the buttons, the loops and the tests in detail: [ui/CONTROLS.md](ui/CONTROLS.md) section 2.
 **Undo closes any dialog box as if Cancel was clicked; so does Esc, except in a text field, which
 Esc empties, as GEM's `form_do` does** (decided 17 Oct 2026; GEM's way since 27 Oct 2026, after a
-tester cancelled an account he was setting up when he meant to empty a field). An alert, which has
+tester canceled an account he was setting up when he meant to empty a field). An alert, which has
 no field, closes on Esc and Undo alike.
 - **The action it was about to do is not done:**
   - nothing is deleted, sent, written, moved or overwritten;
@@ -1297,7 +1297,7 @@ CONTACTS.TXT when the user chooses it (below).
   - `names:ASKER a@b c@d` → `names:` and a line per address; an empty name means EContact doesn't know
     the address among the contacts it holds.
   - `pick:ASKER [text]` → EContact's window in a choose mode (people or a group; the text fills its
-    search); `pick:` and a line per person chosen, or a bare `pick:` when cancelled, closed or quit.
+    search); `pick:` and a line per person chosen, or a bare `pick:` when canceled, closed or quit.
   - `changed:`, from EContact to the askers of the session, when the people or their addresses really
     changed, and when its contacts have finished loading.
   - ASKER is the asker's AES name (`EMAIL`, `ECAL`). Answers go to the sender's id (msg[1]);
@@ -1404,15 +1404,15 @@ CONTACTS.TXT when the user chooses it (below).
   - a short welcome saying what the program is;
   - the program's window at half size on the right (`helpfront.py thumb` from a Hatari screen
     capture, numbered teal badges, committed as `docs/help/WINDOW.IMG`), its numbered parts
-    explained on the left. It stays a 16-colour picture, while the README's and the docs'
-    screenshots are 256-colour ones (decided 31 Oct 2026): ST-Guide shows an 8-plane IMG in the wrong
-    colours on a 16-colour screen;
+    explained on the left. It stays a 16-color picture, while the README's and the docs'
+    screenshots are 256-color ones (decided 31 Oct 2026): ST-Guide shows an 8-plane IMG in the wrong
+    colors on a 16-color screen;
   - how it reaches its servers, drawn with the hypertext's own `@box` and `@line` (so it lines up in
     any font and in ST-Guide), with links in it;
   - the guide's pages in groups, two side by side, and a footer: name, version, AERA | Erez Yaary and
     the project's address.
-  Pictures are 16-colour images in the standard palette, with a mask for monochrome screens; viewers
-  show them in colour in every colour mode (EHypView, from its next release).
+  Pictures are 16-color images in the standard palette, with a mask for monochrome screens; viewers
+  show them in color in every color mode (EHypView, from its next release).
 
 ### 4.4 Clipboard
 - ^C ^X ^V work in every text field and on list selections that have a text form, through the GEM
@@ -1436,7 +1436,7 @@ CONTACTS.TXT when the user chooses it (below).
   - The words said afterwards are in [ui/WINDOWS.md](ui/WINDOWS.md) section 7.
 - **An Edit menu holds Cut ^X, Copy ^C, Paste ^V, Select all ^A** where the app has text to cut, copy or
   paste (EContact has none; ECal's has Copy event only). Items that don't apply to what has the keyboard are
-  greyed. Where there is no Edit menu, Select all is in the menu of the things selected (EContact; D20).
+  grayed. Where there is no Edit menu, Select all is in the menu of the things selected (EContact; D20).
 - **After a copy the status line says `Copied to the clipboard.`, or `Couldn't write the clipboard.` when it
   failed; never an alert** (decided 9 Nov 2026, D50).
 - **Writing the clipboard:** SCRAP.TXT goes in the AES's clipboard folder, made if it isn't there yet,
@@ -1531,7 +1531,7 @@ app's main window: [ui/WINDOWS.md](ui/WINDOWS.md).
   (` EWeb - PAGE `). The **info line** is the status line (one leading space).
 - **Position and size** are saved in the INF as `WINDOW=x,y,w,h`, with `PANES=` and `FONT=name,points` (D43), and
   checked against the current screen on the next start. The work area starts on a multiple of 8 pixels (`wind_x8`).
-  A main window first appears on the whole desk and a small fixed one centred (D39); a minimum size is what the
+  A main window first appears on the whole desk and a small fixed one centerd (D39); a minimum size is what the
   content needs, a toolbar window is wide enough for its buttons, and the open check uses the same number as
   `WM_SIZED` (D38).
 - **Lists:** a click selects, Shift+click toggles a row, Control+click adds a range from the last row
@@ -1578,22 +1578,22 @@ app's main window: [ui/WINDOWS.md](ui/WINDOWS.md).
   - Checked: `common/tests/panebar` (`make test`; `PBTEST.PRG` with `run.py` on TOS 1.04, TOS 4.04
     flat and in 3D, and under XaAES with `tests/xaaes/run.py`, clicks included).
 
-### 5.2 Screen modes and colour
+### 5.2 Screen modes and color
 - **These modes must work:**
   - ST High (640×400 mono)
-  - ST Medium (640×200, 4 colours)
+  - ST Medium (640×200, 4 colors)
   - TT Medium
-  - Falcon modes up to 640×480 in 256 colours
+  - Falcon modes up to 640×480 in 256 colors
 - **ST Low (320×200) gets an alert** ("ECal needs a screen 640 pixels wide") and quits, or closes its
   window if it's the ACC.
-- **Colours:**
+- **Colors:**
   - Use the 16 standard VDI pens.
-  - In 256-colour modes an app may set pens 16 to 31 for its theme (common's `theme.c`), and puts them
+  - In 256-color modes an app may set pens 16 to 31 for its theme (common's `theme.c`), and puts them
     back on exit.
-  - **Pictures may borrow pens 192–255** (decided 22 Nov 2026) for a picture's own colours, in
-    256-colour modes. A fixed palette such as NVDI's 6×6×6 cube has no colours near skin, so a photo
-    dithered to it breaks into specks; 64 colours of the photo's own look like the photo.
-    - Only the app whose window is on top holds them. It reads the pens' colours (`vq_color`) when it
+  - **Pictures may borrow pens 192–255** (decided 22 Nov 2026) for a picture's own colors, in
+    256-color modes. A fixed palette such as NVDI's 6×6×6 cube has no colors near skin, so a photo
+    dithered to it breaks into specks; 64 colors of the photo's own look like the photo.
+    - Only the app whose window is on top holds them. It reads the pens' colors (`vq_color`) when it
       takes them and gives them back when it closes or quits, when an accessory gets AC_CLOSE, and as
       soon as another window is on top (WM_UNTOPPED where the AES sends it, else `wind_get(WF_TOP)` at
       each event); its `crash_cleanup` gives them back too. Common's `ui/picpens.c` takes, saves and
@@ -1602,34 +1602,34 @@ app's main window: [ui/WINDOWS.md](ui/WINDOWS.md).
     - While it doesn't hold them, its pictures are drawn with the screen's palette as before, and
       drawn again when it takes or gives them back, so a picture never shows in pens it doesn't
       hold.
-    - The colours are chosen by common's `src/quant.c` (a median cut), linked in or as PIC.OVL 1.4's
+    - The colors are chosen by common's `src/quant.c` (a median cut), linked in or as PIC.OVL 1.4's
       `quant` (`pic_ovl_quant`); the picture is then dithered to all 256 pens. Without them (an ST, a
       FireBee, an older PIC.OVL), pictures keep the screen's palette.
     - Only these 64: an app's other own pens (a theme, EConvert's band) stay in 16–31.
   - Pens 0–15 are only borrowed by the About box (1.3).
-  - **A colour the app uses but does not set itself comes from pens 0–15 only** (23 Oct 2026). That
-    covers greys, lines and calendar colours. Take the colour it has in TOS's standard palette and
-    match it to the colours pens 0–15 really have now (`vq_color`): NVDI's 16 are not TOS's. Don't
-    search pens 16 and up for such a colour: they hold whatever palette is loaded (NVDI's, a
-    saved one, EWeb's while it runs), and EContact 1.61's greys found there came out green on
+  - **A color the app uses but does not set itself comes from pens 0–15 only** (23 Oct 2026). That
+    covers grays, lines and calendar colors. Take the color it has in TOS's standard palette and
+    match it to the colors pens 0–15 really have now (`vq_color`): NVDI's 16 are not TOS's. Don't
+    search pens 16 and up for such a color: they hold whatever palette is loaded (NVDI's, a
+    saved one, EWeb's while it runs), and EContact 1.61's grays found there came out green on
     a real Falcon under NVDI. EContact 1.62 and ECal 2.23 do it this way. Pictures may still be
     matched against all 256 pens.
-  - The same in 16 colours and fewer: a UI colour is never a fixed pen number there either. A
-    TT's 16 have light colours at 9 to 14 where a Falcon's have dark ones (EUpdate's "New release"
+  - The same in 16 colors and fewer: a UI color is never a fixed pen number there either. A
+    TT's 16 have light colors at 9 to 14 where a Falcon's have dark ones (EUpdate's "New release"
     came out pale yellow on white). Common's `pen_nearest` (`ui/dialog.h`) takes the pen nearest a
-    colour, for text one dark enough to read on white; when two of an app's colours land on one
+    color, for text one dark enough to read on white; when two of an app's colors land on one
     pen, their words still tell them apart (26 Oct 2026).
-- **Never rely on colour alone.** Every state also shows in mono, e.g. a selected row is inverted.
+- **Never rely on color alone.** Every state also shows in mono, e.g. a selected row is inverted.
 
 ### 5.3 Fonts and text
 - **Dialogs, alerts, menus and context menus use the system font.**
 - **The content font can be chosen** through GDOS/NVDI (shared `font.c`) and is saved in the INF.
   Apps follow the font protocol `FONT_CHANGED` (EHypView).
-- **The Font dialog lists only fonts the program can use** (decided 20 Oct 2026): never a greyed
+- **The Font dialog lists only fonts the program can use** (decided 20 Oct 2026): never a grayed
   family or one that answers "can't be used" when chosen. A program that lays its text out in
   character cells (all of the family's so far) lists the system font and the fixed-width GDOS
   fonts only; proportional families are measured once (`NAME.FNT`) and left out of the list, not
-  shown greyed. So are fonts without letters (Symbol Monospaced, dingbats: no 'A' where an 'A'
+  shown grayed. So are fonts without letters (Symbol Monospaced, dingbats: no 'A' where an 'A'
   should be), which can't show the program's text. The Size list offers only the sizes the chosen font draws. A font without Hebrew
   stays listed (Hebrew falls back to the system font; the Type line says so). An accessory under
   FONTGDOS or SpeedoGDOS may list the program's fonts for use from the next start, saying so: it
@@ -1661,7 +1661,7 @@ app's main window: [ui/WINDOWS.md](ui/WINDOWS.md).
     and bet as a bitmap, 16 x 16 or 16 x 8, in any app and font: the AES's title bars and many VDI
     fonts have no Hebrew) at the **right end of a dialog's title band and of a main window's info
     line**, drawn by `hebrew_badge_right(vdi, x, y, w, h, colour)` (3 pixels in from the edge,
-    centred up and down); the words "Hebrew keyboard (F10)" are gone. Apps without an info line put it
+    centerd up and down); the words "Hebrew keyboard (F10)" are gone. Apps without an info line put it
     where the code does: EMail's pane header, EWeb's status bar, ClaudeST's reply field (WINDOWS 4). Where the info line is the AES's
     own (`WF_INFO`, which the AES redraws without telling the app), the badge goes at the right end of the
     toolbar row instead, the window's top right, which the app draws itself (EUpdate, 6 Nov). Pressing F10 redraws the
@@ -1674,7 +1674,7 @@ app's main window: [ui/WINDOWS.md](ui/WINDOWS.md).
     entry, and stays one. The help and the READMEs name F10, not the menu. A menu bar that held only that
     entry loses it (the shared menu builder takes the rows out, nothing else moves).
   - **No setting for it either** (decided 8 Nov 2026): "Start with the Hebrew keyboard" is removed from
-    every app's Settings. The Hebrew keyboard is an F10 behaviour only: it starts off in every program
+    every app's Settings. The Hebrew keyboard is an F10 behavior only: it starts off in every program
     and dialog, F10 switches it, the badge shows while it is on. The INF has no `HEBREW=` key any more:
     an app neither reads nor writes it (a line left in an old INF is ignored). Nothing else changes (the
     badge, the dialogs, F10 in windows and dialogs). ECal's "Show Hebrew dates" is a different setting and
@@ -1702,10 +1702,10 @@ app's main window: [ui/WINDOWS.md](ui/WINDOWS.md).
 - **One family of icons** (decided 22 Oct 2026): each app's own object, alone, with no frame, monitor or
   badge round it. The family is in how they are drawn: 32 × 32, light from the top left, a
   near-black outline, a lighter top-left edge and a darker bottom-right one on every body, each
-  colour a step of one hue's ramp, no text (EPDF's "PDF" is the one exception: decided 30 Oct 2026).
+  color a step of one hue's ramp, no text (EPDF's "PDF" is the one exception: decided 30 Oct 2026).
   Every pixel is drawn, not reduced from a bigger picture. The [256] drawing is shaded as a
-  256-colour picture is, with the grey and red ramps' many steps (appicon.py's letters), not only
-  the 16 colours' few (decided 30 Oct 2026).
+  256-color picture is, with the gray and red ramps' many steps (appicon.py's letters), not only
+  the 16 colors' few (decided 30 Oct 2026).
 - **The icons:**
   - ECal: a desk calendar with a clock.
   - EContact: an address card.
@@ -1728,28 +1728,28 @@ app's main window: [ui/WINDOWS.md](ui/WINDOWS.md).
   the 8-bit programs and the Gateway have no GEM desktop, so `make icons` doesn't run there.
 
   A new app's icon is drawn with the owner in the hub, then added to `common/icons`.
-- **Three depths, each drawn by hand:** 256 colours (the master, in TOS 4.04's own palette), TOS's
-  16 system colours, and black and white. Desktop icons bring no palette, so every pixel is one of
-  the screen's standard colours.
+- **Three depths, each drawn by hand:** 256 colors (the master, in TOS 4.04's own palette), TOS's
+  16 system colors, and black and white. Desktop icons bring no palette, so every pixel is one of
+  the screen's standard colors.
 - **Selected:**
-  - In colour, every shade goes one step lighter, the outline stays, and a yellow glow goes round
+  - In color, every shade goes one step lighter, the outline stays, and a yellow glow goes round
     the outside (never into a hole).
   - In black and white the AES inverts the icon. It takes no picture of ours, so the drawing must
-    read both ways: EFTP's arrows are white with an outline, and the lifebuoy's red is a grey.
+    read both ways: EFTP's arrows are white with an outline, and the lifebuoy's red is a gray.
 - **One source, one tool:** the drawings are `common/icons/NAME.txt`. `common/tools/appicon.py`
   makes from them:
   - the desktop's `icons/NAME.RSC` (a G_CICON with the three depths and their selected images),
-    in TOS's 256 colours: for TOS, EmuTOS, and NVDI with TOS's palette loaded (COLORVDI.CPX);
-  - `icons/NAMENV.RSC` (`--rscnv`, decided 23 Oct 2026), the same with the 256-colour image on NVDI's
-    own palette. The desktop draws a pixel as a hardware register, and NVDI's 256 colours share
-    only 4 registers with TOS's, so `NAME.RSC` comes out in other colours under NVDI without a
+    in TOS's 256 colors: for TOS, EmuTOS, and NVDI with TOS's palette loaded (COLORVDI.CPX);
+  - `icons/NAMENV.RSC` (`--rscnv`, decided 23 Oct 2026), the same with the 256-color image on NVDI's
+    own palette. The desktop draws a pixel as a hardware register, and NVDI's 256 colors share
+    only 4 registers with TOS's, so `NAME.RSC` comes out in other colors under NVDI without a
     palette loaded. The release carries both, and the README says which to take. The name keeps
     to 8.3: `ECALNV.RSC`, `ECONTNV.RSC`, `EMAILNV.RSC`, `EFTPNV.RSC`, `EHYPVNV.RSC`, `CLSTNV.RSC`,
     `EWEBNV.RSC`, `EUPDNV.RSC`, `EPDFNV.RSC` (and `EPDFDNV.RSC`, the file icon's), `EPLAYNV.RSC`;
   - the ICN files;
   - `icon.h`, `icon16.h` and `icon256.h` for the About box (1.3) and the iconified window (5.1):
-    `icon16_px` is in TOS's 16 VDI pens, drawn as they are. With 256 colours or more the About box
-    draws `icon256_px` (decided 22 Oct 2026): each of its colours with the pen that has it now (TOS's
+    `icon16_px` is in TOS's 16 VDI pens, drawn as they are. With 256 colors or more the About box
+    draws `icon256_px` (decided 22 Oct 2026): each of its colors with the pen that has it now (TOS's
     own, unless an app's theme took some: then the nearest), lending none;
   - the README's pictures.
 
@@ -1765,12 +1765,12 @@ app's main window: [ui/WINDOWS.md](ui/WINDOWS.md).
   corrects the words. A mock-up for the owner is a Hatari shot of the real thing changed, never a drawing.
 - **Where the AES draws 3D objects, every dialog and alert has its 3D look.** That is AES 3.4 and
   newer, asked through `appl_getinfo(13)` where it can be: TOS 4, MagiC, N.AES, XaAES, and
-  EmuTOS's AES in 16 colours or more (EHypView's session found it, 24 Oct 2026). The box and its
+  EmuTOS's AES in 16 colors or more (EHypView's session found it, 24 Oct 2026). The box and its
   text are on the 3D background, exit buttons and pop-ups are raised (activators; pop-ups as
   MagiC's and XaAES's, and ECal's), radio buttons and toggles show pressed in when chosen
   (indicators), and text fields and lists stay white (a list: a white box with a frame, its rows
   in it; EFTP, 24 Oct 2026). TOS 1 to 3 keep the flat
-  look, as does EmuTOS in fewer colours: nothing changes there.
+  look, as does EmuTOS in fewer colors: nothing changes there.
 - **The shared code does it:** `dlg_3d(tree)` in `common/ui/dialog.c` sets the flags. `dlg_modal`,
   `dlg_modal_save` (so `alert()`) and the Font dialog call it themselves. An app that builds a
   tree and shows it some other way calls it once the tree is built (after `rsrc_obfix`), before
@@ -1780,20 +1780,20 @@ app's main window: [ui/WINDOWS.md](ui/WINDOWS.md).
   dialogs** tick and `DIALOGS3D=` (24 Oct) are gone: an INF that still has the line is read
   without it, and the next save leaves it out. `dlg_3d_on` stays only for the tests.
 - **A choice is never marked by `SELECTED` on a background object** (a page in a Settings
-  sidebar, say): in 3D the AES inverts the grey, which comes out dark green in EmuTOS's 256
-  colours (EUpdate, 24 Oct 2026). Mark it with a black bar, as the title band is drawn
+  sidebar, say): in 3D the AES inverts the gray, which comes out dark green in EmuTOS's 256
+  colors (EUpdate, 24 Oct 2026). Mark it with a black bar, as the title band is drawn
   (`te_color` 0x1071), or with a radio button.
 - **Exit buttons one under another get room between them** (half a line) when 3D is on: raised,
   they grow by a few pixels and touch.
 - **Dialogs an app draws itself** (ECal's and EContact's) follow the same look where
-  `dlg_3d_ok()`: the AES's 3D background colour, raised exit buttons, white fields.
+  `dlg_3d_ok()`: the AES's 3D background color, raised exit buttons, white fields.
   Their sessions propose how before doing it.
 - **Buttons are the AES's** (a tester's report, 27 Oct 2026, of EFTP's): an exit button is a
   `G_BUTTON` with the AES's flags, drawn by the AES, never one drawn by hand or a box made to
   look like one, so it looks as every other program's buttons do on that AES.
   This is about a dialog's buttons; a toolbar's hand-drawn buttons are accepted when they behave right (3.4, D33).
 - **Ticks and radios** (D23, D24): a bitmap tick for on/off, radio buttons for one of up to four choices, a pop-up
-  button above four; the shared engine greys a choice that does not apply.
+  button above four; the shared engine grays a choice that does not apply.
 - **Checked:** `common/tests/dialog` (`make test`, the flags for each kind of object; `run.py`,
   EmuTOS and `--xaaes`). Each app shows its Settings, the Font dialog and an alert in Hatari on a
   Falcon with TOS 4.04 (3D), under XaAES, and on an ST with TOS 1.04 (flat, unchanged). Anything the app draws into a dialog itself (a list, a sample, a line of
@@ -1819,7 +1819,7 @@ app's main window: [ui/WINDOWS.md](ui/WINDOWS.md).
   frame is the line, never a second line beside it, never a gap. Where a pane meets the window's
   edge, the window's own frame is that line.
 - **A splitter is not a gap** (EFTP, 27 Oct 2026): where panes can be resized by dragging between
-  them, the 4-pixel splitter stays (EMail's and EFTP's `DIV`: the panel grey in colour, dotted in
+  them, the 4-pixel splitter stays (EMail's and EFTP's `DIV`: the panel gray in color, dotted in
   mono, grabbed a little wider than it is drawn), as Atari programs have them. A pane bar beside
   it touches it, its own frame its edge on that side: no white pixels and no second line between
   the bar and the splitter.
@@ -1890,16 +1890,16 @@ document's pages, a playlist.
 
 ### 5.9 The progress bar (must; decided 3 Nov 2026)
 One bar for a whole job, at the foot of the status bar, filling from left to right: common's
-`progbar` (`ui/progbar.h`). Its colours are fixed along its width, so filling it reveals them, and a
+`progbar` (`ui/progbar.h`). Its colors are fixed along its width, so filling it reveals them, and a
 bar nearly full shows them all:
-- **256 colours: blue,** dark navy at the left edge to light sky blue at the right. The blues are
+- **256 colors: blue,** dark navy at the left edge to light sky blue at the right. The blues are
   the ones the palette loaded has, sorted dark to light and spread along the bar (TOS 4's 256 has no
   light blue, NVDI's and EWeb's do), up to 16 of them; never the bar's ground. A bar's pens are the
   exception to 5.2's "pens 0–15 only": `progbar_pens` reads them from the palette as it is, at the
   start and again whenever the app changes pens 16 and up.
-- **16 colours: pens 1 to 15 in order,** left to right, less any pen the colour of the bar's own
-  ground (white, the bar's light grey), so every part shows.
-- **Every other screen** (mono, 4 colours, true colour): **black.**
+- **16 colors: pens 1 to 15 in order,** left to right, less any pen the color of the bar's own
+  ground (white, the bar's light gray), so every part shows.
+- **Every other screen** (mono, 4 colors, true color): **black.**
 - **One bar for the whole job,** not one a phase: the words beside it say what is being done
   ("Reading the page...", "Laying the page out..."). It is drawn only where it grew since the last
   turn (`progbar_fill` from..to, the Speed rule), and the app draws the ground beyond it.
@@ -1910,10 +1910,10 @@ bar nearly full shows them all:
   quit box still draw their own bars; EPlay and the apps in maintenance when they next draw progress
   (section 8). The geometry is the app's: [ui/CONTROLS.md](ui/CONTROLS.md) 7.
 - **Two written exceptions to one bar per job** (decided 9 Nov 2026): EFTP keeps a bar per running row in its Transfers
-  pane, drawn with `progbar_fill` in the shared colours (D48), and EConvert keeps its two bars (D34).
+  pane, drawn with `progbar_fill` in the shared colors (D48), and EConvert keeps its two bars (D34).
 
 ### 5.10 How a dialog is run
-Built in code from AES objects, always centred, text on a multiple of 16 pixels across; in a window under a
+Built in code from AES objects, always centerd, text on a multiple of 16 pixels across; in a window under a
 multitasking AES. **Every dialog has a black title band** (in a MiNT or MagiC window the window's own title replaces
 it; D22). Return picks the default, a click outside rings the bell, buttons are 10 cells wide, wider only if the label
 needs it (D26), with Cancel then OK at `W - 24` and `W - 12`. **Keyboard reach is a rule** (D25): Space ticks a tick,
@@ -2040,7 +2040,7 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
     page and the dialog stays open.
   - **The settings.** Labels are `G_STRING`s at column `SX`; the values' column is `SX + 30` (EMail's `FX`);
     a tick is `d_tick` (the family's tick box, then its words), a field is `d_field` (framed, 5.4), a
-    choice of up to four is radio buttons (the engine greys one that does not apply; D24), of more a pop-up button
+    choice of up to four is radio buttons (the engine grays one that does not apply; D24), of more a pop-up button
     (5.7), from many a button ending in "..." (5.7). **No explanations in Settings** (decided 3 Dec 2026:
     explanations are for the help file): a page holds labels, ticks, fields, choices and their units (KB, %,
     min, hours) only; no line under a setting saying what it does, what it needs, where else it is set, its
@@ -2055,9 +2055,9 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
   - **Not allowed:** one long page with no list (EPDF 2.1 had one); the list as a row of tabs or buttons
     along the top; a dialog narrower than the list plus a page; the title in the middle; OK on the left (the Font and Languages dialogs and EPlay's Settings still have it: C1).
 - **Which pages, and in what order.** The pages belong to the app, in one word of at most 11 characters (12 where the app gives the list 14 columns: EPDF's
-  Optimisation),
+  Optimization),
   in this order, each only if the app has it: **General** (what the app does, and its start), the app's own
-  pages, **Look** (colours, pictures, text size, anything seen; a font is chosen in Options > Font..., not
+  pages, **Look** (colors, pictures, text size, anything seen; a font is chosen in Options > Font..., not
   here), **Gateway**. **No Advanced page** (decided 3 Dec 2026): `Write a log` is in the Options menu only
   (6.4), and a setting that sat on Advanced goes to the page it belongs to (EUpdate's "Check certificates on
   the DSP" to Gateway, under Direct connection, as ECal's, EContact's and EMail's). **Gateway is the same in every app that talks to a server or the
@@ -2072,9 +2072,9 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
   Accounts... > Edit)"), and the servers stay with the accounts. A service the Gateway runs for an app's own work stays on
   that app's page (EMail's Translate on Connection, EPDF's on General, EWeb's Translate page). An edition
   with no TLS (EPlay's STE edition) names the tick "Direct connection" alone. Settings that are what the Gateway does for one app go on a page named for
-  them, not "Gateway" (EPDF's document settings: **Optimisation**). The pages (2 Dec 2026; 3 Dec 2026):
-  EPDF: General, Optimisation, Gateway; EConvert: General, Gateway; EWeb: General, Look, Gateway, Scripts,
-  Translate (Look takes what is seen: pages' pictures, text size, EWeb's own colours in 256 colours, narrow
+  them, not "Gateway" (EPDF's document settings: **Optimization**). The pages (2 Dec 2026; 3 Dec 2026):
+  EPDF: General, Optimization, Gateway; EConvert: General, Gateway; EWeb: General, Look, Gateway, Scripts,
+  Translate (Look takes what is seen: pages' pictures, text size, EWeb's own colors in 256 colors, narrow
   letters for Arial's pages; the cookie jar moves from Gateway to General); ECal: General, Events, Time zones,
   Refresh, Contacts, Gateway; EContact: General, Refresh, Gateway; ClaudeST: General (the system file
   selector), Gateway; EUpdate: Checks, Files, GitHub, Look, Gateway; EFTP: Transfers, Names, Look, Connection, Gateway; EMail: Mail, Writing, Signature, Look,
@@ -2529,7 +2529,7 @@ alerts, tips and status lines, the help file (`docs/GUIDE.md`, `front.json`), th
 notes, the web pages and the Gateway's texts. It replaces British English, which the READMEs and
 `standards/GITHUB-IDENTITY.md` had used until then.
 - **Spelling:** color, gray, center, license (and the README's last section "License"), organize, optimize
-  ("Optimized" badge), catalog, program, behavior, favorite, analyze, cancelled → canceled, recognize,
+  ("Optimized" badge), catalog, program, behavior, favorite, analyze, canceled → canceled, recognize,
   neighbor, defense; "-ize", "-or", "-er" (not "-ise", "-our", "-re") and US punctuation habits. Names of
   people, products and files stay as they are.
 - **What changes, what does not:** text a person reads, the settings' names shown to the user and the notes
@@ -2559,7 +2559,7 @@ on with new work in phases the owner approves. The apps in maintenance below sta
 (decided 5 Dec 2026): through the Gateway's video service on every machine (port 8780; `aera-gateway
 install video` adds yt-dlp and ffmpeg on the Pi), and a Direct connection without the Pi on the fast
 machines (CT63, FireBee, V4SA: 144p, 240p where they keep up), the user setting the picture's size,
-colours, frame rate and sound. The measurements behind it: `common/tests/vidbench`.
+colors, frame rate and sound. The measurements behind it: `common/tests/vidbench`.
 
 **EBackup** joins the active apps (decided 8 Dec 2026): folders and files of every Atari backed up to the
 Gateway's storage. Backup sets (folders, things left out, by hand / daily at / every N hours / at start); a
@@ -2581,7 +2581,7 @@ apps that aren't in maintenance, so it moves with them; its first feature out of
 admin views). Its releases wait for the owner's OK, each one, until he says otherwise (decided 28 Nov
 2026). The apps in maintenance:
 - no new features and no speed rounds of its own;
-- **every family rule holds for it as for the focus apps** (decided 17 Nov 2026: the same behaviour
+- **every family rule holds for it as for the focus apps** (decided 17 Nov 2026: the same behavior
   in every app; every app keeps the family rules and is told of each, and whether it needs a release
   is reviewed; an app in maintenance is not thereby an app with faults). The hub notifies every app, maintenance or not, of
   each new or changed rule and each shared fix; the app adopts it (with the shared code it needs) and
@@ -2654,9 +2654,9 @@ program's window.
 | 6.5 Disk: user's changes at once, bulk work through memory, one open per file per job | ✓ (2.13: ECAL.INF read once a start with no look; 3 looks a job; caches read in 16/32 KB pieces; a refresh gathered and written 16/32 KB at a time, ALARMS.IDX once; 10 changed: 6 opens and 8 looks, 2.11 8 and 34; idle 0; acc_files.py budgets; 2.32: written pieces count as read ones, ST-1 19/19, ST:mono 18/18) | ✓ (1.51: the photos in one pack, CACHE\PHOTOS.PAK; a job gathered in memory and written a buffer at a time; 192 photos: Falcon accessory 23 opens, program 17, a 4 MB ST's accessory 103 at a 64 KB heap (1.49: 127 for 25); a refresh with 10 changed 52 to 5; reads and writes in 16/32 KB pieces, through ST RAM without _FRB; the log held for a job; on a 1 MB ST photos are not synced in the accessory; acc_files.py budgets) | ✓ (1.42: the bodies in one pack per folder, gathered in memory: Download all 53 in 5 opens and lookups, 166 before; FOLDERS.LST once per job; disk_test.py budgets) | ✓ (1.42: one open per file, the date set on the handle, 64 KB writes and reads from TT or ST RAM, no lookup per file, Dfree once per job; disk_audit.py) | ✓ (1.13: a file looked at once and opened once a job, size and date from the open file; the INF read once a start; the index read in 32 KB pieces (16 KB on a 68000) and written in one go; acc_files.py budgets) | ✓ (1.49: Save to disk gathered in memory, one write on an ST, four on a 1 MB ST, 569 in 1.48; Attach in 16/32 KB pieces; the font list one safe save; disk_budget.sh) | ✓ (0.12: EWEB.FNT open start to quit, INF written only when changed, ZOOM at once; a later session's first secure page 2 opens and 2 looks; disk_files.py budgets) | ✓ (0.2: EPDF.TXC opened once a document; 16/32 KB reads; files-test counts the opens) | — |
 | 6.6 File names in lowercase, in the code and the release (decided 2 Nov 2026; every app) | ✓ (2.42) | ✓ (1.77) | ✓ (1.72) | ✓ (1.76) | ✓ (1.39) | ✓ (1.74) | ✓ (0.62) | ✓ (0.5.4) | ✓ (0.16) |
 | 5.4 Text fields hold more than they show (22 Oct) | ✓ (5e02c1a8, in 2.22: its own fields, as long as their settings: Server 399, Invite 255, Location 199; field_test.py) | ✓ (4f318ed7: its own fields, as long as their settings: server 399, phone 99, dlg_ask 63; long_field.py) | ✓ (17bf752c, in 1.51: accounts 63-95, signature rows 78, folders 199 and 63, passwords masked LFIELDs; field_test.py) | ✓ (aad64570, common at 6da68e1: Site Manager and Quick connect 63, folders 159, Rename 199 on the server; field_test.py on Falcon and ST-1) | ✓ (135ad790, in 1.20: Settings > Library PATHS= 128; gui-test on Falcon and ST:mono) | ✓ (125cb200, in 1.57: its own VDI fields, Rename and New project 71; long_field.sh) | ✓ (0e37396f, in 0.27: SEARCH= 255, GATE= 63, prompt() 255; EUpdate ✓ 3e85328, in 1.3) | ✓ (0.1: Find holds 64 in a 32-wide view) | — |
-| 5.2 Colours not set by the app come from pens 0–15, matched by TOS's colour (23 Oct) | ✓ (d8b1447f, 2.23) | ✓ (09e69cf2, 1.62) | ✓ (1ee7bb49, 1.53) | ✓ (939f2e5c, 1.47) | ✓ (b65c550c, 1.23) | ✓ (1f5e894b, 1.60) | ✓ (49353b4c 0.56; a07220da 0.82, the toolbar frame; EUpdate ✓ none found, 6f3e720) | ✓ (0.1: pens 0 and 1; pictures their own palette) | — |
-| 5.5 The family's icon from `common/icons` (appicon.py: RSC, ICN, icon.h, README pictures; 22 Oct) | ✓ (cebd1930, in 2.22) | ✓ (db0e0d15, in 1.61) | ✓ (5df39bb8, in 1.52) | ✓ (f8a7953a, in 1.46) | ✓ (f099e6e6, in 1.22) | ✓ (b19bcbbb, in 1.58; 256-colour About icon a0c1fd35, in 1.59) | ✓ (9dacc2ed, 256-colour About icon 2d71a75e, in 0.27; EUpdate ✓ febb9d6, in 1.4) | ✓ (EPDF and EPDFDOC, 0.1) | — |
-| 5.5 `NAMENV.RSC` (NVDI's own 256 colours) beside `NAME.RSC`, in `make icons` and the release (23 Oct) | ✓ (fc85273, 2.24) | ✓ (cb6ece4d, 1.63) | ✓ (b9973ba, 1.54) | ✓ (97210e83, 1.48) | ✓ (821e4c0a, 1.24) | ✓ (a939cc98, 1.61) | ✓ (0.30; EUpdate ✓ 41b06523, 1.5) | ✓ (EPDFNV.RSC, EPDFDNV.RSC; 0.1) | — |
+| 5.2 Colors not set by the app come from pens 0–15, matched by TOS's color (23 Oct) | ✓ (d8b1447f, 2.23) | ✓ (09e69cf2, 1.62) | ✓ (1ee7bb49, 1.53) | ✓ (939f2e5c, 1.47) | ✓ (b65c550c, 1.23) | ✓ (1f5e894b, 1.60) | ✓ (49353b4c 0.56; a07220da 0.82, the toolbar frame; EUpdate ✓ none found, 6f3e720) | ✓ (0.1: pens 0 and 1; pictures their own palette) | — |
+| 5.5 The family's icon from `common/icons` (appicon.py: RSC, ICN, icon.h, README pictures; 22 Oct) | ✓ (cebd1930, in 2.22) | ✓ (db0e0d15, in 1.61) | ✓ (5df39bb8, in 1.52) | ✓ (f8a7953a, in 1.46) | ✓ (f099e6e6, in 1.22) | ✓ (b19bcbbb, in 1.58; 256-color About icon a0c1fd35, in 1.59) | ✓ (9dacc2ed, 256-color About icon 2d71a75e, in 0.27; EUpdate ✓ febb9d6, in 1.4) | ✓ (EPDF and EPDFDOC, 0.1) | — |
+| 5.5 `NAMENV.RSC` (NVDI's own 256 colors) beside `NAME.RSC`, in `make icons` and the release (23 Oct) | ✓ (fc85273, 2.24) | ✓ (cb6ece4d, 1.63) | ✓ (b9973ba, 1.54) | ✓ (97210e83, 1.48) | ✓ (821e4c0a, 1.24) | ✓ (a939cc98, 1.61) | ✓ (0.30; EUpdate ✓ 41b06523, 1.5) | ✓ (EPDFNV.RSC, EPDFDNV.RSC; 0.1) | — |
 | 5.1 The AES's widgets: its sizer, its sliders (the right-edge pane's too), pane bars from `panebar.c` (24 Oct) | n/a (the AES's sizer and slider already; no pane scrolls on its own, f19d1f0) | ✓ (e0842247, df0f1b10, 1.67: the list's bar; the card on the AES's slider) | ✓ (0225fde7, 824631ed, 1.57: SIZER, the folders' and list's bars, the message pane on the AES's slider) | ✓ (50fb72fe, 5ee44b97, 1.52: SIZER, the remote list on the AES's slider, panebar for the local list and transfers) | ✓ (2d0584bd, 1.26: the Subjects pane's bar; the rows on the AES's slider) | ✓ (a0383287, 1.63: the chat list's bar; the conversation on the AES's slider) | ✓ (fbdf8ca1, f4282b81, 0.34: SIZER and sliders for the page; a box's bars down and across, pb_corner; EUpdate ✓ 1a087e23, in 1.10: SIZER, the larger list on the AES's slider, the other's bar) | ✓ (0.1) | — |
 | 4.3 On MiNT and MagiC the Help key starts EHYPVIEW.PRG; programs read their command line with `cmd_line()` (25 Oct) | ✓ (2.27: Help starts it; `av_command()` is `cmd_line()`, so an .ics passed opens) | ✓ (1.69: Help starts it; `av_command()` is `cmd_line()`, 16216e9) | ✓ (1.59: Help starts it; `av_command()` is `cmd_line()`) | ✓ (1.54: Help starts it; EFTP reads no command line) | ✓ (1.27: `command_line()` is `cmd_line()`; started by Help, it opens the page asked for) | ✓ (1.65: Help starts it; `cmd_line()`, common 19ddeee) | ✓ (393c3d8d, 0.40: Help starts it; `command_line()` is `cmd_line()`; EUpdate ✓ 1.13: Help starts it; `cmd_line()`) | ✓ (common's help.c; XaAES: the no-viewer alert) | — |
 | 3.5 On MiNT and MagiC: the AES's alerts, dialogs in a window (`dlg_open`, `dlg_evnt`; 25 Oct) | ✓ (0c4aa22, 2.27: its dialogs in a window of the AES's on XaAES, N.AES, MyAES and MagiC; the AES's alerts) | ✓ (b3043454, 1.68: its hand-drawn dialogs, pick list and progress box by `dlg_open_area`; frame and band left to the AES) | ✓ (1.59: its dialogs in windows, the AES's alerts) | ✓ (e7b8ae06, 1.53: every dialog in a window, the hook; `dlg_band` 6814480e, 1.54) | ✓ (1.27: Settings by `dlg_band`, `dlg_open`, the hook; About and Font in windows; the @pnode pop-up stays a transient box, 3.3) | ✓ (e6aa47fc, 77b991d4, 1.64: its VDI dialogs in windows by `dlg_open_area`, headings left out) | ✓ (2c1626c0, 0.39: Settings and every ask() by `dlg_band`, `dlg_open`, the hook; EUpdate ✓ d94b0354, 1.11: its dialogs in windows, the hook; `dlg_band` 222a1975, 1.12) | ✓ (daab226: the Find window named; XaAES, About box and iconify not yet seen) | — |
@@ -2679,7 +2679,7 @@ program's window.
 | Speed: text through `text_n` and `text_fx` (`common/ui/text.c`), clipping off inside the clip (26 Oct) | ✓ (draw.c text_at; 2.34/2.39) | ✓ (2.11: draw.c's bold is text_fx, its v_gtext_n loops text_n; screens pixel for pixel the same) | ✓ (1.62: cb210535) | ✓ (1.61: 25e66d0) | ✓ (266db73, 1.28) | ✓ (1.66: 387e054) | ✓ (d89ee749, 0.43) | ✓ (0.1: textwin.c draw_rows) | — |
 | Speed: the clip set to the area moved before a scroll's `vro_cpyfm` (26 Oct, EFTP) | ✓ (win.c clip_on before scr_rows) | ✓ (1.70: no change needed) | ✓ (1.62: scroll_copy, as it was) | ✓ (1.62: 71432ab9d) | ✓ (scroll_area's text_clip before scr_rows, 1.28) | ✓ (1.66: text_noclip before each copy) | ✓ (0.43: clip_on before both scrolls; EUpdate ✓ 1.15: 39ffae04a) | ✓ (0.1: textwin.c moved()) | — |
 | 1.8 US English in every text a person reads: UI, help, README, docs, release notes, INF notes (decided 25 Dec 2026) | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ (EUpdate, EVideo, EBackup, EChat, the Gateway, EDOS, EFTP_XL and yaary.music the same) |
-| 1.2 No app tests with another AERA program or accessory (decided 8 Nov): stand-ins in the app's repo, the real ones in the hub's family checks | ✓ (ECal ab0711a0: fakecontact.acc stand-in; hypview_test dropped; no fetch) | ✓ (EContact 78027a582: alertacc.acc stand-in; docs_shots no longer fetches EMail or ECal; the two screenshots stay) | ✓ (EMail e85fd2c, acb5b87: fakeweb/fakehelp/fakecontact/fakecal stand-ins; no getrelease; rig.py fix for Xvfb) | ✓ (EFTP 2954ee7: none loaded or fetched; THING.ACC stand-in; rig.py drops AERA_WITH_ACCS) | ✓ (EHypView c74277de: tests/fixtures/front test guide replaces the family's help in the colour, speed and acc-files tests; nothing fetched; ASKHELP.PRG stand-in) | ✓ (ClaudeST bdc76da: font_gdos.py --release is now --prg FILE; nothing fetched) | ✓ (EWeb 7a43e307f: the gateway group runs EWeb alone; Gateway checks kept) | ✓ (EPDF ec7cbc52e, aa8b18e31: fakegate.py stand-in and the real pdfgate.py) | ✓ (EPlay: none loaded or fetched; no commit) |
+| 1.2 No app tests with another AERA program or accessory (decided 8 Nov): stand-ins in the app's repo, the real ones in the hub's family checks | ✓ (ECal ab0711a0: fakecontact.acc stand-in; hypview_test dropped; no fetch) | ✓ (EContact 78027a582: alertacc.acc stand-in; docs_shots no longer fetches EMail or ECal; the two screenshots stay) | ✓ (EMail e85fd2c, acb5b87: fakeweb/fakehelp/fakecontact/fakecal stand-ins; no getrelease; rig.py fix for Xvfb) | ✓ (EFTP 2954ee7: none loaded or fetched; THING.ACC stand-in; rig.py drops AERA_WITH_ACCS) | ✓ (EHypView c74277de: tests/fixtures/front test guide replaces the family's help in the color, speed and acc-files tests; nothing fetched; ASKHELP.PRG stand-in) | ✓ (ClaudeST bdc76da: font_gdos.py --release is now --prg FILE; nothing fetched) | ✓ (EWeb 7a43e307f: the gateway group runs EWeb alone; Gateway checks kept) | ✓ (EPDF ec7cbc52e, aa8b18e31: fakegate.py stand-in and the real pdfgate.py) | ✓ (EPlay: none loaded or fetched; no commit) |
 | Machines: 68000 builds with `-fdisable-tree-bswap` (not `-fno-expensive-optimizations`) | ✓ (2.10) | ✓ (1.44) | ✓ (1.39) | ✓ (1.39) | ✓ (1.9, one 68000 build) | ✓ (1.46) | n/a (68030 only) | ✓ (0.1) | — |
 | Machines: `-ffunction-sections -fdata-sections`, `--gc-sections` for every program and accessory (1 Nov) | ✓ (2.39: ECAL.ACC 16.3 KB, ECAL.PRG 9.7 KB less) | ✓ (1.76) | ✓ (6075a05e) | ✓ (1.74: 12.3 KB less) | ✓ (since before 1.16) | ✓ (4ca7128e, 2.11: 10 KB less) | ✓ (cb7143ab: every program and tool; EWEBJS.OVL an overlay, reached by its imports) | ✓ (since 0.1) | ✓ (since 0.1) |
 | Machines: a 68020+ program says so on an ST (`cpucheck.c`, 27 Oct), and on a FireBee names its FireBee edition (`cpu_cf_alert`, 15 Nov) | ✓ (2.57: two packages, each alert names the other, 7.4) | n/a (68000) | ✓ (2.28: two packages, each alert names the other, 7.4) | ✓ (2.16: two packages, each alert names the other, 7.4) | ✓ (2.10: two packages, each alert names the other, 7.4) | ✓ (2.14: two packages, each alert names the other, 7.4) | ✓ (1.25: two packages, each alert names the other, 7.4) | n/a (a 68000 program) | ✓ (1.52: two packages, each alert names the other, 7.4) |
@@ -2716,7 +2716,7 @@ program's window.
 | 2.2 An accessory's GEMDOS memory through acc_core/acc_free, its own on plain TOS (26 Nov) | ✓ (2.61, ed706989e) | ✓ (2.18) | ✓ (EMAILCHK.ACC, 2.31, 3a7cb386) | n/a | ~ (on main; not exposed: all its memory taken before the first event call, the desktop current) | n/a | ✓ 1.28 (acc_core) | n/a | n/a |
 | 1.2 At least 60% of an app's Atari boots per candidate run under NVDI, every app the same (decided 7 Nov); the app's session needs the NVDI copy copy | ✓ (2.61 gate: 44 of 69 boots under NVDI) | has NVDI; next release | ✓ (2.22: 35 of 58 boots under NVDI) | ✓ (2.17 gate: 33 of 55 boots under NVDI) | ✓ (2.9) | ✓ (2.15 gate.py, AERA_NVDI_ON; 2.25 rows 1 and 12 and the pairs under NVDI) | needs NVDI; next candidate | needs NVDI; next candidate | needs NVDI; next candidate |
 | 3.1/6.1 Settings in the family's layout (sidebar list, page heading and line, Cancel and OK on row H-2) and in Options, not File (decided 9 Nov) | ✓ (common's Settings engine; 2.54) | ✓ (dc9ec257, 2.9: its own FIELD dialog in the engine's layout, for the 1 MB ST) | ✓ (the reference: settings_sidebar) | ✓ | ✓ (src/gem/settings.c) | ✓ (b736182e, 3e5e3a66; 2.11) | ✓ | ✓ (d9663a9cd, 762f5e0fe) | to check |
-| 3.1 Settings: the Gateway page (was Secure), a row of air above Cancel and OK, nothing left after a page switch (decided 2 Dec) | ~ on main (d047c4973; settings_test.py), next release | ~ on main (bb218db65; settings_keys.py), next release | ~ on main (0a1e92a2; keys_test.py), next release | ✓ 2.20 (settings_air_test.py: ST:med's Gateway row fixed) | next release (the air rule) | ✓ (2.22, d788ce211: SETCROWDED 0) | 1.34 | ~ on main (c4f3cec64: General, Optimisation, Gateway), next release | ✓ 1.66 (Stations gone; settings_test.py) |
+| 3.1 Settings: the Gateway page (was Secure), a row of air above Cancel and OK, nothing left after a page switch (decided 2 Dec) | ~ on main (d047c4973; settings_test.py), next release | ~ on main (bb218db65; settings_keys.py), next release | ~ on main (0a1e92a2; keys_test.py), next release | ✓ 2.20 (settings_air_test.py: ST:med's Gateway row fixed) | next release (the air rule) | ✓ (2.22, d788ce211: SETCROWDED 0) | 1.34 | ~ on main (c4f3cec64: General, Optimization, Gateway), next release | ✓ 1.66 (Stations gone; settings_test.py) |
 | 3.1 Settings without page headings or explanations, no Advanced page, `Write a log` in the menu only; EWeb's Look page (decided 3 Dec 2026) | next release | next release | next release | next release | next release | ✓ (2.22) | next release | next release | next release |
 | 3.1 A Window menu holds New window, Close window ^U, Next window ^W and the windows; File keeps Quit (decided 3 Dec 2026) | n/a | n/a | n/a | n/a | ✓ 2.14 | n/a | ✓ 1.34 | ✓ 2.54 | n/a |
 | 3.1 to 6.3 and 5.10, 5.11: the UI standards in `ui/` (menus, controls, windows); each app answers the rows of `ui/DEVIATIONS.md` that name it (9 Nov) | maintenance | maintenance | maintenance | ✓ (UI backlog done but item 7, still to be decided) | maintenance | ✓ (DEVIATIONS rows done; UI-BACKLOG 10 of 10) | to check | to check | to check |
@@ -2731,7 +2731,7 @@ program's window.
 | 3.3 Insert opens the context menu (D16, D17) | ✓ (selected event, else day, else the pointer; 2.54) | ✓ (bd01ff7c, 2.0) | ✓ (94e0ebd5) | ✓ (9443153) | ✓ (1.28) | ✓ (3f6dea76, 99c2d9f9; 2.11) | ✓ (de7fec4a) | ✓ (f8691e8a3) | ✓ (c3a76763d, 0.21) |
 | 3.3 A pop-up's words and keys are the bar's, in sentence case; `popup_m()` adds the margin (D14, D15; hub done: apps change their calls and drop their padding as they sync) | ✓ (Copy event ^C, 4ce7333; 2.47) | ✓ (3a6f1f2e, 2.9: popup_m) | ✓ (6dd8edac) | ✓ (9443153) | ✓ (e5b671a, 2.1) | ✓ (4ad0b7ea, 2.11) | ✓ (5197f567) | ✓ (e3023e3f0) | ✓ (6e1e79b59, 1.12) |
 | 3.4 Tooltips on every toolbar, from the shared `tooltip.c`, 0.7 s (D18; hub done: `common/ui/tooltip.c`, apps adopt it as they sync) | ✓ (tooltip.c: toolbar, events, dialogs; 2.54) | ✓ (bd01ff7c) | ✓ (ef7f9eca, 2.22) | ✓ (9443153) | ✓ (tooltip.c, 0.7 s, BubbleGEM first; 2.7) | ✓ | ✓ (de7fec4a) | — | ✓ (6ba89f273, 1.14) |
-| 3.1 Commands that would start another job are greyed while a job runs (D19) | — | n/a (jobs in a modal box) | ✓ (e907a495, 2.22) | ✓ (9443153) | n/a (no command starts a job) | — | ✓ (ui/main.c's menu update greys them while a page loads) | ✓ (8a6dacf2f, 2.38) | — |
+| 3.1 Commands that would start another job are grayed while a job runs (D19) | — | n/a (jobs in a modal box) | ✓ (e907a495, 2.22) | ✓ (9443153) | n/a (no command starts a job) | — | ✓ (ui/main.c's menu update grays them while a page loads) | ✓ (8a6dacf2f, 2.38) | — |
 | 5.8, 3.4 Buttons act on the release over them; Stop in a job on the press (D32, D33) | ✓ (buttons on release; ticks and pop-ups on press still open, C7; 2.54) | ✓ (bd01ff7c; win.c win_button) | ✓ (21909158, 2.22) | ✓ (-DDLG_CLICK and the toolbar since 1.76) | ✓ (dedb7ab; no Stop in a job) | ✓ (f7f4320e, 2.11; no Stop) | ✓ (press_track; Stop on the press, win_stop_hit) | ✓ (-DDLG_CLICK; EConvert's Stop 8a6dacf2f, 2.38) | ? |
 | 6.3 `Stop` for a job, `Cancel` for a dialog (D31) | — | ✓ (eea9b0e0) | ✓ (Esc/Undo stops; Save|Skip| n/a (Undo stops the search, 3ed23d4) | n/a | ✓ (the download box's Stop) | — | ~ (toolbar ✓; the download box's Cancel next release) | ✓ | — |
 | 5.10 A black title band in every dialog (D22) | ✓ (4ce7333; 2.47) | ✓ (50c6d0d6, 2.1) | ✓ (7954a076) | ✓ (9443153) | ✓ (ask.c since 2.1; Settings on the engine, 2.7) | ✓ (f7f4320e, 2.11; Settings by the engine) | ✓ (5197f567: settings.c, dlgbuild) | ✓ (d9663a9cd, b39b6cb6b) | ✓ (bbdb3c506, 1.12) |
@@ -2745,16 +2745,16 @@ program's window.
 | 5.1 The window's arrows scroll the pane under the pointer, else the slider's pane; no wheel (D37; the code waits for the hub) | — | ✓ (bd01ff7c) | ✓ (6dd8edac, arrowed.c) | ✓ (9443153) | ✓ (b43ded4, 2.1) | ✓ (e23890ff, 2.11) | — (EUpdate ✓ 2.03) | — | — |
 | 5.1 Minimum size content-bound and the open check the same number; the first window on the whole desk (D38, D39) | ✓ (4ce7333; 2.47) | ✓ (eea9b0e0: 44 x 12) | ✓ (d0323057, 2.22) | ✓ (9443153; the first window on the whole desk since 1.76) | ✓ (D38; D39: the library on the whole desk until WINDOW= is saved; 2.7) | ✓ (56067c88, 2.11: 48 x 14; the whole desk) | ✓ (40 x 12 both; the whole desk with no WINDOW=) | ✓ (textwin.c place()) | ? |
 | 5.1 Column titles bold dim (D41; EPlay's design D stays, D42) | — | n/a (no column titles) | n/a (no column titles) | ✓ (D41's model) | n/a (no column titles) | n/a | — (EUpdate ✓ 2.03) | — | — |
-| 5.2 One 16-colour selection colour, `theme.c` the family's (D42) | — | — | ✓ (20fd5bb4) | ✓ (9443153: common's theme.c) | in work (theme.c with theme_keep, 3ee44d0) | ✓ (theme.o) | — (EUpdate ✓ 2.03) | — | — |
+| 5.2 One 16-color selection color, `theme.c` the family's (D42) | — | — | ✓ (20fd5bb4) | ✓ (9443153: common's theme.c) | in work (theme.c with theme_keep, 3ee44d0) | ✓ (theme.o) | — (EUpdate ✓ 2.03) | — | — |
 | 6.1 INF written only when a setting changed, not on every exit (decided 12 Nov 2026) | ✓ (b588b7a, 0ced908; 2.54) | ✓ (eecefa6b, 2.9) | ✓ (f5b31a08, 2.22: compared at the save) | ✓ (797bb69, 2.6; d45ec2c; inf_test.py) | ✓ (fixed in 2.1, gui-test infsame) | ✓ (b2f87af4, b301f6ea; 2.11) | ✓ (only on change; 1.5 also for a hand-edited file; EUpdate ✓ 2.04, 082313b0) | ✓ (EPDF and EConvert; a permanent rig check next) | ✓ (9158f1538, 1.27) |
 | 6.1 INF keys `WINDOW=x,y,w,h`, `PANES=`, `FONT=name,points`; the old key read once (D43, D44) | ✓ (WINDOW=, FONT=name,points; old keys read once; tests/inftest.sh; 2.54) | ✓ (50c6d0d6; no PANES=, SIDEBAR= stays) | ✓ (30855d5d) | ✓ (9443153) | ✓ (FONT=name,points, PANES=, WINDOW= for the library; old keys read once; 2.7) | ✓ (ce598788, 56067c88, 3e5e3a66; 2.11) | ✓ (WINDOW=, e1b165c2; no Font, no panes) | ✓ (9d096ae09, font.c) | ✓ (da73a428f, WINDOW=; no panes or font) |
 | 4.4 The clipboard sentences on the status line, never an alert (D50) | ✓ (3209a8f; 2.34) | ✓ (eea9b0e0) | ✓ (6dd8edac) | ✓ (since 1.76: the status line, no alert) | ✓ (8d67995, 2.0) | ✓ (f91eab33, 2.11) | ✓ (9c21430c) | ✓ (b39b6cb6b) | — |
 | 4.5 The notification button reads `Show` when it brings a window forward (D51) | ✓ (3209a8f; 2.34) | ✓ (eea9b0e0) | ✓ ("Open | ✓ (main.c "Show") |Later", W25; Show as decided) | ✓ (since 1.76: queue.c's Show) | — | ✓ (51562d82) | ✓ (8798a8dd) | — | — |
-| 5.2 Pictures borrow pens 192–255 while on top, `ui/picpens.c`, PIC.OVL's `quant` (22 Nov) | — | ✓ (2.16) | — | — | — | — | ~ (1.26: its colours given back when not on top; its own palette still 16–254) | ? (pictures and pages; EConvert's band to 16–31) | — |
-| 5.12 Saving through the family's file dialog, with "Use the system file selector" in Settings (25 Nov) | n/a (saves nothing a user names) | — (exception: system selector) | ✓ 2.30 (Save attachment) | n/a (no save) | n/a (no save) | ✓ 2.18 (Save artifact as) | ✓ 1.28 (Save page as, downloads; the family's dialog everywhere) | ✓ 2.46 (Save Optimised) | ✓ 1.58 (Save playlist) |
+| 5.2 Pictures borrow pens 192–255 while on top, `ui/picpens.c`, PIC.OVL's `quant` (22 Nov) | — | ✓ (2.16) | — | — | — | — | ~ (1.26: its colors given back when not on top; its own palette still 16–254) | ? (pictures and pages; EConvert's band to 16–31) | — |
+| 5.12 Saving through the family's file dialog, with "Use the system file selector" in Settings (25 Nov) | n/a (saves nothing a user names) | — (exception: system selector) | ✓ 2.30 (Save attachment) | n/a (no save) | n/a (no save) | ✓ 2.18 (Save artifact as) | ✓ 1.28 (Save page as, downloads; the family's dialog everywhere) | ✓ 2.46 (Save Optimized) | ✓ 1.58 (Save playlist) |
 | 5.13 Sound: never taken from another, put back, never the volume, a setting (`bell.c`; 27 Nov) | n/a | n/a | ✓ 2.34 (the new-mail bell in EMail and EMail check, BELL=; the soft room at -6 dBFS) | n/a | n/a | n/a | n/a | n/a | ✓ 1.61 (the lock with every path, the matrix put back, its volume control only while it plays; the lock back 2 s after a pause: the next turn, next release) |
 | 4.6 Going back to the program that started you: `--back=`, the place kept, `--resume` (26 Nov) | — | — | ✓ 2.33 (EWeb started for a link, back at the same message; with EWeb 1.27 or newer) | — | — | — | ✓ 1.27 (--back=: back to the program that started it) | — | — |
-| 1.5 Showcase pictures: the richest view, 256 colours on the reference configuration, made by a rig, approved by the owner (10 Dec) | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| 1.5 Showcase pictures: the richest view, 256 colors on the reference configuration, made by a rig, approved by the owner (10 Dec) | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | 1.6 Real hardware said plainly: tested on a real Falcon and in daily use there, never "emulation only", in every text (10 Dec) | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | 1.7 Real-world test corpus: rigs and speed pairs on what users open, listed in docs/ (10 Dec) | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 

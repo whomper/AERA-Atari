@@ -18,7 +18,7 @@ point to it): a focus app (F: EWeb, EPDF, EPlay) takes it as work, a maintenance
 makes anyway.
 
 ![EMail Options menu, a ticked item](../screens/menu-email-options-ticked-f16.png)
-![EMail File menu, greyed items, shortcut column](../screens/menu-email-file-f16.png)
+![EMail File menu, grayed items, shortcut column](../screens/menu-email-file-f16.png)
 ![EFTP Options menu](../screens/menu-eftp-options-f16.png)
 
 
@@ -66,10 +66,10 @@ makes anyway.
   by hand in each app (`shortcut()` or `win_key()`), so they are changed together. A key that is only an alias
   is not shown (EMail's `^K` and `^E`).
 
-### 1.3 Ticks, greying and the keys behind them
+### 1.3 Ticks, graying and the keys behind them
 - **A tick shows a state and is never the state itself.** Each app has one `menu_update()` that copies its
   settings into the bar (`menu_icheck(tree, obj, on)`; the AES draws the mark in the first column) and the
-  greyed state (`menu_ienable`), and calls it after every command, key, click and message. A tick in Options
+  grayed state (`menu_ienable`), and calls it after every command, key, click and message. A tick in Options
   and the same setting's tick in Settings are therefore one variable (`opt.falcon`, `opt.offline`,
   `opt.log`): the menu command flips it, Settings sets it, the next `menu_update()` shows it.
 - **`menu_update()` asks the AES only for what changed**, by remembering the last state (`was[]`,
@@ -80,13 +80,13 @@ makes anyway.
   list, Server messages, Pages, Shuffle). A group of exclusive choices is several ticks of which one is set
   (ECal's views, ClaudeST's baud rates, EPlay's connection). `Direct connection` also loads
   `TLS.OVL`; if that fails the app alerts and leaves the tick off (`falcon_mode_set` returns 0).
-- **A command that cannot apply now is greyed in the menu, and its key does nothing** (the key code checks the
-  same condition: EMail `ui/main.c:shortcut`). The bar never hides an item. Reasons that grey: nothing
+- **A command that cannot apply now is grayed in the menu, and its key does nothing** (the key code checks the
+  same condition: EMail `ui/main.c:shortcut`). The bar never hides an item. Reasons that gray: nothing
   selected, the wrong focus (Cut and Paste), no document, a job running (EUpdate; EFTP follows: D19), offline, POP or local
-  folders (EMail), a limit reached (EWeb zoom). ClaudeST and EPlay grey nothing today.
-- **While a job runs, the commands that would start another are greyed and their keys do nothing;** Stop stays
+  folders (EMail), a limit reached (EWeb zoom). ClaudeST and EPlay gray nothing today.
+- **While a job runs, the commands that would start another are grayed and their keys do nothing;** Stop stays
   live (EWeb). EUpdate does this: it disables the commands and `ui/main.c:idle` reads and drops every other key and
-  menu choice. EFTP greys no menu item today: it drops the choice, with the title set normal and "not now"
+  menu choice. EFTP grays no menu item today: it drops the choice, with the title set normal and "not now"
   (`ui/main.c:handle_poll_event`), and changes. Decided 9 Nov 2026 (D19).
 
 ### 1.4 Matching keys
@@ -121,8 +121,8 @@ makes anyway.
   ClaudeST's `Close window ^U` go: MD7). ^U still quits (2.1), and the accessory's ≡ menu keeps Close. Decided
   9 Nov 2026 (D3).
 - **Edit** holds Cut ^X, Copy ^C, Paste ^V, a line, Select all ^A, where the app has them. A command the focused
-  thing cannot take is greyed (EWeb's Cut and Paste only in the address field; EFTP's Cut and Paste are always
-  grey, there is no text to cut). Select all belongs in Edit wherever the app has an Edit menu and a selection
+  thing cannot take is grayed (EWeb's Cut and Paste only in the address field; EFTP's Cut and Paste are always
+  gray, there is no text to cut). Select all belongs in Edit wherever the app has an Edit menu and a selection
   (MD12). **An app with no Edit menu puts Select all in the menu of the things selected:** EContact keeps it under
   Contact. EPlay's playlist is single-select, so its Select all waits for multi-select (D21). Decided 9 Nov 2026
   (D20, D21).
@@ -187,7 +187,7 @@ makes anyway.
 - **The accessory has no menu bar; its ≡ button opens a pop-up with the menu bar's commands** (`popup()`, 3.3):
   ECal `ui/main.c:cmd_menu`, EContact `ui/main.c:cmd_menu`, EHypView `src/gem/ehypview.c:bar_menu`. Labels
   start with two spaces, shortcuts are typed into the label, a tick is `\x08` in place of the first space, a
-  grey item starts with `~` (when the shared `popup()` carries the margin, 3.1, the two spaces and the tick in place of
+  gray item starts with `~` (when the shared `popup()` carries the margin, 3.1, the two spaces and the tick in place of
   a space go). It carries About, the commands, the Options ticks, Settings, Font, help and
   keys, and Close (ECal, EHypView) or Quit (the program).
 - **About is the first entry** (1.3). EHypView does it; ECal and EContact have it near the end (MD16).
@@ -295,7 +295,7 @@ between apps.
   has its own pop-up only where it opens a menu (EFTP's Connect, the ≡ button, EHypView's Back and Forward
   history, Bookmarks, See also), and that opens on the left button.
 - **It is drawn by the shared `popup()`** (`common/ui/popup.c`; `popup_alt()` for a list that must end above a
-  row) and nothing else. Keys: Up and Down move (wrapping, skipping lines and greyed items), Return or Space
+  row) and nothing else. Keys: Up and Down move (wrapping, skipping lines and grayed items), Return or Space
   choose, Esc or Undo close with nothing chosen, a click outside cancels, press-drag-release chooses. The app
   repaints `popup_area` unless `popup_put_back` is 1.
 - **Geometry** (`popup.c`): rows `ch + 2` high with 2 pixels of margin above the first (compact rows, `ch`,
@@ -307,7 +307,7 @@ between apps.
   the window (EHypView at the page's top left plus two cells; EPDF at a third of the window).
 - **Press-drag-release** from the opening click chooses the item the pointer is on when the button is let go, if
   it moved more than 3 pixels; otherwise the first release only opens the menu and a later click chooses.
-- **Labels** (`popup.h`): `"-"` a line; `"~Text"` greyed; `"\x08Text"` ticked. A shortcut is typed into the
+- **Labels** (`popup.h`): `"-"` a line; `"~Text"` grayed; `"\x08Text"` ticked. A shortcut is typed into the
   label after spaces, so the labels of one menu have equal length (`popup` does not right-align keys); show the
   same key and the same words as the menu bar.
   **`popup_m()` adds the margin itself** (MD18; hub done 9 Nov 2026, `common/ui/popup.c`, D15): a label is just
@@ -335,7 +335,7 @@ between apps.
   Translate...; EWeb's link menu; ClaudeST's Pin, Rename, Archive, Move to project, Save to disk; ECal's Show
   this day / week and its sidebar's calendar commands; EContact's My Card). It never uses another name or
   another key than the bar's for a command the bar has (MD19).
-- **A command that cannot apply is greyed (`~`) while the others stay; it is left out when the menu is for
+- **A command that cannot apply is grayed (`~`) while the others stay; it is left out when the menu is for
   another kind of thing** (EFTP offers Open only for one folder and Permissions only remotely; EHypView offers
   the link items only on a link; EContact leaves Delete and Add to Group out on a read-only book).
 - **Insert opens the same menu for the selected item, in every app**, for keyboard users: EHypView, EUpdate, EPDF,
@@ -345,7 +345,7 @@ between apps.
 - **Viewers**: the right button on a toolbar's Back or Forward shows the history (EHypView `history_menu`); on
   Bookmarks, the bookmarks.
 - **EWeb bug (MD22):** `ui/win.c:context_menu` puts a tick (`\x08`) before Back and Forward when they cannot be
-  used (`br_can_back(&br) ? "" : "\x08"`); `popup.h` says `~` greys.
+  used (`br_can_back(&br) ? "" : "\x08"`); `popup.h` says `~` grays.
 
 ### 3.3 Contents, as the apps have them
 As the apps have them at their tags. After the decisions of 9 Nov (D14, D1) a pop-up shows the bar's words and keys in
@@ -405,7 +405,7 @@ The toolbar row and its buttons are specified in [WINDOWS.md](WINDOWS.md); this 
 - **Delay: 0.7 s** in every app: the pointer rests that long on a button or on a name a column cuts short (EMail,
   EFTP, EUpdate, ECal today; EHypView's 1 s goes). The tip goes at the next move, key or click.
 - **Box:** a white box with a 1-pixel black frame, one or two lines (`|` in the text splits them; the second
-  line in the dim colour), at most 60 characters a line, `(longest line + 2) * cw` wide, `lines * ch + 6` high,
+  line in the dim color), at most 60 characters a line, `(longest line + 2) * cw` wide, `lines * ch + 6` high,
   text `cw` in. Placed one cell right of the pointer and `ch + 2` below it, moved left or above at the
   screen's edge (EFTP `ui/main.c:tip_show`).
 - **Wording:** a short sentence with the button's key in brackets at the end: "Ask GitHub for the latest
@@ -428,22 +428,22 @@ These are the bars as built at the tags. Each app's bar changes at its release a
 items and `Keys...`, Find, and the keys that move (D1 to D14, D45). The changes are listed by app in
 [DECISIONS-2026-11-09.md](DECISIONS-2026-11-09.md).
 
-Notation: **bold** is a title; `^N` as shown in the menu; ⇧ is `\x01`; ✓ marks a tick; [grey: ...] is when the
-app greys it; — is a line. Items are in menu order.
+Notation: **bold** is a title; `^N` as shown in the menu; ⇧ is `\x01`; ✓ marks a tick; [gray: ...] is when the
+app grays it; — is a line. Items are in menu order.
 
 ### EMail 2.14 (`ui/main.c`: `m_*`, `menu_update`)
 - **EMail**: About EMail...
-- **File**: Check mail ⇧^N · Send Outbox · — · Save attachment... [grey: no message with parts] · — · Close window
-  ^U · Next window ^W [grey: unless the editor and the main window are both open] · Quit ^Q
-- **Edit**: Cut ^X [grey: editor not on top] · Copy ^C [grey: unless editor on top, a message shown, or the folders
-  window with a folder] · Paste ^V [grey: editor not on top] · — · Select all ^A [grey: no folder open]
-- **Message**: New message ^N · — · Reply ^R · Reply to all ⇧^R · Forward ⇧^F [all three grey: no message shown] · —
-  · ✓ Find... ^F (the find bar is open) [grey: no folder] · — · Mark as read · Mark as unread ⇧^U · Flag ^G · Move
-  to... ^M · Delete Del [these five grey: not one message or a selection] · Download again [grey: POP / local
-  folder, or none chosen] · — · Send now ⇧^D · Put in Outbox ^S · Attach file... ^T [these three grey: no editor] ·
-  Address book... ^B [grey: no editor and no account]
-- **Folder**: Show folders · Refresh folder list · New folder... [grey: no account or POP] · Rename folder... ·
-  Delete folder... [grey: local, system or unselectable folder] · — · Download missing messages [grey: local or
+- **File**: Check mail ⇧^N · Send Outbox · — · Save attachment... [gray: no message with parts] · — · Close window
+  ^U · Next window ^W [gray: unless the editor and the main window are both open] · Quit ^Q
+- **Edit**: Cut ^X [gray: editor not on top] · Copy ^C [gray: unless editor on top, a message shown, or the folders
+  window with a folder] · Paste ^V [gray: editor not on top] · — · Select all ^A [gray: no folder open]
+- **Message**: New message ^N · — · Reply ^R · Reply to all ⇧^R · Forward ⇧^F [all three gray: no message shown] · —
+  · ✓ Find... ^F (the find bar is open) [gray: no folder] · — · Mark as read · Mark as unread ⇧^U · Flag ^G · Move
+  to... ^M · Delete Del [these five gray: not one message or a selection] · Download again [gray: POP / local
+  folder, or none chosen] · — · Send now ⇧^D · Put in Outbox ^S · Attach file... ^T [these three gray: no editor] ·
+  Address book... ^B [gray: no editor and no account]
+- **Folder**: Show folders · Refresh folder list · New folder... [gray: no account or POP] · Rename folder... ·
+  Delete folder... [gray: local, system or unselectable folder] · — · Download missing messages [gray: local or
   unselectable]
 - **Options**: Accounts... · Settings... ^, · Font... · — · ✓ Work offline · ✓ Direct connection (TLS) · ✓ Translate ·
   ✓ Protocol log
@@ -451,43 +451,43 @@ app greys it; — is a line. Items are in menu order.
 
 ### EFTP 2.2 (`ui/main.c`)
 - **EFTP**: About EFTP...
-- **File**: Sites... ^K · Quick connect... · Disconnect ^D [grey: not connected] · — · Quit ^Q (no Close window; ^U quits)
-- **Edit**: Cut ^X [always grey] · Copy ^C [grey: focus not on a file pane] · Paste ^V [always grey] · — · Select all ^A
-- **Local**: Upload ^T [grey: not connected or no local file] · — · New folder... ^N [grey: no local folder] ·
-  Rename... ^E [grey: not exactly one] · Delete... Del [grey: none] · — · Refresh ^R
-- **Remote**: Download ^T [grey: not connected or none] · — · New folder... ^N · Rename... ^E · Delete... Del ·
-  Permissions... ^I [these grey: not connected / not exactly one as fits] · — · Refresh ^R [grey: not connected]
-- **Transfers**: Retry the failed ones [grey: none failed or stopped] · Clear the finished ones [grey: none] · Clear
-  the list [grey: empty] · — · ✓ Server messages ^L (the log pane shown)
+- **File**: Sites... ^K · Quick connect... · Disconnect ^D [gray: not connected] · — · Quit ^Q (no Close window; ^U quits)
+- **Edit**: Cut ^X [always gray] · Copy ^C [gray: focus not on a file pane] · Paste ^V [always gray] · — · Select all ^A
+- **Local**: Upload ^T [gray: not connected or no local file] · — · New folder... ^N [gray: no local folder] ·
+  Rename... ^E [gray: not exactly one] · Delete... Del [gray: none] · — · Refresh ^R
+- **Remote**: Download ^T [gray: not connected or none] · — · New folder... ^N · Rename... ^E · Delete... Del ·
+  Permissions... ^I [these gray: not connected / not exactly one as fits] · — · Refresh ^R [gray: not connected]
+- **Transfers**: Retry the failed ones [gray: none failed or stopped] · Clear the finished ones [gray: none] · Clear
+  the list [gray: empty] · — · ✓ Server messages ^L (the log pane shown)
 - **Options**: Settings... ^, · Font... · ✓ Show hidden files · — · ✓ Direct connection (TLS) · — · ✓ Protocol log
 - **Help**: EFTP help Help · Keys...
 
 ### EUpdate 2.02 (`ui/main.c`; read at 2.0, corrected 9 Nov)
 - **EUpdate**: About EUpdate...
 - **File**: Quit ^Q
-- **Edit**: Copy ^C [grey: repositories pane with nothing selected, or found pane empty] · — · Select all ^A [grey: no
+- **Edit**: Copy ^C [gray: repositories pane with nothing selected, or found pane empty] · — · Select all ^A [gray: no
   repositories]
-- **Repository**: Find on GitHub... ^F · Follow... ^N [both grey while a job runs] · — · Check for releases ^R [grey: job, or
-  none followed] · Update ^D [grey: job, or nothing selected and nothing new] · Update all that are new ⇧^D [grey: job
-  or none new] · Download again [grey: job or none selected] · — · Get info... ^I [grey: job, or not exactly one] ·
-  Unfollow Del [grey: job or none selected]
-- **Options**: Settings... ^, [grey while a job runs] · Font... · — · ✓ Protocol log (2.0 also had ✓ Hebrew keyboard F10:
+- **Repository**: Find on GitHub... ^F · Follow... ^N [both gray while a job runs] · — · Check for releases ^R [gray: job, or
+  none followed] · Update ^D [gray: job, or nothing selected and nothing new] · Update all that are new ⇧^D [gray: job
+  or none new] · Download again [gray: job or none selected] · — · Get info... ^I [gray: job, or not exactly one] ·
+  Unfollow Del [gray: job or none selected]
+- **Options**: Settings... ^, [gray while a job runs] · Font... · — · ✓ Protocol log (2.0 also had ✓ Hebrew keyboard F10:
   removed in 2.01; 2.02 removed the start-up tick and `HEBREW=`)
 - **Help**: EUpdate help Help · Keys...
 
 ### EWeb 0.81 (`ui/main.c`: `m_*`, `menu_update`, `bm_items`)
 - **EWeb**: About EWeb...
 - **File**: New window ^N · Open address... ^L · Open file... ^O · Save page as... ^S · — · Reload ^R · Stop Esc · — · Close
-  window ^U · Next window ^W · Quit ^Q (while a page loads everything is grey except Stop, Copy, Select all, Quit,
-  Write a log and the Forget / Empty items; Next window is also grey with one window, Save without a page)
-- **Edit**: Cut ^X · Copy ^C · Paste ^V [Cut, Paste grey unless the address field has the focus; Copy also with a page] ·
-  — · Select all ^A · — · Find... ^F · Find next ^G · Find previous ⇧^G [grey: no page]
-- **View**: Back Undo · Forward ⇧^Z · Home · History ^Y · — · Larger text ^+ [grey at 200 %] · Smaller text ^- [grey at
-  50 %] · Actual size ^0 [grey at 100 %] · Encoding... · — · ✓ Show pictures · ✓ Translate (not in EWEBST.PRG) · — · ✓
-  Through the Gateway's browser [grey: no Gateway] · Live view [grey: no Gateway]
-- **Bookmarks**: Add bookmark ^D [grey: no page or an about: page] · Show bookmarks ^B · a line, then the first 20
+  window ^U · Next window ^W · Quit ^Q (while a page loads everything is gray except Stop, Copy, Select all, Quit,
+  Write a log and the Forget / Empty items; Next window is also gray with one window, Save without a page)
+- **Edit**: Cut ^X · Copy ^C · Paste ^V [Cut, Paste gray unless the address field has the focus; Copy also with a page] ·
+  — · Select all ^A · — · Find... ^F · Find next ^G · Find previous ⇧^G [gray: no page]
+- **View**: Back Undo · Forward ⇧^Z · Home · History ^Y · — · Larger text ^+ [gray at 200 %] · Smaller text ^- [gray at
+  50 %] · Actual size ^0 [gray at 100 %] · Encoding... · — · ✓ Show pictures · ✓ Translate (not in EWEBST.PRG) · — · ✓
+  Through the Gateway's browser [gray: no Gateway] · Live view [gray: no Gateway]
+- **Bookmarks**: Add bookmark ^D [gray: no page or an about: page] · Show bookmarks ^B · a line, then the first 20
   bookmarks, titles cut at 30 characters with `...`
-- **Options**: Settings... ^, · ✓ Direct connection · ✓ Run this site's scripts (not in EWEBST.PRG; grey on a page that
+- **Options**: Settings... ^, · ✓ Direct connection · ✓ Run this site's scripts (not in EWEBST.PRG; gray on a page that
   has no site; it edits `SCRIPTS=` / `NOSCRIPTS=` per site) · ✓ Write a log · — · Use this page as home · — · Forget
   cookies... · Forget history... · Empty the cache...
 - **Help**: EWeb help Help · Keys...
@@ -496,12 +496,12 @@ app greys it; — is a line. Items are in menu order.
 - **EHypView**: About EHypView...
 - **File**: New window ^N · Open hypertext... ^O · Library and search ^L · — · Next window ^W · Close window ^U · — · Quit ^Q
   (Next window before Close window: MD8)
-- **Edit**: Cut ^X · Copy ^C · Paste ^V [Cut, Paste grey unless the library window is on top; Copy also with a page]
+- **Edit**: Cut ^X · Copy ^C · Paste ^V [Cut, Paste gray unless the library window is on top; Copy also with a page]
 - **View**: Font... ⇧^F · — · Larger text ^+ · Smaller text ^-
-- **Navigate**: Back Undo · Forward ⇧Undo · Link in new window ⇧Return · Link in new tab ^Return [the two grey: no
+- **Navigate**: Back Undo · Forward ⇧Undo · Link in new window ⇧Return · Link in new tab ^Return [the two gray: no
   link chosen] · — · Main page ^Home · Contents ^T · Index ^I · Help page Help · See also... · — · Previous page ^Left
-  · Next page ^Right (each grey when the page has none)
-- **Bookmarks**: Add bookmark ^D [grey: none to add] · Remove bookmark [grey: page not bookmarked] · a line, then the
+  · Next page ^Right (each gray when the page has none)
+- **Bookmarks**: Add bookmark ^D [gray: none to add] · Remove bookmark [gray: page not bookmarked] · a line, then the
   bookmarks, titles cut at 32
 - **Options**: Settings... ^,
 - **Help**: EHypView guide (no key shown; the Help key is Navigate > Help page)
@@ -513,7 +513,7 @@ app greys it; — is a line. Items are in menu order.
 - **Edit**: Copy event ^C
 - **View**: ✓ Day D · ✓ Week W · ✓ Month M · ✓ Year Y (the one shown is ticked) · — · Today ^T · Go to date... ^G ·
   Find... ^F · — · ✓ Calendar list ⇧^S
-- **Event**: New event ^N · New all-day event · — · Open... [grey: no event chosen] · Duplicate · Delete... [grey unless
+- **Event**: New event ^N · New all-day event · — · Open... [gray: no event chosen] · Duplicate · Delete... [gray unless
   the event is on a writable calendar]
 - **Options**: Settings... ^, · Font... · — · ✓ Work offline · ✓ Direct connection (TLS) · ✓ Write a log
 - **Help**: ECal help Help · Keys...
@@ -523,8 +523,8 @@ app greys it; — is a line. Items are in menu order.
 - **File**: Add account... · — · Import vCards... · Export vCards... · Sync Contact Photos... · — · Refresh ^R · Refresh
   everything ⇧^R · — · Quit ^Q
 - **View**: Find ^F · — · ✓ Groups ⇧^S
-- **Contact**: New contact ^N · New group ^G · — · Edit contact... ^E [grey: none or several chosen] · Copy contact ^C
-  [grey: none chosen and no search text] · Delete... Del [grey: none] · — · Select all ^A [grey: fewer than two
+- **Contact**: New contact ^N · New group ^G · — · Edit contact... ^E [gray: none or several chosen] · Copy contact ^C
+  [gray: none chosen and no search text] · Delete... Del [gray: none] · — · Select all ^A [gray: fewer than two
   listed, or choosing for another program]
 - **Options**: Settings... ^, · Font... · — · ✓ Work offline · ✓ Direct connection (TLS) · ✓ Write a log
 - **Help**: EContact help Help · Keys...
@@ -536,16 +536,16 @@ app greys it; — is a line. Items are in menu order.
 - **Chat**: New chat ^N · Search chats ^F · Attach file... ^O
 - **Options**: Settings... ^, · — · Account... F8 · Font...
 - **Help**: ClaudeST help Help · Keys...
-- Nothing is greyed (`menu_ienable` is not called). Settings has three rows: Gateway address, Gateway port, Hebrew in fonts (radio buttons). The About box always shows the STinG line. (2.1's list had the three baud ticks and the Network/Serial ticks: removed.) Still open from the evaluation: MD7 (`Close window ^U` beside Quit in a one-window program) was fixed in 2.2.
+- Nothing is grayed (`menu_ienable` is not called). Settings has three rows: Gateway address, Gateway port, Hebrew in fonts (radio buttons). The About box always shows the STinG line. (2.1's list had the three baud ticks and the Network/Serial ticks: removed.) Still open from the evaluation: MD7 (`Close window ^U` beside Quit in a one-window program) was fixed in 2.2.
 
 ### EPDF 2.1 (`src/gem/menu.c`, `epdf.c:menu_states`)
 - **EPDF**: About EPDF...
-- **File**: Open... ^O · Save Optimised... [grey: not a converted PDF] · ✓ Open on the Gateway · Settings... ^, · — · Quit ^Q
+- **File**: Open... ^O · Save Optimized... [gray: not a converted PDF] · ✓ Open on the Gateway · Settings... ^, · — · Quit ^Q
   (Settings belongs in Options: MD1)
-- **Edit**: Copy ^C [grey: nothing selected] · Select all ^A · — · Find... ^F · Find next ^G · Find previous ⇧^G [the Find
-  items grey: no document; next and previous also without find text]
-- **View**: Font... ⇧^F · — · ✓ The page's lines · ✓ Pages [grey: no pages kept whole] · ✓ Translate · Zoom in + · Zoom out -
-  [grey: not in Pages mode, or at the limit]
+- **Edit**: Copy ^C [gray: nothing selected] · Select all ^A · — · Find... ^F · Find next ^G · Find previous ⇧^G [the Find
+  items gray: no document; next and previous also without find text]
+- **View**: Font... ⇧^F · — · ✓ The page's lines · ✓ Pages [gray: no pages kept whole] · ✓ Translate · Zoom in + · Zoom out -
+  [gray: not in Pages mode, or at the limit]
 - **Page**: Previous page ^Left · Next page ^Right · — · First page ^Home · Last page ⇧^Home
 - **Help**: EPDF guide (no key shown; Help works). No Options title.
 - **EConvert** (`src/econv/econvert.c`): **EConvert** (About EConvert...) · **File** (Add files... ^O, Add folder..., Clear
@@ -560,7 +560,7 @@ app greys it; — is a line. Items are in menu order.
   is replaced in place)
 - **Options**: ✓ Direct connection · ✓ Through the Gateway (exactly one set) · — · Settings... ^,
 - **Help**: EPlay guide Help
-- Nothing is greyed (`menu_ienable` is not called). `Delete`, `ClrHome` and `Space` are shown bare: MD14.
+- Nothing is grayed (`menu_ienable` is not called). `Delete`, `ClrHome` and `Space` are shown bare: MD14.
 
 ### Where the same command is
 As built at the tags; the rules of 1.5 say where each is going.
@@ -588,7 +588,7 @@ As built at the tags; the rules of 1.5 say where each is going.
   EWeb `ui/main.c:shortcut`, `ui/win.c:win_key`; EHypView `src/gem/ehypview.c:app_key`, `key`; ECal
   `ui/win.c:win_key`; EContact `ui/win.c:win_key`, `ui/list.c:list_key`; ClaudeST `st/claudest.c:handle_key`;
   EPDF `src/gem/epdf.c:key`; EPlay `ui/main.c` (event loop, `list_keys`, `music_keys`).
-- **Greying** is done in `menu_update()` (EMail, EFTP, EUpdate, EWeb, EContact), `event_items` (ECal),
+- **Graying** is done in `menu_update()` (EMail, EFTP, EUpdate, EWeb, EContact), `event_items` (ECal),
   `update_menu` (EHypView), `menu_states` (EPDF). The caches that spare AES calls: `enable()` comparing
   `ob_state & DISABLED` (EMail, EFTP), a remembered last value (ECal, EWeb, EHypView, EPDF), a bit mask (EUpdate).
 - **Not in the code:** a context-sensitive Help page (not wanted now: D12); a `menu_drop` in any app but EContact (the shared `dlg_evnt` drops it now).

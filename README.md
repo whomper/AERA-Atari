@@ -27,18 +27,18 @@ AERA app repo follows what's here, so the programs feel like one family on the A
 |---|---|
 | [`standards/ATARI-APP-GUIDELINES.md`](standards/ATARI-APP-GUIDELINES.md) | how every AERA GEM program behaves: About box, program and desk accessory, menus and shortcuts, right-click menus, drag and drop, help, windows, settings, alerts, networking and security |
 | [`standards/ATARI-XL-GUIDELINES.md`](standards/ATARI-XL-GUIDELINES.md) | the same for the 8-bit programs (EDOS, EFTP_XL): sources and comments, the disk, keys, RESET, memory, the font, releases |
-| [`standards/GITHUB-IDENTITY.md`](standards/GITHUB-IDENTITY.md) | how the repos present themselves: colours, type, logos, README layout, names, wording, descriptions |
+| [`standards/GITHUB-IDENTITY.md`](standards/GITHUB-IDENTITY.md) | how the repos present themselves: colors, type, logos, README layout, names, wording, descriptions |
 | [`standards/repo-template/`](standards/repo-template/) | the files every app repo carries (README skeleton, CLAUDE.md, CI and Release workflows…) and how to move a repo over |
-| [`brand/`](brand/) | the AERA logos, the app icons, the AERA desktop folder icon (`icons/AERA.RSC`, 16 and 256 colours), the social-preview images and the scripts that draw them |
+| [`brand/`](brand/) | the AERA logos, the app icons, the AERA desktop folder icon (`icons/AERA.RSC`, 16 and 256 colors), the social-preview images and the scripts that draw them |
 | [`profile/`](profile/) | the draft README for the GitHub profile page |
 | [`xl/`](xl/) | the 8-bit programs' shared tools and includes (cross assembler, tokeniser, source disk, AERA.FNT, AXEQU/AXLOAD/AXRESET/AXFONT/AXERR, release workflows), pulled in with `git subtree` |
 | [`common/`](common/) | the code the apps share, pulled into each app with `git subtree`: the C library and start-up, TLS and connections (and the Falcon's DSP), Hebrew, dates and time zones, the GEM building blocks (alerts, dialogs and long text fields, menus, About box, help, clipboard, drag and drop, the crash catcher), the help front page, the build tools and the test machines |
 
-## Licence
+## License
 
 The code and documents here are free software under the GNU General Public License, version 2 or (at
 your option) any later version; see [COPYING](COPYING). The fonts in `brand/fonts/` are under the SIL
-Open Font License; BearSSL in `common/third_party/` under the MIT licence, and so the parts of
+Open Font License; BearSSL in `common/third_party/` under the MIT license, and so the parts of
 `common/src/qr.c` ported from Project Nayuki's QR Code generator (`common/third_party/qrcodegen/`);
 `common/certs/CACERT.PEM` under the Mozilla Public License 2.0.
 

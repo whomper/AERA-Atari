@@ -178,12 +178,12 @@ START    LDA #<BSS          ; zero BSS..BSSEND
 ## 3. Keys and screen
 
 ### 3.1 The look (must)
-- The family font, `AERA.FNT` (5.3), and the family colours:
+- The family font, `AERA.FNT` (5.3), and the family colors:
   - black while waiting;
   - green while reading;
   - red before anything is written or erased.
   `xl/src/AXEQU.M65` gives them names (`AXCWAIT`, `AXCREAD`, `AXCWRITE`). The program puts back
-  DOS's font and colours when it quits.
+  DOS's font and colors when it quits.
 - A title line in inverse with `NAME x.y ... (C) AERA 2026`, and a status line.
 
 ### 3.2 Family keys (must)
@@ -222,7 +222,7 @@ BREAK does the same.
 RESET brings the program back to its main screen or menu, with files closed (and EFTP_XL's
 connections). It never drops to DOS while the program is in memory.
 - At start, the program keeps DOSINI and points it at its handler. The handler calls the kept DOSINI,
-  then the program's warm start. The font and colours are set again.
+  then the program's warm start. The font and colors are set again.
 - When the program leaves (quit to DOS, cartridge, Go To, a load that replaces it), DOSINI goes back
   to DOS's.
 - `xl/src/AXRESET.M65` does both (`AXSTART`, `AXQUIT`, then RESET comes to `AXWARM`); EDOS's
