@@ -113,7 +113,7 @@ speed is the focus again.
   reported in a scroll): ECal's scroll step Falcon-4:256 NVDI 40 -> 55 ms, Falcon-4:16 20 -> 30, in Hatari. Accepted
   (14 Nov). Each app that takes it pairs its own scroll rows.
 - **ClaudeST 2.10** (Write a log, the 6.5 rule): Settings opened on the ST 230 -> 250-260 ms (one row more,
-  the family's tick box), the Falcon 100 -> 105. Accepted (14 Nov).
+  the family's check box), the Falcon 100 -> 105. Accepted (14 Nov).
 - **EPDF 2.26, the sync to 480f2ef**: in bands p2 18810 -> 18890 ms (+80, 0.4 %): the cost of jdcoefct's ticks
   (AERA_TICK, 30d7f2c; a pad inside pic.c changed nothing), part of the change accepted for p3; CONVTEST
   p6 +60 is the rig's spread (103,635-103,730 over four rounds). Released before the speed.py pairs were in; open (14 Nov). With it ST:med against 2.25: next page

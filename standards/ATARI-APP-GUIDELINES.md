@@ -798,7 +798,7 @@ Erez Yaary", the copyright line, the three status lines below, "Free software un
   1. **The connection**, in apps that use the network: the network stack (STinG, MiNTnet, or "No
      network"), how the app reaches its servers ("Direct", "Gateway", "No Gateway"; ClaudeST:
      "Serial port, 19200 baud") and its state ("online" with a connection open, "ready",
-     "offline" when Work offline is ticked). Nothing else: TLS.OVL's version and the DSP matter
+     "offline" when Work offline is checked). Nothing else: TLS.OVL's version and the DSP matter
      only when something goes wrong, and the app's log has them.
   2. **The app's own line:** one thing it holds or is doing, in a few words. ECal its events and
      calendars, EContact its contacts and address books, EMail its accounts and unread mail, EFTP
@@ -1153,7 +1153,7 @@ meaning than the plain key (D1). Checked in Hatari on TOS 1.04 and 4.04 (`common
 **A program with several windows keeps them in common's `ui/winset.c`** (decided 1 Dec 2026): the front window
 (WF_TOP, else the program's last), ^W to the one longest behind and round them all (decided 2 Dec 2026: for every app, EWeb's opened-order ^W included) (nothing with one), ^U the front
 one (a PRG ends with its last), and a Window menu's entries where the program has one (its windows by name, the
-oldest first, the front one ticked, a title cut at 30 characters with "..."). When the AES gives no more windows, `winset_no_window(NAME)`:
+oldest first, the front one checked, a title cut at 30 characters with "..."). When the AES gives no more windows, `winset_no_window(NAME)`:
 `[1][NAME can't open another|window: the AES has no|more. Close one first.][ OK ]`. EPDF first; EWeb, EHypView
 and EMail move onto it with a release each makes anyway.
 
@@ -1163,8 +1163,8 @@ Contents per app, geometry and keys: [ui/MENUS.md](ui/MENUS.md) section 3.
   mouse, on the press,** the item under it selected first. Text fields have one only in EWeb's address field
   and EMail's editor; a toolbar button has its own pop-up only where it opens a menu (EHypView's Back history).
 - **It is drawn by the shared `popup_m()`** (`common/ui/popup.c`, hub done 9 Nov 2026, D15), which adds the margin
-  itself so that ticked and unticked text line up: a label is its words, `"-"` a line, `"~"` grayed, `"\x08"`
-  ticked, every text 2 cells in and the tick in the margin. `popup()` stays as it was (the label carries two
+  itself so that checked and unchecked text line up: a label is its words, `"-"` a line, `"~"` grayed, `"\x08"`
+  checked, every text 2 cells in and the tick in the margin. `popup()` stays as it was (the label carries two
   spaces of padding, text 4 cells in) for the apps that have not moved: an app changes its calls to `popup_m()`
   and drops its padding in one commit when it syncs `common/`. Nothing else draws a pop-up.
 - **The first entry is the double-click action.** The menu repeats commands that exist in the menu bar, with
@@ -1802,12 +1802,12 @@ app's main window: [ui/WINDOWS.md](ui/WINDOWS.md).
 
 ### 5.7 Pop-up buttons, frames and edges (must; a tester's report, 27 Oct 2026)
 - **A button with a down arrow opens a pop-up menu there and then:** the shared `popup()` (3.3),
-  over the button, the choice it shows ticked; a click on another choice changes it at once.
+  over the button, the choice it shows checked; a click on another choice changes it at once.
   **How the button is drawn** (EHypView's `start_show`, EMail's `Translate into`): a `G_BOXTEXT` with
   `TOUCHEXIT` and `te_thickness = -1` (an outline), its text a space, the choice padded to the button's width, and
   the system font's down-arrow character `\x02` as the last character: `sprintf(label, " %-21s\x02", choice)`.
   It sits in the settings' value column (`SX + 30`) or after its label; it is never a plain button
-  and never a drop-down drawn by the app. **The menu opens with the ticked row over the button** (D27): EHypView
+  and never a drop-down drawn by the app. **The menu opens with the checked row over the button** (D27): EHypView
   does; EFTP, ECal, EContact, EMail and EPlay change (CONTROLS 5, ui/DEVIATIONS.md C8).
 - **A choice from a long list is not a pop-up** (EMail's and ECal's time zones, some 400): its
   button shows the choice and ends in "…", with no arrow, and opens a dialog with the list (and a
@@ -2039,7 +2039,7 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
     nothing; common's settings.c, 3 Dec 2026). One page's objects are shown at a time (`page_of[]`, `show_page()`); a click on a name changes the
     page and the dialog stays open.
   - **The settings.** Labels are `G_STRING`s at column `SX`; the values' column is `SX + 30` (EMail's `FX`);
-    a tick is `d_tick` (the family's tick box, then its words), a field is `d_field` (framed, 5.4), a
+    a tick is `d_tick` (the family's check box, then its words), a field is `d_field` (framed, 5.4), a
     choice of up to four is radio buttons (the engine grays one that does not apply; D24), of more a pop-up button
     (5.7), from many a button ending in "..." (5.7). **No explanations in Settings** (decided 3 Dec 2026:
     explanations are for the help file): a page holds labels, ticks, fields, choices and their units (KB, %,
@@ -2092,8 +2092,8 @@ read back, so it goes back to 0 dB, the value TOS starts with. The YM goes only 
   `db_button`, `db_band`, `db_end`), both lifted out of EMail 2.14's `settings_sidebar()`, `show_page()` and `d_*`
   (EFTP's, EUpdate's and EWeb's `ui/dialogs.c` and EHypView's `src/gem/settings.c` were copies of them). **An app writes only its pages**: an array of
   `{ "Name", build }` and, for each, a function that adds that page's words and values at column `x`, row `y`:
-  `set_text`, `set_tick` (the family's tick box), `set_field`, `set_long` (5.4), `set_popup` (the pop-up button of
-  5.7, opened over its button with the choice ticked), `set_button` and `set_value` (a button that opens an app's
+  `set_text`, `set_tick` (the family's check box), `set_field`, `set_long` (5.4), `set_popup` (the pop-up button of
+  5.7, opened over its button with the choice checked), `set_button` and `set_value` (a button that opens an app's
   dialog or list), `set_y(s, n)` (row n with the family's air between rows). The list, the band, the line, the bar,
   the heading, Cancel and OK and the geometry above are the code's and are not passed in: an app gives the page
   width (42, EWeb 44), the height in rows, and its pages. The values are the app's own variables, passed by pointer;
@@ -2505,7 +2505,7 @@ for every app (the ones in maintenance too: section 8).
   `TLSOVL_MAJOR`, and a program refuses a TLS.OVL of another major.
 - **Saying what's wrong.** A missing, damaged or unsuitable TLS.OVL, or a 68000, gives
   `tls_ovl_load`'s error in an alert, never a crash. The program calls `tls_ovl_load` when Direct
-  connection is ticked in Settings, so the user hears at once, not at the first connection. The log
+  connection is checked in Settings, so the user hears at once, not at the first connection. The log
   says "TLS.OVL 1.0 loaded, 139 KB, 50 ms"; the About box names `tls_ovl_version()` beside the
   connection.
 - **The name.** The user sees **Direct connection** (decided 24 Oct 2026) in the menu, Settings' Gateway
@@ -2536,6 +2536,10 @@ notes, the web pages and the Gateway's texts. It replaces British English, which
   that go with them in the INF files, the help file, the docs and the release notes change. Internal
   identifiers (function and variable names) and code comments change only when the file is next touched.
   Character sets, keyboard layouts and the Atari's own words (TOS, GEM names) are untouched.
+- **"Check box", not "tick box"** (decided 26 Dec 2026): a box the user ticks is a check box, its state "checked" /
+  "unchecked", the action "check" / "uncheck"; a menu item with a mark is "checked". "Tick" stays only for the
+  200 Hz clock tick and the code's own names (`tick_image`, `tick()`): the user sees "check box", and the
+  help file, README and docs say so. Done with each app's sweep (common's shown words: none).
 - **Stored settings and wire words:** an INF key spelled the British way (a COLOUR... key) is read once
   under its old name and written under the new one, as D43 did (the new key wins); the old name is never
   written again. A word on a wire protocol (a request parameter, a Gateway option such as `colouronly`)
@@ -2738,7 +2742,7 @@ program's window.
 | 5.6 A bitmap tick for on/off, radio buttons for up to four choices, a pop-up above (D23, D24; the engine's `set_radio`, `set_radio_enable`, `set_popup_enable` are built, 9 Nov: apps adopt) | ✓ (9010f41, e8bf4cb, 1b4506b; the repeat end stays a pop-up, decided 17 Nov; 2.54) | ✓ (dc9ec257, 2.9: radios on their own rows; bitmap ticks since 2.0) | ✓ (6dd8edac; no 2-4 choice control) | ✓ (ticks bitmaps; the Protocol as four radios, 193b266 on main; the Site Manager 66 wide) | ✓ (START four radios, 2.9) | ✓ (e69123d4 and the engine; no radios left) | ✓ (bitmap ticks; Scripts' two ticks, a question to the owner) | ✓ (set_tick; EConvert's pop-ups) | ? |
 | 5.10 The controls and the Settings pages can be reached from the keyboard (D25; `dlg_keys` and the engine's Tab, Space and arrows are built, 9 Nov: apps adopt) | ✓ (the engine and field.c; 2.54) | ✓ (dc9ec257, 2.9: Tab, Space, arrows, the ring; settings_keys.py) | ✓ (67bbc4ea, 2.22: its own reach) | ✓ (f78773f, ac44cda on dlg_do (C11); 2.13) | ✓ (Settings on settings.c; 2.7) | ✓ (d6944bfd and the engine; 2.11) | ✓ (5197f567: settings.c; the other dialogs a field and buttons) | ✓ (settings_run's keys) | ✓ (6ba89f273, 1.14) |
 | 5.10 Dialog buttons 10 wide (D26) | ✓ (2.54) | ✓ (50c6d0d6) | ✓ (Languages... 14) | ✓ (0930976) | ✓ (ask.c and the engine) | ✓ (f7f4320e, 2.11) | ✓ | ✓ (b39b6cb6b) | ✓ (6ba89f273, 1.14) |
-| 5.7 A pop-up opens with the ticked row over its button (D27) | ✓ (4ce7333, 65e6cb5; 2.47) | ✓ (eea9b0e0) | ✓ (6dd8edac) | ✓ (9443153, popup_over) | ✓ (e5b671a, 2.1) | ✓ (2.5) | ✓ (5197f567) | ✓ (popup_m, e3023e3f0) | ✓ (6ba89f273, 1.14) |
+| 5.7 A pop-up opens with the checked row over its button (D27) | ✓ (4ce7333, 65e6cb5; 2.47) | ✓ (eea9b0e0) | ✓ (6dd8edac) | ✓ (9443153, popup_over) | ✓ (e5b671a, 2.1) | ✓ (2.5) | ✓ (5197f567) | ✓ (popup_m, e3023e3f0) | ✓ (6ba89f273, 1.14) |
 | 3.5 Esc never cancels over a filter field (D28) | n/a (no filter field) | ✓ (eea9b0e0; esc_test.py) | ✓ (ui/find.c) | n/a (no filter field) | ✓ (the library's search field) | ✓ | — (EUpdate —) | — | ✗ |
 | 5.10 An out-of-range number is refused with an alert that says what to type (D30) | ✓ (the model, D30; Settings' number_ok) | ✓ (f77dcc45, 2.9: the Gateway's port) | ✓ (6dd8edac) | ✓ (231cecb, 7fd7d21, on main) | n/a (no number field: START's seconds are chosen) | ✓ (b736182e, 2.11: port, IP address) | ✓ (9c21430c, de7fec4a) | ✓ (8a6dacf2f, 2.38) | ✓ (6ba89f273, 1.14) |
 | 6.3 Job formats `45%`, `2 min left`, `12 KB of 3.4 MB` (D35) | — | ✓ (eea9b0e0) | — | ✓ (9443153; the Transfers rows keep "100/200KB": decided 22 Nov 2026) | ✓ (3ed23d4, "Searching... 45%") | n/a | ~ (12 KB of 3.4 MB done; % and time left to do) | ✓ (b39b6cb6b, 422e70dbb) | ? |
@@ -2760,7 +2764,7 @@ program's window.
 
 **Rows added on 9 Nov 2026** for the decisions D1 to D54 ([ui/DECISIONS-2026-11-09.md](ui/DECISIONS-2026-11-09.md)).
 ✗ = the evaluation of 9 Nov shows the app differs from the rule; ? = the app's reply says it already matches, or it
-was not reported, or the rule is not checked against the final text yet; — = does not apply. **Nothing is ticked**
+was not reported, or the rule is not checked against the final text yet; — = does not apply. **Nothing is checked**
 until the app's session reports it. EUpdate has no column in this table: its mark is in the EWeb column, in
 brackets. Maintenance apps (section 8's mode) take a ✗ with a release they make anyway; the focus apps take theirs
 as work. A row marked "waits for the hub" cannot be met before the shared code is out.

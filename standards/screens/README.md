@@ -27,15 +27,15 @@ Real screens of the latest releases of the AERA Atari apps, for the guidelines (
 - [`menu-email-edit-f16.png`](menu-email-edit-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). Edit menu: Cut, Copy, Paste grayed while no text is chosen; Select all enabled
 - [`menu-email-message-f16.png`](menu-email-message-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). Message menu with a message open: Reply/Forward/Delete enabled; Send now, Put in Outbox, Attach file grayed (only a message being written)
 - [`menu-email-folder-f16.png`](menu-email-folder-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). Folder menu: Show folders, Refresh folder list, New folder...; 'Rename folder...' and 'Delete folder...' grayed (the Inbox is chosen); Download missing messages
-- [`menu-email-options-f16.png`](menu-email-options-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). Options menu, nothing ticked: Accounts..., Settings... (^,), Font..., then the switches
-- [`menu-email-options-ticked-f16.png`](menu-email-options-ticked-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). Options menu with 'Direct connection (TLS)' ticked (the tick stands in the left margin)
+- [`menu-email-options-f16.png`](menu-email-options-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). Options menu, nothing checked: Accounts..., Settings... (^,), Font..., then the switches
+- [`menu-email-options-ticked-f16.png`](menu-email-options-ticked-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). Options menu with 'Direct connection (TLS)' checked (the tick stands in the left margin)
 - [`menu-email-help-f16.png`](menu-email-help-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). Help menu
 - [`menu-eftp-desk-f16.png`](menu-eftp-desk-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). Desk menu
 - [`menu-eftp-file-f16.png`](menu-eftp-file-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). File menu: Sites... (^K), Quick connect..., 'Disconnect' (^D) grayed while not connected, Quit (^Q)
 - [`menu-eftp-local-f16.png`](menu-eftp-local-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). Local menu: Upload, Rename..., Delete... grayed while nothing is chosen
 - [`menu-eftp-remote-f16.png`](menu-eftp-remote-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). Remote menu while not connected: every entry grayed (Download, New folder..., Rename..., Delete..., Permissions..., Refresh), shortcuts still in the column
 - [`menu-eftp-transfers-f16.png`](menu-eftp-transfers-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). Transfers menu: all but 'Server messages' grayed while the list is empty
-- [`menu-eftp-options-f16.png`](menu-eftp-options-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). Options menu with 'Protocol log' ticked (LOG=1), 'Direct connection (TLS)' not
+- [`menu-eftp-options-f16.png`](menu-eftp-options-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). Options menu with 'Protocol log' checked (LOG=1), 'Direct connection (TLS)' not
 - [`menu-eftp-help-f16.png`](menu-eftp-help-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). Help menu
 - [`menu-ehypview-desk-f16.png`](menu-ehypview-desk-f16.png): EHypView 1.39, Falcon:16, TOS 4.04 (3D). Desk menu
 - [`menu-ehypview-file-f16.png`](menu-ehypview-file-f16.png): EHypView 1.39, Falcon:16, TOS 4.04 (3D). File menu: 'Next window' grayed with one window
@@ -47,19 +47,19 @@ Real screens of the latest releases of the AERA Atari apps, for the guidelines (
 - [`menu-ehypview-help-f16.png`](menu-ehypview-help-f16.png): EHypView 1.39, Falcon:16, TOS 4.04 (3D). Help menu
 - [`menu-eupdate-file-f16.png`](menu-eupdate-file-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). File menu: Quit (^Q) alone
 - [`menu-eupdate-repository-f16.png`](menu-eupdate-repository-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). Repository menu: Find on GitHub... (^F), Follow... (^N), Check for releases (^R), Update (^D), Update all that are new (⇧^D); Download again, Get info... and Unfollow grayed with no row chosen
-- [`menu-eupdate-options-f16.png`](menu-eupdate-options-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). Options menu: Settings... (^,), Font..., Protocol log (not ticked)
+- [`menu-eupdate-options-f16.png`](menu-eupdate-options-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). Options menu: Settings... (^,), Font..., Protocol log (not checked)
 - [`menu-eweb-file-f16.png`](menu-eweb-file-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). File menu: Stop (Esc) grayed when nothing loads, 'Next window' grayed
 - [`menu-eweb-edit-f16.png`](menu-eweb-edit-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). Edit menu: Cut/Paste grayed, Find next/previous
-- [`menu-eweb-view-f16.png`](menu-eweb-view-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). View menu: Back/Forward grayed on the first page; 'Show pictures' ticked; the Gateway's browser entries grayed (no Gateway)
+- [`menu-eweb-view-f16.png`](menu-eweb-view-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). View menu: Back/Forward grayed on the first page; 'Show pictures' checked; the Gateway's browser entries grayed (no Gateway)
 - [`menu-eweb-bookmarks-f16.png`](menu-eweb-bookmarks-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). Bookmarks menu: Add bookmark (^D), Show bookmarks (^B)
-- [`menu-eweb-options-f16.png`](menu-eweb-options-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). Options menu: 'Direct connection' ticked; Settings... (^,); the 'Forget...' entries end in '...'
+- [`menu-eweb-options-f16.png`](menu-eweb-options-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). Options menu: 'Direct connection' checked; Settings... (^,); the 'Forget...' entries end in '...'
 - [`menu-ecal-file-f16.png`](menu-ecal-file-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). File menu
 - [`menu-ecal-edit-f16.png`](menu-ecal-edit-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). Edit menu
-- [`menu-ecal-view-f16.png`](menu-ecal-view-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). View menu: Day/Week/Month/Year with Month ticked, 'Calendar list' ticked, shortcuts in the column
+- [`menu-ecal-view-f16.png`](menu-ecal-view-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). View menu: Day/Week/Month/Year with Month checked, 'Calendar list' checked, shortcuts in the column
 - [`menu-ecal-event-f16.png`](menu-ecal-event-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). Event menu: Open..., Duplicate, Delete... grayed while no event is chosen
 - [`menu-ecal-options-f16.png`](menu-ecal-options-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). Options menu: Settings..., Font..., then Work offline / Direct connection (TLS) / Write a log
 - [`menu-econtact-file-f16.png`](menu-econtact-file-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). File menu
-- [`menu-econtact-view-f16.png`](menu-econtact-view-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). View menu with 'Groups' ticked
+- [`menu-econtact-view-f16.png`](menu-econtact-view-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). View menu with 'Groups' checked
 - [`menu-econtact-contact-f16.png`](menu-econtact-contact-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). Contact menu: New contact (^N), New group (^G); Edit contact..., Copy contact, Delete... and Select all greyed here
 - [`menu-econtact-options-f16.png`](menu-econtact-options-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). Options menu
 - [`menu-epdf-file-f16.png`](menu-epdf-file-f16.png): EPDF 2.1, Falcon:16, TOS 4.04 (3D). File menu: 'Save Optimized...' grayed
@@ -69,14 +69,14 @@ Real screens of the latest releases of the AERA Atari apps, for the guidelines (
 - [`menu-eplay-file-f16.png`](menu-eplay-file-f16.png): EPlay 1.10, Falcon:16, TOS 4.04 (3D). File menu
 - [`menu-eplay-view-f16.png`](menu-eplay-view-f16.png): EPlay 1.10, Falcon:16, TOS 4.04 (3D). View menu (Mini player)
 - [`menu-eplay-play-f16.png`](menu-eplay-play-f16.png): EPlay 1.10, Falcon:16, TOS 4.04 (3D). Play menu: Play/Pause (Space), Stop (Clr/Home), Shuffle, Repeat: off
-- [`menu-eplay-options-f16.png`](menu-eplay-options-f16.png): EPlay 1.10, Falcon:16, TOS 4.04 (3D). Options menu: 'Direct connection' ticked
+- [`menu-eplay-options-f16.png`](menu-eplay-options-f16.png): EPlay 1.10, Falcon:16, TOS 4.04 (3D). Options menu: 'Direct connection' checked
 - [`menu-email-desk-st1.png`](menu-email-desk-st1.png): EMail 2.14, ST:mono, TOS 1.04 (flat). Desk menu on the ST
 - [`menu-email-file-st1.png`](menu-email-file-st1.png): EMail 2.14, ST:mono, TOS 1.04 (flat). File menu on the ST (flat)
 - [`menu-email-message-st1.png`](menu-email-message-st1.png): EMail 2.14, ST:mono, TOS 1.04 (flat). Message menu on the ST
 - [`menu-email-options-st1.png`](menu-email-options-st1.png): EMail 2.14, ST:mono, TOS 1.04 (flat). Options menu on the ST
-- [`menu-email-options-ticked-st1.png`](menu-email-options-ticked-st1.png): EMail 2.14, ST:mono, TOS 1.04 (flat). Options menu on the ST with 'Work offline' ticked
+- [`menu-email-options-ticked-st1.png`](menu-email-options-ticked-st1.png): EMail 2.14, ST:mono, TOS 1.04 (flat). Options menu on the ST with 'Work offline' checked
 - [`menu-eftp-file-st1.png`](menu-eftp-file-st1.png): EFTP 2.2, ST:mono, TOS 1.04 (flat). File menu on the ST
-- [`menu-eftp-options-st1.png`](menu-eftp-options-st1.png): EFTP 2.2, ST:mono, TOS 1.04 (flat). Options menu on the ST with 'Protocol log' ticked
+- [`menu-eftp-options-st1.png`](menu-eftp-options-st1.png): EFTP 2.2, ST:mono, TOS 1.04 (flat). Options menu on the ST with 'Protocol log' checked
 - [`menu-ecal-view-st1.png`](menu-ecal-view-st1.png): ECal 2.46, ST:mono, TOS 1.04 (flat). View menu on the ST
 - [`menu-claudest-chat-st1.png`](menu-claudest-chat-st1.png): ClaudeST 2.1, ST:mono, TOS 1.04 (flat). ClaudeST's Chat menu on the ST (flat)
 - [`menu-claudest-options-st1.png`](menu-claudest-options-st1.png): ClaudeST 2.1, ST:mono, TOS 1.04 (flat). ClaudeST's Options menu on the ST with radio ticks: '19200 baud' and 'Serial port'
@@ -104,15 +104,15 @@ Real screens of the latest releases of the AERA Atari apps, for the guidelines (
 
 ## 3.5 Dialogs (and Esc/Undo); dialogs in an AES window under XaAES
 
-- [`dialog-eftp-sites-f16.png`](dialog-eftp-sites-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). EFTP's Sites dialog: list with New/Copy/Del, text fields (the cursor in Name), tick box, password field with its eye, a pop-up (FTP), a '...' button, a radio row (By type/As text/Binary), Cancel/Save/Connect with Connect the default
+- [`dialog-eftp-sites-f16.png`](dialog-eftp-sites-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). EFTP's Sites dialog: list with New/Copy/Del, text fields (the cursor in Name), check box, password field with its eye, a pop-up (FTP), a '...' button, a radio row (By type/As text/Binary), Cancel/Save/Connect with Connect the default
 - [`dialog-eftp-sites-st1.png`](dialog-eftp-sites-st1.png): EFTP 2.2, ST:mono, TOS 1.04 (flat). the same dialog on the ST (flat); Esc has just emptied the Name field, the dialog stays open (3.5)
-- [`dialog-eftp-exists-three-buttons-f16.png`](dialog-eftp-exists-three-buttons-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). '... is already on this Atari': tick box 'The same for the others', Skip / Resume (grayed) / Replace with Replace the default
+- [`dialog-eftp-exists-three-buttons-f16.png`](dialog-eftp-exists-three-buttons-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). '... is already on this Atari': check box 'The same for the others', Skip / Resume (grayed) / Replace with Replace the default
 - [`dialog-eftp-font-f16.png`](dialog-eftp-font-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). the family's Font dialog (common/ui/fontsel.c): Family, Style, Size lists with scroll bars, the sample line, OK / Cancel
-- [`dialog-eupdate-find-f16.png`](dialog-eupdate-find-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). EUpdate's 'Find on GitHub': a text field with focus (text and cursor), one tick box on, one off, Cancel / Find
-- [`dialog-ecal-new-event-f16.png`](dialog-ecal-new-event-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal's New Event dialog: text fields, a multi-line field, an all-day tick box, pop-ups (Calendar, Repeat, Alert), Remove, 'Never' pop-up and Delete grayed, 'Add...' button, Add the default
-- [`dialog-econtact-edit-contact-f16.png`](dialog-econtact-edit-contact-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). EContact's Edit Contact: section list on the left (Name, Phone, Email, Address, More), fields, a tick box, Delete, Cancel / Done
+- [`dialog-eupdate-find-f16.png`](dialog-eupdate-find-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). EUpdate's 'Find on GitHub': a text field with focus (text and cursor), one check box on, one off, Cancel / Find
+- [`dialog-ecal-new-event-f16.png`](dialog-ecal-new-event-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal's New Event dialog: text fields, a multi-line field, an all-day check box, pop-ups (Calendar, Repeat, Alert), Remove, 'Never' pop-up and Delete grayed, 'Add...' button, Add the default
+- [`dialog-econtact-edit-contact-f16.png`](dialog-econtact-edit-contact-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). EContact's Edit Contact: section list on the left (Name, Phone, Email, Address, More), fields, a check box, Delete, Cancel / Done
 - [`settings-email-mail-in-aes-window-xa.png`](settings-email-mail-in-aes-window-xa.png): EMail 2.14, Falcon, FreeMiNT 1.17.0 + XaAES, EmuTOS 1.4, 16 colors. under XaAES, Settings is a window of the AES's (title bar, red close box, iconify box); the content is the 3D dialog
-- [`settings-email-connection-in-aes-window-xa.png`](settings-email-connection-in-aes-window-xa.png): EMail 2.14, Falcon, FreeMiNT 1.17.0 + XaAES, EmuTOS 1.4, 16 colors. the Connection page in the AES's window: pop-up button, tick boxes (one indented), a '...' button
+- [`settings-email-connection-in-aes-window-xa.png`](settings-email-connection-in-aes-window-xa.png): EMail 2.14, Falcon, FreeMiNT 1.17.0 + XaAES, EmuTOS 1.4, 16 colors. the Connection page in the AES's window: pop-up button, check boxes (one indented), a '...' button
 
 ## 5.1 Windows: panes, bars, status line
 
@@ -140,12 +140,12 @@ Real screens of the latest releases of the AERA Atari apps, for the guidelines (
 - [`window-epdf-page-view-f256.png`](window-epdf-page-view-f256.png): EPDF 2.1, Falcon:256, TOS 4.04 (3D). EPDF's page view after drawing (256 colors, anti-aliased)
 - [`window-eplay-player-f16.png`](window-eplay-player-f16.png): EPlay 1.10, Falcon:16, TOS 4.04 (3D). EPlay's player window: status line, now playing, cover, controls, volume, the track list with its columns
 
-## 5.4 Text fields and other controls (tick boxes, default button, '...' buttons, lists)
+## 5.4 Text fields and other controls (check boxes, default button, '...' buttons, lists)
 
 - [`dialog-email-languages-f16.png`](dialog-email-languages-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail's Languages dialog (Settings > Connection > Languages...): a list with [/] and [ ] marks, sizes right-aligned, scroll bar, 'Installed 230 MB of 600 MB'
 - [`picker-email-timezone-f16.png`](picker-email-timezone-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). a pick list (Settings > Connection > Time zone): one chosen row, scroll bar, '1-12 of 86', Cancel / OK
-- [`field-long-scrolled-email-f16.png`](field-long-scrolled-email-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). a long text in a short field (EContact's folder in EMail's Settings > Contacts), scrolled to the cursor at its end; the '...' button beside it; the tick box above is on
-- [`settings-email-contacts-ticked-f16.png`](settings-email-contacts-ticked-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). the same page with the tick box on and the field not yet entered (the field's empty look: the underscores)
+- [`field-long-scrolled-email-f16.png`](field-long-scrolled-email-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). a long text in a short field (EContact's folder in EMail's Settings > Contacts), scrolled to the cursor at its end; the '...' button beside it; the check box above is on
+- [`settings-email-contacts-ticked-f16.png`](settings-email-contacts-ticked-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). the same page with the check box on and the field not yet entered (the field's empty look: the underscores)
 
 ## 5.6 Dialogs: the 3D look (compare f16 with st1)
 
@@ -162,13 +162,13 @@ Pairs to compare, the AES's 3D look (f16) against the flat ST (st1):
 
 ## 5.7 Pop-up buttons
 
-- [`dialog-ecal-new-event-popup-open-f16.png`](dialog-ecal-new-event-popup-open-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). the same with the Repeat pop-up open over its button, the chosen item ticked, 'Custom...' last
+- [`dialog-ecal-new-event-popup-open-f16.png`](dialog-ecal-new-event-popup-open-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). the same with the Repeat pop-up open over its button, the chosen item checked, 'Custom...' last
 - [`popup-eftp-connect-f16.png`](popup-eftp-connect-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). a toolbar button that opens a pop-up menu under itself (EFTP's Connect: the sites, Sites..., Quick connect...)
 - [`popup-eftp-connect-st1.png`](popup-eftp-connect-st1.png): EFTP 2.2, ST:mono, TOS 1.04 (flat). the same on the ST (flat)
-- [`settings-eftp-1-transfers-popup-open-f16.png`](settings-eftp-1-transfers-popup-open-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). a pop-up open over its button in Settings: the chosen item ticked, the others below
-- [`settings-email-6-connection-popup-open-f16.png`](settings-email-6-connection-popup-open-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail's 'Translate messages into' pop-up open (English ticked, Hebrew)
+- [`settings-eftp-1-transfers-popup-open-f16.png`](settings-eftp-1-transfers-popup-open-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). a pop-up open over its button in Settings: the chosen item checked, the others below
+- [`settings-email-6-connection-popup-open-f16.png`](settings-email-6-connection-popup-open-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail's 'Translate messages into' pop-up open (English checked, Hebrew)
 - [`settings-ehypview-1-general-popup-open-f16.png`](settings-ehypview-1-general-popup-open-f16.png): EHypView 1.39, Falcon:16, TOS 4.04 (3D). EHypView's 'The accessory looks through the library' pop-up open
-- [`settings-ehypview-2-library-popup-open-f16.png`](settings-ehypview-2-library-popup-open-f16.png): EHypView 1.39, Falcon:16, TOS 4.04 (3D). EHypView's Layout pop-up open (Outline ticked, Two panes)
+- [`settings-ehypview-2-library-popup-open-f16.png`](settings-ehypview-2-library-popup-open-f16.png): EHypView 1.39, Falcon:16, TOS 4.04 (3D). EHypView's Layout pop-up open (Outline checked, Two panes)
 - [`popup-claudest-model-open-st1.png`](popup-claudest-model-open-st1.png): ClaudeST 2.1, ST:mono, TOS 1.04 (flat). ClaudeST's model pop-up open in three groups (models, Effort), two ticks, flat
 
 ## 5.9 The progress bar
@@ -179,38 +179,38 @@ Pairs to compare, the AES's 3D look (f16) against the flat ST (st1):
 
 ## 6.1 Settings
 
-- [`settings-eweb-1-general-f16.png`](settings-eweb-1-general-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). EWeb Settings > General: tick boxes, a text field with a unit ('100 %'), a field with the cursor, a sub-option indented
-- [`settings-eweb-2-secure-f16.png`](settings-eweb-2-secure-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). EWeb Settings > Secure: a tick box with an indented one, a Gateway address field and a port
-- [`settings-eweb-3-scripts-f16.png`](settings-eweb-3-scripts-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). EWeb Settings > Scripts: a tick box with a sub-option indented
-- [`settings-eweb-4-translate-f16.png`](settings-eweb-4-translate-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). EWeb Settings > Translate: a tick box, a pop-up-like button 'English', 'Languages...'
-- [`settings-email-1-mail-f16.png`](settings-email-1-mail-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail Settings > Mail: two number fields, two tick boxes
+- [`settings-eweb-1-general-f16.png`](settings-eweb-1-general-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). EWeb Settings > General: check boxes, a text field with a unit ('100 %'), a field with the cursor, a sub-option indented
+- [`settings-eweb-2-secure-f16.png`](settings-eweb-2-secure-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). EWeb Settings > Secure: a check box with an indented one, a Gateway address field and a port
+- [`settings-eweb-3-scripts-f16.png`](settings-eweb-3-scripts-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). EWeb Settings > Scripts: a check box with a sub-option indented
+- [`settings-eweb-4-translate-f16.png`](settings-eweb-4-translate-f16.png): EWeb 0.81, Falcon:16, TOS 4.04 (3D). EWeb Settings > Translate: a check box, a pop-up-like button 'English', 'Languages...'
+- [`settings-email-1-mail-f16.png`](settings-email-1-mail-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail Settings > Mail: two number fields, two check boxes
 - [`settings-email-2-writing-f16.png`](settings-email-2-writing-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail Settings > Writing: one number field in a sentence ('Wrap my lines at column 72')
 - [`settings-email-3-signature-f16.png`](settings-email-3-signature-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail Settings > Signature: a four-line field (its empty look: underscores) and a note
-- [`settings-email-4-look-f16.png`](settings-email-4-look-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail Settings > Look: a tick box with its explanation
-- [`settings-email-5-contacts-f16.png`](settings-email-5-contacts-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail Settings > Contacts: a tick box off, a long field, a '...' button
-- [`settings-email-6-connection-f16.png`](settings-email-6-connection-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail Settings > Connection: the time-zone button ending in '...', tick boxes (one indented), a pop-up, 'Languages...'
+- [`settings-email-4-look-f16.png`](settings-email-4-look-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail Settings > Look: a check box with its explanation
+- [`settings-email-5-contacts-f16.png`](settings-email-5-contacts-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail Settings > Contacts: a check box off, a long field, a '...' button
+- [`settings-email-6-connection-f16.png`](settings-email-6-connection-f16.png): EMail 2.14, Falcon:16, TOS 4.04 (3D). EMail Settings > Connection: the time-zone button ending in '...', check boxes (one indented), a pop-up, 'Languages...'
 - [`settings-email-mail-st1.png`](settings-email-mail-st1.png): EMail 2.14, ST:mono, TOS 1.04 (flat). EMail Settings > Mail on the ST (flat)
 - [`settings-email-connection-st1.png`](settings-email-connection-st1.png): EMail 2.14, ST:mono, TOS 1.04 (flat). EMail Settings > Connection on the ST
-- [`settings-eftp-1-transfers-f16.png`](settings-eftp-1-transfers-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). EFTP Settings > Transfers: a pop-up, tick boxes, a long field with the cursor
-- [`settings-eftp-2-names-f16.png`](settings-eftp-2-names-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). EFTP Settings > Names: two tick boxes, each with an explanation
+- [`settings-eftp-1-transfers-f16.png`](settings-eftp-1-transfers-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). EFTP Settings > Transfers: a pop-up, check boxes, a long field with the cursor
+- [`settings-eftp-2-names-f16.png`](settings-eftp-2-names-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). EFTP Settings > Names: two check boxes, each with an explanation
 - [`settings-eftp-3-look-f16.png`](settings-eftp-3-look-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). EFTP Settings > Look
-- [`settings-eftp-4-connection-f16.png`](settings-eftp-4-connection-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). EFTP Settings > Connection: the time-zone button ending in '...', two number fields with units, a tick box
-- [`settings-eftp-5-secure-f16.png`](settings-eftp-5-secure-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). EFTP Settings > Secure: a tick box with an indented one, the Pi gateway field and port, notes
+- [`settings-eftp-4-connection-f16.png`](settings-eftp-4-connection-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). EFTP Settings > Connection: the time-zone button ending in '...', two number fields with units, a check box
+- [`settings-eftp-5-secure-f16.png`](settings-eftp-5-secure-f16.png): EFTP 2.2, Falcon:16, TOS 4.04 (3D). EFTP Settings > Secure: a check box with an indented one, the Pi gateway field and port, notes
 - [`settings-ehypview-1-general-f16.png`](settings-ehypview-1-general-f16.png): EHypView 1.39, Falcon:16, TOS 4.04 (3D). EHypView Settings > General: a pop-up and text
 - [`settings-ehypview-2-library-f16.png`](settings-ehypview-2-library-f16.png): EHypView 1.39, Falcon:16, TOS 4.04 (3D). EHypView Settings > Library: a pop-up and three folder fields (empty look)
-- [`settings-eupdate-1-checks-f16.png`](settings-eupdate-1-checks-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). EUpdate Settings > Checks: three tick boxes, a number field in a sentence ('every 24 hours too')
-- [`settings-eupdate-2-files-f16.png`](settings-eupdate-2-files-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). EUpdate Settings > Files: one tick box with a four-line explanation
+- [`settings-eupdate-1-checks-f16.png`](settings-eupdate-1-checks-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). EUpdate Settings > Checks: three check boxes, a number field in a sentence ('every 24 hours too')
+- [`settings-eupdate-2-files-f16.png`](settings-eupdate-2-files-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). EUpdate Settings > Files: one check box with a four-line explanation
 - [`settings-eupdate-3-github-f16.png`](settings-eupdate-3-github-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). EUpdate Settings > GitHub: a token field with an eye button, a wrapped explanation
-- [`settings-eupdate-4-look-f16.png`](settings-eupdate-4-look-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). EUpdate Settings > Look: one tick box with its explanation
-- [`settings-eupdate-5-advanced-f16.png`](settings-eupdate-5-advanced-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). EUpdate Settings > Advanced: tick boxes
-- [`settings-ecal-1-general-f16.png`](settings-ecal-1-general-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > General: three pop-ups, a tick box
-- [`settings-ecal-2-events-f16.png`](settings-ecal-2-events-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > Events: pop-ups and a tick box
-- [`settings-ecal-3-time-zones-f16.png`](settings-ecal-3-time-zones-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > Time zones: two buttons ending in '...', a tick box off
-- [`settings-ecal-4-refresh-f16.png`](settings-ecal-4-refresh-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > Refresh: a tick box and a pop-up grayed (disabled) beneath a tick that is off; number fields
-- [`settings-ecal-5-connection-f16.png`](settings-ecal-5-connection-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > Connection: a tick box with an indented one, a Gateway field and port
-- [`settings-ecal-6-contacts-f16.png`](settings-ecal-6-contacts-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > Contacts: a tick box on, a field with text and the cursor, a 'Choose...' button (EMail's Contacts page has '...' for the same job)
-- [`settings-econtact-1-general-f16.png`](settings-econtact-1-general-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). EContact Settings > General: pop-ups and a tick box
-- [`settings-econtact-2-refresh-f16.png`](settings-econtact-2-refresh-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). EContact Settings > Refresh: two pop-ups and a tick box
+- [`settings-eupdate-4-look-f16.png`](settings-eupdate-4-look-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). EUpdate Settings > Look: one check box with its explanation
+- [`settings-eupdate-5-advanced-f16.png`](settings-eupdate-5-advanced-f16.png): EUpdate 2.02, Falcon:16, TOS 4.04 (3D). EUpdate Settings > Advanced: check boxes
+- [`settings-ecal-1-general-f16.png`](settings-ecal-1-general-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > General: three pop-ups, a check box
+- [`settings-ecal-2-events-f16.png`](settings-ecal-2-events-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > Events: pop-ups and a check box
+- [`settings-ecal-3-time-zones-f16.png`](settings-ecal-3-time-zones-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > Time zones: two buttons ending in '...', a check box off
+- [`settings-ecal-4-refresh-f16.png`](settings-ecal-4-refresh-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > Refresh: a check box and a pop-up grayed (disabled) beneath a tick that is off; number fields
+- [`settings-ecal-5-connection-f16.png`](settings-ecal-5-connection-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > Connection: a check box with an indented one, a Gateway field and port
+- [`settings-ecal-6-contacts-f16.png`](settings-ecal-6-contacts-f16.png): ECal 2.46, Falcon:16, TOS 4.04 (3D). ECal Settings > Contacts: a check box on, a field with text and the cursor, a 'Choose...' button (EMail's Contacts page has '...' for the same job)
+- [`settings-econtact-1-general-f16.png`](settings-econtact-1-general-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). EContact Settings > General: pop-ups and a check box
+- [`settings-econtact-2-refresh-f16.png`](settings-econtact-2-refresh-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). EContact Settings > Refresh: two pop-ups and a check box
 - [`settings-econtact-3-connection-f16.png`](settings-econtact-3-connection-f16.png): EContact 1.82, Falcon:16, TOS 4.04 (3D). EContact Settings > Connection: the same as ECal's page
 - [`settings-claudest-st1.png`](settings-claudest-st1.png): ClaudeST 2.1, ST:mono, TOS 1.04 (flat). ClaudeST's own Settings (ST, flat): exclusive buttons (Network/Serial, speeds, Hebrew fonts) rather than pop-ups; fields with and without the cursor
 - [`settings-eplay-output-f16.png`](settings-eplay-output-f16.png): EPlay 1.10, Falcon:16, TOS 4.04 (3D). EPlay's Settings (no page list yet): exclusive buttons with 'FDI' grayed, the Gateway fields
@@ -244,5 +244,5 @@ Pairs to compare, the AES's 3D look (f16) against the flat ST (st1):
 - EFTP's 'is already on this Atari' dialog on the ST, EContact's context menu on the ST, the EUpdate download on the ST (EUpdate needs a 68020: see the alert).
 - EPDF's Settings: release 2.1 still has the old dialog and the Settings rebuild is under review, so it is left out on purpose.
 - Under XaAES: menus dropping and pop-ups open (Hatari's pointer events don't drop XaAES's menus in the rig), dialogs of other apps.
-- A tick box that is off and grayed (ECal's Refresh page has one on and grayed, with a grayed pop-up).
+- A check box that is off and grayed (ECal's Refresh page has one on and grayed, with a grayed pop-up).
 - Color variants beyond f16/st1/f256 (TT, true color, NVDI).

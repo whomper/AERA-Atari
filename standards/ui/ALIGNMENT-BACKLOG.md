@@ -2,7 +2,7 @@
 
 Decided 13 Nov 2026: every backlog item agreed on is done first; then the applications align
 themselves; then it is announced that the alignment work is past. This file is that list. The hub keeps it
-true; an item is ticked only when its commit (or the app's release) is named.
+true; an item is checked only when its commit (or the app's release) is named.
 
 **Order.** A, the hub's shared code in `common/` (all of it), then B, each app takes the shared code
 (`tools/sync-common.sh`) and fixes its own differences, then C, the points the owner still has to settle (they
@@ -58,7 +58,7 @@ checks each against the apps' sessions, so that nothing already answered is aske
 
 ## D. The announcement
 
-When A is ticked, C is answered and every app has answered B, the hub checks the family together (`acc_all`
+When A is checked, C is answered and every app has answered B, the hub checks the family together (`acc_all`
 and the speed rig on real TOS and NVDI), puts the result to the owner, and once the owner agrees announces that the
 alignment work is past: a line in the guidelines' section 8 and in each app's footer-free README is not needed;
 the announcement is one message to every session.

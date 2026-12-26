@@ -622,7 +622,7 @@ Cells of the app's font (`cw` x `ch`). "Pane bar" is `common/ui/panebar.c`; "AES
 |---|---|
 | Window | `KIND` as EMail; title ` ECal ` (the date when iconified); minimum 40 x 14; the AES slider scrolls the view |
 | Toolbar | `ch + 8`: `[calendar-list icon] [<] [Today] [>]  PERIOD TITLE  [Day] [Week] [Month] [Year] [+] [Refresh] [≡]`; hand-drawn, pressed = inverse, act on release; the current view's button inverse; D W M Y under 70 cells; no tooltips on buttons |
-| Panes | calendar list (22 cells, at most a third; account headers, a tick box in each calendar's color, rows `ch + 2`; a small month below it, 21 cells wide) and the view; no divider; hide with the button or ⇧^S |
+| Panes | calendar list (22 cells, at most a third; account headers, a check box in each calendar's color, rows `ch + 2`; a small month below it, 21 cells wide) and the view; no divider; hide with the button or ⇧^S |
 | Other | `WIN_X/Y/W/H`, `VIEW=`, `SIDEBAR=`, `FONT_ID=`, `FONT_PT=`; iconified the date `Oct 14`; tooltip on an event: title bold, when |
 
 ### EContact 1.82 (`ui/win.c`, `list.c`, `sidebar.c`, `card.c`)

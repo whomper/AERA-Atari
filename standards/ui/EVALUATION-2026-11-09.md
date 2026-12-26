@@ -54,7 +54,7 @@ Nine of ten apps answered; EPDF is pending. Of the 100 rows in DEVIATIONS, 8 wer
 | D24 | One of several: radio buttons or a pop-up? CONTROLS 4 cites EPlay's radios, 6.1 uses pop-ups; the engine cannot gray one choice, EPlay grays FDI and DSP when the machine lacks them | Radios: EMail, EFTP, EPlay, ClaudeST. Pop-up: ECal | Radios for up to four choices, a pop-up above; the engine learns to gray a choice (hub's proposal) | ? |
 | D25 | Keyboard reach: Space ticks, arrows move in lists, between radios and Settings pages (C6) | Text fields only, in every app | The rule as written (cost: H EMail and ECal, M EFTP and ClaudeST) | R |
 | D26 | Button width 10 (C2) | EPlay, Font, Languages 9; EFTP "Already there" 12 | 10, wider only if the label needs it | R |
-| D27 | Pop-up opens with the ticked row over its button (C8) | Over: EHypView. Top-left: EFTP, ECal, EContact. Below: EMail Translate, EPlay Add files | Over the button (most apps do the other) | R |
+| D27 | Pop-up opens with the checked row over its button (C8) | Over: EHypView. Top-left: EFTP, ECal, EContact. Below: EMail Translate, EPlay Add files | Over the button (most apps do the other) | R |
 | D28 | Esc on an empty filter field cancels the dialog (C15) | EPlay Add files, EContact choose mode | Keep as the exception | R |
 | D29 | EFTP "Already there": default Replace, no Cancel (C17) | EFTP | Default Skip | ? |
 | D30 | One rule for a value that is out of range (C21) | Silent clamp: EMail, EUpdate (hours 1-168), EWeb, EPlay (bad Gateway port becomes 8580). Alert: ECal, EContact. "Look there anyway?": EHypView | Refuse with a short alert saying what to type; never change it silently (hub's proposal, ECal's way) | ? |
@@ -254,7 +254,7 @@ whatever you decide.
 |---|---|---|
 | 1 | `dlg_evnt` should drop a menu choice made while a window dialog is open and sets the title normal (MD17); today it keeps the choice and runs it after the dialog closes (correction 8) | all apps under MiNT or MagiC; EMail, EUpdate, EPlay |
 | 2 | Font dialog (`fontsel.c`, line 1344 per EUpdate) and Languages dialog (`langs.c`): Cancel left of OK (C1) | every app with the Font dialog; EMail Languages |
-| 3 | `filepick.c`: pop-up over the ticked row (`below()`), outlined `G_BOXTEXT` buttons (C9), Esc on an empty field as decided (line 791) | EPlay Add files (C8, C9, C15) |
+| 3 | `filepick.c`: pop-up over the checked row (`below()`), outlined `G_BOXTEXT` buttons (C9), Esc on an empty field as decided (line 791) | EPlay Add files (C8, C9, C15) |
 | 4 | A "secret" flag in `LFIELD` so a shown password is not copied (C12) | EMail, EUpdate; EFTP's `pw_of` can go |
 | 5 | `tooltip.c` from EFTP's `tip_show` with BubbleGEM, 0.7 s (D18) | EContact, ECal toolbar, EWeb, EPDF, EPlay; EHypView |
 | 6 | `popup()` adds its margin (D15); fix `popup.h`'s example (MG14) and document `~`; let `set_popup` and `set_tick_group` gray one choice (D24) | EMail, EFTP, EUpdate, EWeb, ClaudeST; EPlay |

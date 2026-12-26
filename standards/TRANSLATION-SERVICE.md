@@ -189,11 +189,11 @@ language installs it; the memory each language takes is shown, so the user decid
 shared code, and the hub owns it.
 
 **What the user sees** (one shared dialog, `common/ui/langs.c`, opened from the app's Settings beside "Translate into"):
-- a list of the languages Argos offers, each a tick box with its size in MB (both directions together: fr 125, pt 129,
+- a list of the languages Argos offers, each a check box with its size in MB (both directions together: fr 125, pt 129,
   nl 134, ar 162, it 166, ja 225, he 229, de 286, ru 335, es 354; English is always there);
 - a total line: "Installed 229 MB of 600 MB" (the cap is the service's memory limit less its working space; the number
   comes from the Gateway, not a guess);
-- ticking past the cap is refused with the number that does not fit; installed languages stay ticked;
+- ticking past the cap is refused with the number that does not fit; installed languages stay checked;
 - Nothing happens on the Gateway while the user ticks and unticks, and Cancel (Undo) sends nothing. **Only when the dialog closes with OK** (decided 7 Nov: the Atari asks the translation service to install or remove a language only when the settings dialog closes with OK) the app sends one request with the changes, installs and removals together; a progress bar with the three phases (guideline 7.3), because 290 MB takes minutes, and
   the dialog can be closed while the Gateway works (the install is a job on the Gateway; the status line shows it);
 - the "Translate into" pop-up lists only the installed languages. A language that is not installed reads
@@ -202,7 +202,7 @@ shared code, and the hub owns it.
 **What the Gateway needs** (AERA-Gateway's session, the app's protocol is the hub's here): three requests on
 translategate's port, all behind the existing `--allow` address check:
 1. `GET /languages` extended: each language with its download size, installed or not, plus `cap_mb` and `used_mb`;
-2. `POST /languages` with the wanted set (tick boxes as a list), answered at once with a job number; the Gateway
+2. `POST /languages` with the wanted set (check boxes as a list), answered at once with a job number; the Gateway
    fetches and installs through English only (x>en and en>x; es<>pt is not offered);
 3. `GET /job` for the progress (`bytes of bytes`, `done`, `failed: reason`), and translategate restarts itself when
    the job ends.

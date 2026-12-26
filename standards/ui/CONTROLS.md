@@ -229,7 +229,7 @@ The first paragraph and the "action is not done" list of 3.5 stay. The detail:
 - **A choice is never marked by `SELECTED` on a background object** (a page in Settings): in 3D the AES
   inverts the gray. Mark it with a black bar, as the title band is drawn (`te_color` 0x1071 for the chosen one,
   0x1180 for the others), or with a radio button.
-- **The tick box** is not an AES object (`d_tick` in EMail, EFTP, EUpdate, EWeb): a 16 x 16 `G_IMAGE` (8 rows
+- **The check box** is not an AES object (`d_tick` in EMail, EFTP, EUpdate, EWeb): a 16 x 16 `G_IMAGE` (8 rows
   tall on an 8-pixel font), 2 cells wide, `TOUCHEXIT`, drawn in pen 1 (a frame, and a tick inside when on), and
   its words a `G_STRING` 3 cells to the right, also `TOUCHEXIT`. A click on either toggles it **on the press**;
   the box alone is drawn again (`dlg_draw`) and the loop waits 120 ms (`evnt_timer_(120)`). A tick has no
@@ -273,24 +273,24 @@ The first paragraph and the "action is not done" list of 3.5 stay. The detail:
 
 
 - **A button with a down arrow opens a pop-up menu there and then:** the shared `popup()` (3.3), the choice it
-  shows ticked, a click on another choice changes it at once.
+  shows checked, a click on another choice changes it at once.
   - **How the button is drawn:** a `G_BOXTEXT`, `TOUCHEXIT`, `te_thickness = -1`, `te_color` 0x1180, text
     left-justified: a space, the choice padded to the width, and the system font's down arrow `\x02` in the last
     cell: `sprintf(label, " %-21s\x02", choice)` for a button 23 cells wide (EHypView `start_show`); EFTP's
     `choice_label` makes the same for 28 cells, with the right-hand note (an offset) before the arrow. It is
     never a plain `G_BUTTON` and never a drop-down the app draws (EPlay's Add files drew plain `G_BUTTON`s
     centerd, `"%s \x02"`: C9, fixed in `filepick.c` on 9 Nov 2026). In 3D it is raised; flat it is a framed box.
-  - **The menu's items** start with two spaces; the ticked one starts with `\x08` (the Atari check mark) in
+  - **The menu's items** start with two spaces; the checked one starts with `\x08` (the Atari check mark) in
     place of the first space: `"%c %s"` with `'\x08'` or `' '`. `popup()` puts the check mark half a cell in
     and every item's words 2 cells in from the left edge. The shared `popup_m()` adds the margin itself
-    ([MENUS.md](MENUS.md) 3.1, D15; hub done, apps move as they sync): an item is just its words, the ticked
+    ([MENUS.md](MENUS.md) 3.1, D15; hub done, apps move as they sync): an item is just its words, the checked
     one `\x08` and its words. The shared Settings (`set_popup`) and file dialog already use it.
   - It sits in the settings' value column (`SX + 30`) or after its label; the dialog under the menu is drawn
     again when `popup_put_back` is 0. `popup()` itself moves a menu left to fit the desktop, and above the point
     when there is no room below.
-  - **Where it opens: the ticked row over the button,** the AES's own pop-ups' way. EHypView does it today
+  - **Where it opens: the checked row over the button,** the AES's own pop-ups' way. EHypView does it today
     (`over_button`: `y - 3 - sel * (ch + 2)`, rows `ch + 2` high from 2 pixels down). EFTP (`exists_pick`,
-    `proto_pick`) and EContact (`popup_over`) put the menu's top-left at the button's top-left whatever is ticked;
+    `proto_pick`) and EContact (`popup_over`) put the menu's top-left at the button's top-left whatever is checked;
     ECal does the same, but through `field.c` `dlg_run` (`FT_POPUP`) into `popup.c` `popup()`, not `popup_over`
     (corrected 9 Nov); EMail's Translate pop-up and EPlay's Add files (`below()`, hub) open below the button. They
     change, and the shared popup has an "over this button" call, `popup_over()` (hub, 10 Nov 2026). Decided 9 Nov 2026 (D27, C8).

@@ -75,7 +75,7 @@ the context menu, where the evaluation kept it ticking). D13 was confirmed for E
   dialog loop and the Settings engine). H for EMail and ECal, M for EFTP and ClaudeST.
 - **D26.** Buttons are 10 wide, wider only if the label needs it. EPlay (S); EFTP's "Already there" (12); **hub**
   for the Font, Languages and Add files dialogs.
-- **D27.** A pop-up opens with the current choice ticked, over its button. **Hub first** (an "over this button"
+- **D27.** A pop-up opens with the current choice checked, over its button. **Hub first** (an "over this button"
   call; `filepick.c`); then EMail, EFTP, ECal, EContact (M) and EPlay (F). S each.
 - **D28 (reversed).** Esc never cancels in a filter dialog: it empties the filter field, and the dialog closes only
   by its Cancel button or Undo. EPlay's Add files (**hub**, `filepick.c`) and EContact's choose mode change.
@@ -135,7 +135,7 @@ the context menu, where the evaluation kept it ticking). D13 was confirmed for E
 
 Done first, in `common/` and the standards (numbers are the evaluation's section 7):
 
-- **Item 3, `filepick.c`:** the pop-up over the ticked row and buttons 10 wide (D26, D27), Esc empties and never
+- **Item 3, `filepick.c`:** the pop-up over the checked row and buttons 10 wide (D26, D27), Esc empties and never
   cancels (D28), the outlined pop-up buttons (C9). Unblocks EPlay's Add files.
 - **Item 5, `common/ui/tooltip.c`** from EFTP's `tip_show`, 0.7 s, BubbleGEM (D18). *Done 9 Nov 2026* (hub); apps adopt.
 - **Item 6, `popup()`:** adds its margin (D15) and opens over a button on request (D27); `popup.h`'s example

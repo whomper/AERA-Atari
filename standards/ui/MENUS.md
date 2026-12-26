@@ -17,7 +17,7 @@ this file. Where an app does not meet a rule yet, its row in [DEVIATIONS.md](DEV
 point to it): a focus app (F: EWeb, EPDF, EPlay) takes it as work, a maintenance app (M: all others) with a release it
 makes anyway.
 
-![EMail Options menu, a ticked item](../screens/menu-email-options-ticked-f16.png)
+![EMail Options menu, a checked item](../screens/menu-email-options-ticked-f16.png)
 ![EMail File menu, grayed items, shortcut column](../screens/menu-email-file-f16.png)
 ![EFTP Options menu](../screens/menu-eftp-options-f16.png)
 
@@ -36,7 +36,7 @@ makes anyway.
   A title's text is `" File "`: a space each side.
 - **A program with several windows has a Window title** (decided 13 and 14 Nov 2026: EWeb 1.11, then EHypView), the last
   of its own titles, before Options: its windows, oldest first, by what each shows (a page's title); the one in front
-  ticked; choosing another tops it (`WF_TOP`, as Next window does). **The windows' commands are in it, not in File**
+  checked; choosing another tops it (`WF_TOP`, as Next window does). **The windows' commands are in it, not in File**
   (decided 3 Dec 2026): New window (where the app has one), Close window ^U, Next window ^W, a line, then the windows;
   File keeps Quit ^Q.
 - **The Desk title is the product name, `" EMail "`, never the word "Desk"** (1.1). Its menu is
@@ -307,16 +307,16 @@ between apps.
   the window (EHypView at the page's top left plus two cells; EPDF at a third of the window).
 - **Press-drag-release** from the opening click chooses the item the pointer is on when the button is let go, if
   it moved more than 3 pixels; otherwise the first release only opens the menu and a later click chooses.
-- **Labels** (`popup.h`): `"-"` a line; `"~Text"` grayed; `"\x08Text"` ticked. A shortcut is typed into the
+- **Labels** (`popup.h`): `"-"` a line; `"~Text"` grayed; `"\x08Text"` checked. A shortcut is typed into the
   label after spaces, so the labels of one menu have equal length (`popup` does not right-align keys); show the
   same key and the same words as the menu bar.
   **`popup_m()` adds the margin itself** (MD18; hub done 9 Nov 2026, `common/ui/popup.c`, D15): a label is just
   its words (`"Text"`, `"~Text"`, `"\x08Text"`; in C `"\x08" "At start"` when the word starts with a hex digit) and
-  the box puts the text 2 cells in with the tick in the margin whether ticked or not, so ticked and unticked rows
+  the box puts the text 2 cells in with the tick in the margin whether checked or not, so checked and unchecked rows
   line up. `popup()` and `popup_alt()` are unchanged for the apps that have not synced: an app moves in one commit,
   its calls to `popup_m()` / `popup_m_alt()` and its padding dropped. Until it does, the apps pad as they do: two leading spaces
   (`"  Text"`, text 4 cells in) in ECal, EContact, EHypView, EPDF, EPlay and EWeb's form lists and Encoding menu;
-  nothing (text 2 cells in, a ticked label one cell right of an unticked one) in EMail, EUpdate, EWeb's page and link
+  nothing (text 2 cells in, a checked label one cell right of an unchecked one) in EMail, EUpdate, EWeb's page and link
   menus and ClaudeST's item menus; new menus use `popup_m()`. At the sync every app drops its padding.
   EFTP has both looks (its choice pop-ups pad the tick column in `exists_pick`, `proto_pick` and `drive_menu`; its
   context menus and Connect pad nothing) and ClaudeST's model menu pads one (text at 3 cells). `popup.h`'s example is
@@ -511,7 +511,7 @@ app grays it; — is a line. Items are in menu order.
 - **File**: Add account or calendar... · Import .ics... · Contacts... · — · Refresh ^R · Refresh everything ⇧^R · Download
   everything again... · — · Close ^U · Quit ^Q
 - **Edit**: Copy event ^C
-- **View**: ✓ Day D · ✓ Week W · ✓ Month M · ✓ Year Y (the one shown is ticked) · — · Today ^T · Go to date... ^G ·
+- **View**: ✓ Day D · ✓ Week W · ✓ Month M · ✓ Year Y (the one shown is checked) · — · Today ^T · Go to date... ^G ·
   Find... ^F · — · ✓ Calendar list ⇧^S
 - **Event**: New event ^N · New all-day event · — · Open... [gray: no event chosen] · Duplicate · Delete... [gray unless
   the event is on a writable calendar]
