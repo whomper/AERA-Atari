@@ -2457,6 +2457,7 @@ for every app (the ones in maintenance too: section 8).
   4. **What stays on the Gateway, in plain text**: signal-cli's account keys (0700) and the last 10,000 messages (a 0600
      SQLite file in the service's own folder), kept through an update and a remove unless `--forget`. The Atari's side of the
      wire is plain TCP on the home network, as mail is, behind a pairing secret's proofs (never the secret itself).
+     Signal's pictures (profile photos) are kept on the Atari's disk as plain files, as the other services' are (decided 28 Dec 2026).
   5. **The log names no message, name, number, key or path.**
   The packages (signal-cli 0.14.11, Temurin's Java 25 runtime, libsignal built by the Gateway's own CI) and port 8880 are
   decided (25 Dec 2026), and the install is the owner's own (`install chat --signal`).
