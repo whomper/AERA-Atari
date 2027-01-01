@@ -319,6 +319,11 @@ try:
         if "v_opnvwk -> 0" in open(work + "/hatari.log", errors="replace").read():
             print("NOTE  %s couldn't open its screen (v_opnvwk 0): the accessories hold the memory; "
                   "its own alert, see 0-desktop.png" % prg)
+    if prg and prg.upper() == "ECHAT":
+        # EChat's one alert at the start (no STinG or MiNTnet runs here,
+        # decided 1 Jan 2027): its OK closes it, else it sits over the Desk menu
+        xdo("key", "Return")
+        time.sleep(3)
     if prg and prg.upper() in ("EMAIL", "ECAL", "ECONTACT"):
         # a first start's welcome (EMail's "Let's set up your mail account",
         # ECal's "Welcome to ECal!"),
